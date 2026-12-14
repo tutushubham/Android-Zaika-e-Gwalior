@@ -27,7 +27,7 @@ Features include:
 
 ## Project
 
-Finished by the AI factory for release on Google Play.
+Being rebuilt by the AI factory into a travel companion, Vietnam first, for release on Google Play.
 
 Board: https://github.com/users/tutushubham/projects/2
 Issues: https://github.com/tutushubham/Android-Zaika-e-Gwalior/issues
@@ -38,7 +38,7 @@ Issues: https://github.com/tutushubham/Android-Zaika-e-Gwalior/issues
 | `docs/architecture.md` | Structure, modules, tech stack |
 | `docs/design.md` | Design language, flows, screens |
 
-Status: set up for the work above; the first card is a build on the current Android toolchain.
+Status: phase 1, bringing the app to current Android standards. The Gwalior features below describe the old app.
 
 # Installation
 

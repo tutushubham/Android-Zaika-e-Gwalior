@@ -3,10 +3,10 @@
 Figma file: none.
 
 ## Design language
-As built: image-led category cards, card sliders, one photo per place.
+Image-led category cards and a card view per place, as in the old app, redrawn with the factory's design system.
 
 ## Flows
-Splash, language, category list, category slider, place detail. The category list also opens key numbers, the toilets map, nearest facilities and About.
+Categories, list, place. Currency, translation, getting around and itinerary are reached from the first screen.
 
 ## Screens
-No screen specs yet. A card that changes a screen writes its spec here first.
+No screen specs yet. The design card writes them here.
