@@ -1,0 +1,29 @@
+name: Task
+description: A unit of work. Status, agent, priority, risk, approval and estimate live on the board.
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      value: "- [ ] "
+    validations:
+      required: true
+  - type: input
+    id: depends
+    attributes:
+      label: Dependencies
+      placeholder: "#12, #14"
+  - type: input
+    id: skills
+    attributes:
+      label: Required skills
+  - type: input
+    id: tests
+    attributes:
+      label: Required tests
