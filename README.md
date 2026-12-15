@@ -7,7 +7,7 @@ Gwalior Jharokha is an android application providing the detailed information ab
 # UI/UX
 ![1](1.png)  |  ![2](2.png) |  ![3](3.png)  |   ![4](4.png)
 
-The application supports Android 4.4 KitKat (API level 19) and above.
+The application supports Android 4.4W (API level 20) and above.
 
 Features include:
 
@@ -24,6 +24,21 @@ Features include:
   * **Washroom facilites**: These serve not only for emergencies, but even when you end up satisfying your hunger in the city.
 
   * **Nearby Hospitals**: Gwalior Jharoka has the ability to lead you to your nearest hospital.
+
+## Project
+
+Being rebuilt by the AI factory into a travel companion, Vietnam first, for release on Google Play.
+
+Board: https://github.com/users/tutushubham/projects/2
+Issues: https://github.com/tutushubham/Android-Zaika-e-Gwalior/issues
+
+| File | Content |
+|---|---|
+| `docs/product.md` | Vision, scope, requirements |
+| `docs/architecture.md` | Structure, modules, tech stack |
+| `docs/design.md` | Design language, flows, screens |
+
+Status: phase 1, bringing the app to current Android standards. The Gwalior features below describe the old app.
 
 # Installation
 
