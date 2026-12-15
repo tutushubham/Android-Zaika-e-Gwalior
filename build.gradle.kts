@@ -18,12 +18,17 @@ val checkTrackedFiles by tasks.registering {
     doLast {
         val forbiddenName =
             Regex(
-                """(^|/)(\.gradle|\.idea|\.kotlin|build)/|\.(apk|aab|jks|keystore|p12|pem|iml)$|""" +
+                """(^|/)(\.gradle|\.idea|\.kotlin|\.cxx|\.externalNativeBuild|captures|artifacts)/|""" +
+                    """^(app/)?build/|\.(apk|aab|jks|keystore|p12|pem|iml)$|(^|/)(\.env[^/]*|\.DS_Store)$|""" +
                     """(^|/)(local|keystore)\.properties$|(^|/)google-services\.json$""",
+                RegexOption.IGNORE_CASE,
             )
         val apiKey = Regex("""AIza[0-9A-Za-z_-]{35}""")
-        val machineSetting = Regex("""(?im)^\s*[\w.]*(password|proxyuser|proxyhost)\s*=""")
-        val binary = Regex("""\.(jar|png|jpg|jpeg|webp|ttf)$""")
+        // A properties key is separated from its value by "=", ":" or white space.
+        val machineSetting =
+            Regex("""(?im)^\s*([\w.]*(password|proxyuser|proxyhost)|sdk\.dir|ndk\.dir|org\.gradle\.java\.home)(\s*[=:]|[ \t]+\S)""")
+        val literalPassword = Regex("""(?i)password\s*=\s*"[^"$]+"""")
+        val binary = Regex("""\.(jar|png|jpg|jpeg|webp|ttf)$""", RegexOption.IGNORE_CASE)
         val problems =
             listing.get().split('\u0000').filter { it.isNotEmpty() }.flatMap { path ->
                 val file = root.resolve(path)
@@ -33,7 +38,10 @@ val checkTrackedFiles by tasks.registering {
                         val text = file.readText()
                         if (apiKey.containsMatchIn(text)) add("$path: holds an API key")
                         if (path.endsWith(".properties") && machineSetting.containsMatchIn(text)) {
-                            add("$path: holds a password or proxy setting")
+                            add("$path: holds a password or machine setting")
+                        }
+                        if (path.endsWith(".gradle.kts") && literalPassword.containsMatchIn(text)) {
+                            add("$path: holds a password")
                         }
                     }
                 }
