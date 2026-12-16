@@ -6,7 +6,7 @@ A pocket travel companion: what to see in a city, currency conversion, quick tra
 ```
 ./gradlew build
 ```
-Needs JDK 21 and the Android SDK (`ANDROID_HOME` set). `build` runs lint, ktlint and `checkTrackedFiles`, which fails on the usual names and patterns of keys, passwords, build output and IDE state in tracked files. There are no unit tests yet. With a phone connected, `./gradlew connectedDebugAndroidTest` runs the screen test.
+Needs JDK 21 and the Android SDK (`ANDROID_HOME` set). `build` runs lint, ktlint and `checkTrackedFiles`, which fails on the usual names and patterns of keys, passwords, build output and IDE state in tracked files. `./gradlew test` runs the unit tests. With a phone connected, `./gradlew connectedDebugAndroidTest` runs the screen test.
 
 ## Project
 Board: https://github.com/users/tutushubham/projects/2
