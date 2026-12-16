@@ -12,6 +12,7 @@ Kotlin and Compose on the factory's Android template and shared libraries, one s
 - Screens are rebuilt in this repository, not refactored from the Java line by line: the content and most screens are being replaced.
 - `minSdk` 26, as in the factory template.
 - Keep the flow of the old app: categories, list, place.
+- Quick translations (F3) start with a phrase helper: Gemini Nano through the ML Kit GenAI Prompt API answers on the phone when the model is there, and a built-in phrasebook answers on every other phone. What is typed never leaves the phone, and no key is needed.
 
 ## Verification
 Each card names its checks; screens are checked on the test phone.
