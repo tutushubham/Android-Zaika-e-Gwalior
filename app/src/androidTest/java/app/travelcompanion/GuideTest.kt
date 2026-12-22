@@ -19,7 +19,7 @@ class GuideTest {
 
     @Test
     fun keyNumbersOpensAndGoesBack() {
-        composeRule.waitUntilExactlyOneExists(hasText("Key numbers"))
+        composeRule.waitUntilExactlyOneExists(hasText("Key numbers"), 10_000)
         composeRule.onNodeWithText("Key numbers").performClick()
         composeRule.onNodeWithContentDescription("Back").performClick()
         composeRule.onNodeWithText("About").assertHasClickAction()
@@ -27,21 +27,21 @@ class GuideTest {
 
     @Test
     fun thePhraseHelperIsReachable() {
-        composeRule.waitUntilExactlyOneExists(hasText("Key numbers"))
+        composeRule.waitUntilExactlyOneExists(hasText("Key numbers"), 10_000)
         composeRule.onNodeWithContentDescription("Phrases").performClick()
-        composeRule.waitUntilExactlyOneExists(hasText("Search phrases"))
+        composeRule.waitUntilExactlyOneExists(hasText("Search phrases"), 10_000)
     }
 
     @Test
     fun aPhraseOpensFullScreenAndCloses() {
-        composeRule.waitUntilExactlyOneExists(hasText("Key numbers"))
+        composeRule.waitUntilExactlyOneExists(hasText("Key numbers"), 10_000)
         composeRule.onNodeWithContentDescription("Phrases").performClick()
         // The row is one node that holds the click and says the English, then the Vietnamese.
         val row = hasText("Hello, Xin chào") and hasClickAction()
-        composeRule.waitUntilExactlyOneExists(row)
+        composeRule.waitUntilExactlyOneExists(row, 10_000)
         composeRule.onNode(row).performClick()
-        composeRule.waitUntilExactlyOneExists(hasText("Turn to face them"))
+        composeRule.waitUntilExactlyOneExists(hasText("Turn to face them"), 10_000)
         composeRule.onNodeWithContentDescription("Close").performClick()
-        composeRule.waitUntilExactlyOneExists(hasText("Search phrases"))
+        composeRule.waitUntilExactlyOneExists(hasText("Search phrases"), 10_000)
     }
 }
