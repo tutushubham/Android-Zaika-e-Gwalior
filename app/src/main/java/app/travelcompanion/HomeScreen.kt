@@ -18,7 +18,7 @@ import androidx.compose.ui.unit.dp
 import app.travelcompanion.phrases.PhraseHelperCard
 
 @Composable
-fun HomeScreen() {
+fun HomeScreen(phraseHelper: @Composable () -> Unit = { PhraseHelperCard() }) {
     Scaffold { insets ->
         Column(
             modifier =
@@ -35,7 +35,7 @@ fun HomeScreen() {
                 modifier = Modifier.semantics { heading() },
             )
             Text(text = stringResource(R.string.home_intro), style = MaterialTheme.typography.bodyLarge)
-            PhraseHelperCard()
+            phraseHelper()
         }
     }
 }

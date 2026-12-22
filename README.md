@@ -6,7 +6,9 @@ A pocket travel companion: what to see in a city, currency conversion, quick tra
 ```
 ./gradlew build
 ```
-Needs JDK 21 and the Android SDK (`ANDROID_HOME` set). `build` runs lint, ktlint and `checkTrackedFiles`, which fails on the usual names and patterns of keys, passwords, build output and IDE state in tracked files. `./gradlew test` runs the unit tests. With a phone connected, `./gradlew connectedDebugAndroidTest` runs the screen test.
+Needs JDK 21 and the Android SDK (`ANDROID_HOME` set). `build` runs lint, ktlint and `checkTrackedFiles`, which fails on the usual names and patterns of keys, passwords, build output and IDE state in tracked files. `./gradlew test` runs the unit tests. `build` also compares screenshots with the images in `app/src/screenshotTestDefaultDebug/reference`; after an intended visual change run `./gradlew :app:updateDebugScreenshotTestDefaultTestSuite`, and commit new images only after the owner has seen them.
+
+Before a pull request is merged, run the CI steps locally from the factory repo: `powershell -ExecutionPolicy Bypass -File ci/run.ps1 -Repo Android-Zaika-e-Gwalior -Ref <branch>`. With a phone connected, `./gradlew connectedDebugAndroidTest` runs the screen test.
 
 ## Project
 Board: https://github.com/users/tutushubham/projects/2
