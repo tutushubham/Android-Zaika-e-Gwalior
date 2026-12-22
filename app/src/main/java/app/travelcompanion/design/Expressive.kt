@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -41,7 +42,13 @@ fun LoadingPanel(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
     ) {
-        ContainedLoadingIndicator(Modifier.semantics { contentDescription = label })
+        val named = Modifier.semantics { contentDescription = label }
+        // A preview has no clock: draw one fixed shape, so screenshot tests compare the same frame every run.
+        if (LocalInspectionMode.current) {
+            ContainedLoadingIndicator(progress = { 0f }, modifier = named)
+        } else {
+            ContainedLoadingIndicator(named)
+        }
         Text(label, Modifier.clearAndSetSemantics {})
     }
 }
