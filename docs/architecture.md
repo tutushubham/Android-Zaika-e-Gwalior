@@ -1,7 +1,7 @@
 # Architecture
 
 ## Shape today
-One Gradle module, `app`, in Kotlin and Compose, from the factory's Android template: one Activity and a placeholder home screen. The 2018 Java app is in git history.
+One Gradle module, `app`, in Kotlin and Compose, from the factory's Android template: one Activity and a Navigation 3 back stack (`TravelApp.kt`) over the `guide` and `phrases` packages. The 2018 Java app is in git history.
 
 Stack: AGP 9.5.3, Kotlin 2.4.21, Gradle 9.9.2, Compose BOM 2026.11.01, `compileSdk` 37.2, `targetSdk` 36, `minSdk` 26, JDK 21. `applicationId` stays `com.iiitm.android.gwalior_tourism`; the code namespace is `app.travelcompanion`. The app uses no key yet; one that is added comes from an untracked local file. Passwords and network settings stay out of the repository, and `checkTrackedFiles` fails the build if one is tracked.
 
@@ -10,6 +10,7 @@ One `app` module: one app, one developer, about two weeks to the trip. A second 
 
 | Package | Holds |
 |---|---|
+| `design` | City colour themes and shapes, tile art, Vietnamese text; the only experimental Material opt-ins (`Expressive.kt`) |
 | `guide` | City data, categories, list, place (F1, F6, the maps hand-off) |
 | `currency` | Rate source, cache, converter (F2) |
 | `phrases` | Phrasebook, on-device helper, translation (F3) |
@@ -22,15 +23,17 @@ Each package keeps its logic in plain Kotlin, tested on the JVM, with Android ty
 `app/src/main/assets/cities/<cityId>/city.json` with the photos beside it. The app lists the folders, so a new city is files only (R3).
 
 ```json
-{"id": "hanoi", "name": "Hanoi", "currency": "VND",
- "categories": [{"id": "historical", "name": "Historical places", "image": "historical.webp"}],
+{"id": "hanoi", "name": "Hanoi", "currency": "VND", "theme": "jade",
+ "categories": [{"id": "historical", "name": "Historical places", "localName": "Di tích", "image": "historical.webp"}],
  "places": [{"id": "temple-of-literature", "category": "historical", "name": "...", "about": "...",
              "address": "...", "lat": 0.0, "lon": 0.0, "image": "...",
              "source": "...", "imageCredit": "...", "checked": "2026-12-22"}],
  "keyNumbers": [{"name": "Police", "number": "113", "source": "..."}]}
 ```
 
-A test reads every city folder and fails on a missing source, an unknown category or a missing image.
+`theme` (`jade`, `vermilion`, `sea` or `lantern`; none or unknown means `jade`) and a category's `localName` are optional. `image` is optional on a category and a place (a placeholder is shown), as are `lat` and `lon`, which go together; a place with an image needs `imageCredit`. A category has no credit field, so its image is one that a place credits. Every other field is required and a misspelt one is rejected. `id` is the folder name.
+
+A test reads every city folder and fails on a missing source, an unknown category or a missing image. In the app, a city that fails these checks says it could not be opened and the others still work.
 
 ## Stack and services
 | Need | Choice | Licence and cost | Size | Offline |
@@ -53,17 +56,20 @@ The exchange source was checked on 2026-12-22: it lists VND and INR. Frankfurter
 It has a network, a cache, a clock and four states (fresh, stale, offline with a rate, no rate yet).
 
 ```kotlin
-@Serializable data class Rates(val base: String, val updatedEpochSeconds: Long, val rates: Map<String, Double>)
+@Serializable data class Rates(val base: String, val updatedEpochSeconds: Long, val nextUpdateEpochSeconds: Long, val rates: Map<String, Double>)
+@Serializable data class CurrencyData(val rates: Rates? = null, val second: String = "INR")   // the one stored document
 
 fun interface RateSource { suspend fun latest(base: String): Rates }          // HttpURLConnection + Json.decodeFromString
-val Context.rateStore: DataStore<Rates?>                                      // dataStore(serializer = RatesSerializer)
+val Context.currencyStore: DataStore<CurrencyData>                            // dataStore(serializer = CurrencySerializer)
 
-class RateRepository(private val source: RateSource, private val store: DataStore<Rates?>) {
-    val rates: Flow<Rates?> = store.data
-    suspend fun refresh(base: String) { val new = source.latest(base); store.updateData { new } }
+class RateRepository(private val source: RateSource, private val store: DataStore<CurrencyData>) {
+    val data: Flow<CurrencyData>
+    suspend fun refreshIfDue(base: String, now: Long): Boolean                // only when the next update is past
+    suspend fun refresh(base: String): Boolean                                // false keeps the stored rates
+    suspend fun choose(second: String)
 }
 
-@Composable fun CurrencyScreen(state: CurrencyState, onAmount: (String) -> Unit, onSwap: () -> Unit, onRetry: () -> Unit)
+@Composable fun CurrencyScreen(state: CurrencyState, onAmount: (String) -> Unit, onSwap: () -> Unit, onChoose: (String) -> Unit, onRetry: () -> Unit, onAttribution: () -> Unit)
 ```
 
 A failed refresh keeps the stored rates; the screen always shows their date and the attribution link.

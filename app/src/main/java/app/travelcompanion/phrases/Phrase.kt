@@ -7,6 +7,9 @@ data class Phrase(
     val english: String,
 )
 
+/** The headings of the phrase list. */
+enum class PhraseGroup { Greetings, Food, Shopping, GettingAround, Help }
+
 /** Where a phrase came from, shown to the user so they know how far to trust it. */
 enum class PhraseSource { OnDevice, Phrasebook }
 
