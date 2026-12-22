@@ -6,6 +6,8 @@ A pocket travel companion for one city or country at a time: what to see, how to
 ## Scope
 Decided by the owner on 2026-12-14.
 
+The Vietnam edition covers Hanoi, Ho Chi Minh City, Da Nang and Hoi An, in that order.
+
 **Phase 1, bring the app to 2026 standards:** refactor, fix, upgrade and update everything, and remove what is not needed, including the 2018 structural mistakes. No new feature starts before the app is stable on current tools.
 
 **Phase 2, the Vietnam edition:** currency conversion, quick translations, city information, getting around and an itinerary, keeping the look and flow of the app: categories, then a list, then a place. Then more cities.
@@ -32,7 +34,7 @@ The owner and their travel companions, on their first trip to Vietnam: standing 
 
 ## Smallest useful version
 What must work on the trip, in the order it is built:
-1. The city guide for the cities on the trip (F1) with key numbers (F6), fully offline.
+1. The city guide for the four cities (F1) with key numbers (F6), fully offline.
 2. Currency conversion, VND against the home currency, with the last rate kept (F2).
 3. Short phrases to show a local, from a bundled phrasebook (F3). The phrase helper in the app is the start of this.
 
@@ -66,14 +68,12 @@ Checked on the test phone before departure and by the owner after the trip. The 
 | Risk | Effect | Answer |
 |---|---|---|
 | About two weeks to the trip | Not everything in phase 2 is ready | Build in the order above; anything unfinished drops from the end |
-| Cities not chosen | Content and design samples cannot start | Owner question below; content is data, so code does not wait |
 | Text and photos we may not ship | Play rejection or takedown (R2) | Only sources with a recorded licence; a place may ship without a photo |
 | Facts and Vietnamese phrases are wrong | A bad experience in the street | Record source and date; a native speaker checks the phrases |
 | Stale currency rate | Wrong price judgement | Always show the rate's date |
 | On-device model absent on the phone | No generated phrases | The bundled phrasebook is the base, not the model |
 
 ## Open questions
-- Which cities are on the trip, and in what order.
 - Which home currency to convert from. Assumed INR, with others selectable.
 - Is Hindi still wanted beside English? Assumed no for the first edition.
 - A new app name and package name, if the old app was never published.

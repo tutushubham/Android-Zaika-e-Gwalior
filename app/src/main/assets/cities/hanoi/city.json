@@ -1,0 +1,245 @@
+{
+  "id": "hanoi",
+  "name": "Hanoi",
+  "currency": "VND",
+  "categories": [
+    {
+      "id": "historical",
+      "name": "Historical places"
+    },
+    {
+      "id": "worship",
+      "name": "Places of worship"
+    },
+    {
+      "id": "markets",
+      "name": "Food areas and markets"
+    },
+    {
+      "id": "medical",
+      "name": "Medical"
+    },
+    {
+      "id": "stays",
+      "name": "Places to stay"
+    }
+  ],
+  "places": [
+    {
+      "id": "temple-of-literature",
+      "category": "historical",
+      "name": "Temple of Literature",
+      "about": "Temple to Confucius founded in 1070. It housed the Imperial Academy, Vietnam's first national university, from 1076 to 1779.",
+      "lat": 21.02861,
+      "lon": 105.83556,
+      "source": "https://en.wikipedia.org/wiki/Temple_of_Literature,_Hanoi",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "thang-long-citadel",
+      "category": "historical",
+      "name": "Imperial Citadel of Thang Long",
+      "about": "Historic complex in central Hanoi, first completed in 1011. Much of what stands dates from rebuilding that began in 1805.",
+      "lat": 21.03944,
+      "lon": 105.83722,
+      "source": "https://en.wikipedia.org/wiki/Imperial_Citadel_of_Th%C4%83ng_Long",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "hoa-lo-prison",
+      "category": "historical",
+      "name": "Hoa Lo Prison",
+      "about": "Prison used by the French for political prisoners and later for American prisoners of war, who called it the Hanoi Hilton.",
+      "lat": 21.0257,
+      "lon": 105.8461,
+      "source": "https://en.wikipedia.org/wiki/H%E1%BB%8Fa_L%C3%B2_Prison",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "ho-chi-minh-mausoleum",
+      "category": "historical",
+      "name": "Ho Chi Minh Mausoleum",
+      "about": "Resting place of Ho Chi Minh, in Ba Dinh Square, where he read the declaration of independence in 1945.",
+      "lat": 21.03667,
+      "lon": 105.83472,
+      "source": "https://en.wikipedia.org/wiki/Ho_Chi_Minh_Mausoleum",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "museum-of-ethnology",
+      "category": "historical",
+      "name": "Vietnam Museum of Ethnology",
+      "about": "Museum about the 54 officially recognised ethnic groups of Vietnam, a few kilometres from the centre.",
+      "lat": 21.0406,
+      "lon": 105.7987,
+      "source": "https://en.wikipedia.org/wiki/Vietnam_Museum_of_Ethnology",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "tran-quoc-pagoda",
+      "category": "worship",
+      "name": "Tran Quoc Pagoda",
+      "about": "The oldest Buddhist temple in Hanoi, on a small island in West Lake.",
+      "lat": 21.04778,
+      "lon": 105.83667,
+      "source": "https://en.wikipedia.org/wiki/Tr%E1%BA%A5n_Qu%E1%BB%91c_Pagoda",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "quan-thanh-temple",
+      "category": "worship",
+      "name": "Quan Thanh Temple",
+      "about": "Taoist temple near West Lake dating from the 11th century, one of the city's Four Sacred Temples.",
+      "lat": 21.04311,
+      "lon": 105.83651,
+      "source": "https://en.wikipedia.org/wiki/Qu%C3%A1n_Th%C3%A1nh_Temple",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "st-josephs-cathedral",
+      "category": "worship",
+      "name": "St. Joseph's Cathedral",
+      "about": "Neo-Gothic Catholic cathedral from the late 19th century.",
+      "address": "Nha Chung Street",
+      "lat": 21.02861,
+      "lon": 105.84889,
+      "source": "https://en.wikipedia.org/wiki/St._Joseph's_Cathedral,_Hanoi",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "ngoc-son-temple",
+      "category": "worship",
+      "name": "Ngoc Son Temple",
+      "about": "Temple on an islet in Hoan Kiem Lake.",
+      "lat": 21.0307,
+      "lon": 105.852,
+      "source": "https://en.wikipedia.org/wiki/Ng%E1%BB%8Dc_S%C6%A1n_Temple",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "one-pillar-pagoda",
+      "category": "worship",
+      "name": "One Pillar Pagoda",
+      "about": "Historic Buddhist temple in Ba Dinh, best known for its lotus pedestal shrine.",
+      "lat": 21.03583,
+      "lon": 105.83362,
+      "source": "https://en.wikipedia.org/wiki/One_Pillar_Pagoda",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "dong-xuan-market",
+      "category": "markets",
+      "name": "Dong Xuan Market",
+      "about": "Market in Hoan Kiem, in the old centre.",
+      "address": "Cau Dong Street",
+      "lat": 21.03826,
+      "lon": 105.84967,
+      "source": "https://www.openstreetmap.org/way/1212230635",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "bach-mai-hospital",
+      "category": "medical",
+      "name": "Bach Mai Hospital",
+      "about": "Large hospital in the Kim Lien area.",
+      "address": "78 Giai Phong Road",
+      "lat": 21.00182,
+      "lon": 105.83967,
+      "source": "https://www.openstreetmap.org/way/218625367",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "viet-duc-hospital",
+      "category": "medical",
+      "name": "Vietnam-Germany (Viet Duc) Hospital",
+      "about": "Hospital in Hoan Kiem.",
+      "address": "40 Phu Doan Street",
+      "lat": 21.02837,
+      "lon": 105.847,
+      "source": "https://www.openstreetmap.org/way/703386657",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "hanoi-french-hospital",
+      "category": "medical",
+      "name": "Hanoi French Hospital",
+      "about": "Hospital in the Kim Lien area.",
+      "address": "1 Phuong Mai Street",
+      "lat": 21.00343,
+      "lon": 105.84019,
+      "source": "https://www.openstreetmap.org/way/1158639496",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "minh-anh-pharmacy",
+      "category": "medical",
+      "name": "Minh Anh Pharmacy",
+      "about": "Pharmacy listed on OpenStreetMap.",
+      "address": "30 Yen Thai Alley",
+      "lat": 21.03184,
+      "lon": 105.84722,
+      "source": "https://www.openstreetmap.org/node/14401757805",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "pharmacy-luong-ngoc-quyen",
+      "category": "medical",
+      "name": "Pharmacy, Luong Ngoc Quyen Street",
+      "about": "Pharmacy listed on OpenStreetMap.",
+      "address": "65 Luong Ngoc Quyen Street",
+      "lat": 21.03483,
+      "lon": 105.85352,
+      "source": "https://www.openstreetmap.org/node/5398647622",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "hong-dang-pharmacy",
+      "category": "medical",
+      "name": "Hong Dang 5 Pharmacy",
+      "about": "Pharmacy listed on OpenStreetMap.",
+      "address": "Hang Chieu Street",
+      "lat": 21.0372,
+      "lon": 105.85162,
+      "source": "https://www.openstreetmap.org/node/11655143936",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "old-quarter",
+      "category": "stays",
+      "name": "Old Quarter, north of Hoan Kiem Lake",
+      "about": "The centre of the old town. Can be noisy and busy, with many hostels and bars close by.",
+      "source": "https://en.wikivoyage.org/wiki/Hanoi",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "cathedral-area",
+      "category": "stays",
+      "name": "Around the Cathedral",
+      "about": "Area near St. Joseph's Cathedral with places to stay.",
+      "source": "https://en.wikivoyage.org/wiki/Hanoi",
+      "checked": "2026-12-22"
+    }
+  ],
+  "keyNumbers": [
+    {
+      "name": "Police",
+      "number": "113",
+      "source": "https://www.gov.uk/foreign-travel-advice/vietnam/getting-help"
+    },
+    {
+      "name": "Fire",
+      "number": "114",
+      "source": "https://www.gov.uk/foreign-travel-advice/vietnam/getting-help"
+    },
+    {
+      "name": "Ambulance",
+      "number": "115",
+      "source": "https://www.gov.uk/foreign-travel-advice/vietnam/getting-help"
+    },
+    {
+      "name": "Search and rescue",
+      "number": "112",
+      "source": "https://www.gov.uk/foreign-travel-advice/vietnam/getting-help"
+    }
+  ]
+}

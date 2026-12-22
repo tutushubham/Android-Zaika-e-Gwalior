@@ -1,0 +1,224 @@
+{
+  "id": "hcmc",
+  "name": "Ho Chi Minh City",
+  "currency": "VND",
+  "categories": [
+    {
+      "id": "historical",
+      "name": "Historical places"
+    },
+    {
+      "id": "worship",
+      "name": "Places of worship"
+    },
+    {
+      "id": "markets",
+      "name": "Food areas and markets"
+    },
+    {
+      "id": "medical",
+      "name": "Medical"
+    },
+    {
+      "id": "stays",
+      "name": "Places to stay"
+    }
+  ],
+  "places": [
+    {
+      "id": "independence-palace",
+      "category": "historical",
+      "name": "Independence Palace",
+      "about": "Also called Reunification Hall. It was the home and workplace of the president of South Vietnam and is now a public landmark.",
+      "lat": 10.77694,
+      "lon": 106.69528,
+      "source": "https://en.wikipedia.org/wiki/Independence_Palace",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "war-remnants-museum",
+      "category": "historical",
+      "name": "War Remnants Museum",
+      "about": "Museum about the First Indochina War and the Vietnam War.",
+      "address": "28 Vo Van Tan Street",
+      "lat": 10.77948,
+      "lon": 106.69213,
+      "source": "https://en.wikipedia.org/wiki/War_Remnants_Museum",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "central-post-office",
+      "category": "historical",
+      "name": "Saigon Central Post Office",
+      "about": "Post office on Paris Commune Square, next to the cathedral.",
+      "lat": 10.78,
+      "lon": 106.7,
+      "source": "https://en.wikipedia.org/wiki/Saigon_Central_Post_Office",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "city-museum",
+      "category": "historical",
+      "name": "Museum of Ho Chi Minh City",
+      "about": "City museum in the former Gia Long Palace, near the Independence Palace.",
+      "lat": 10.77611,
+      "lon": 106.69972,
+      "source": "https://en.wikipedia.org/wiki/Museum_of_Ho_Chi_Minh_City",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "opera-house",
+      "category": "historical",
+      "name": "Saigon Opera House",
+      "about": "French colonial opera house completed in 1900.",
+      "lat": 10.7767,
+      "lon": 106.70322,
+      "source": "https://en.wikipedia.org/wiki/Ho_Chi_Minh_City_Opera_House",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "jade-emperor-pagoda",
+      "category": "worship",
+      "name": "Jade Emperor Pagoda",
+      "about": "Temple with Taoist, Buddhist and Confucian elements, founded by a Chinese merchant.",
+      "lat": 10.79171,
+      "lon": 106.69789,
+      "source": "https://en.wikipedia.org/wiki/Jade_Emperor_Pagoda",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "notre-dame-cathedral",
+      "category": "worship",
+      "name": "Notre-Dame Cathedral Basilica of Saigon",
+      "about": "Catholic basilica built between 1877 and 1880.",
+      "lat": 10.77972,
+      "lon": 106.69917,
+      "source": "https://en.wikipedia.org/wiki/Notre-Dame_Cathedral_Basilica_of_Saigon",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "mariamman-temple",
+      "category": "worship",
+      "name": "Mariamman Temple",
+      "about": "Hindu temple to the goddess Mariamman, built in the late 19th century by Tamil traders.",
+      "lat": 10.7723,
+      "lon": 106.6956,
+      "source": "https://en.wikipedia.org/wiki/Mariamman_Temple,_Ho_Chi_Minh_City",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "vinh-nghiem-pagoda",
+      "category": "worship",
+      "name": "Vinh Nghiem Pagoda",
+      "about": "Pagoda in traditional Vietnamese style built in concrete, with a seven-storey tower.",
+      "address": "339 Nam Ky Khoi Nghia Street",
+      "lat": 10.7904,
+      "lon": 106.6823,
+      "source": "https://en.wikipedia.org/wiki/V%C4%A9nh_Nghi%C3%AAm_Pagoda,_Ho_Chi_Minh_City",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "giac-lam-pagoda",
+      "category": "worship",
+      "name": "Giac Lam Pagoda",
+      "about": "Buddhist temple built in 1744, one of the oldest in the city.",
+      "address": "565 Lac Long Quan Street",
+      "lat": 10.77944,
+      "lon": 106.64917,
+      "source": "https://en.wikipedia.org/wiki/Gi%C3%A1c_L%C3%A2m_Temple",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "tue-thanh-assembly-hall",
+      "category": "worship",
+      "name": "Tue Thanh Assembly Hall",
+      "about": "Place of worship in Cholon.",
+      "address": "710 Nguyen Trai Street",
+      "lat": 10.75356,
+      "lon": 106.66119,
+      "source": "https://www.openstreetmap.org/way/1497050780",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "ben-thanh-market",
+      "category": "markets",
+      "name": "Ben Thanh Market",
+      "about": "Central market, one of the city's oldest surviving structures and a well-known symbol of it.",
+      "lat": 10.77252,
+      "lon": 106.69802,
+      "source": "https://en.wikipedia.org/wiki/B%E1%BA%BFn_Th%C3%A0nh_Market",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "binh-tay-market",
+      "category": "markets",
+      "name": "Binh Tay Market",
+      "about": "The largest market in Cholon, the city's Chinatown side.",
+      "lat": 10.74938,
+      "lon": 106.65108,
+      "source": "https://en.wikipedia.org/wiki/B%C3%ACnh_T%C3%A2y_Market",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "cho-ray-hospital",
+      "category": "medical",
+      "name": "Cho Ray Hospital",
+      "about": "The largest general hospital in the city and the south.",
+      "lat": 10.7572,
+      "lon": 106.6598,
+      "source": "https://en.wikipedia.org/wiki/Cho_Ray_Hospital",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "fv-hospital",
+      "category": "medical",
+      "name": "FV (Franco-Vietnamese) Hospital",
+      "about": "Private hospital opened in 2003 by French doctors, in the Phu My Hung area south of the centre.",
+      "lat": 10.73233,
+      "lon": 106.7185,
+      "source": "https://en.wikipedia.org/wiki/Franco-Vietnamese_Hospital",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "pharmacity-bui-vien",
+      "category": "medical",
+      "name": "Pharmacity, Bui Vien area",
+      "about": "Pharmacy listed on OpenStreetMap.",
+      "address": "Alley 28 Bui Vien",
+      "lat": 10.76895,
+      "lon": 106.69405,
+      "source": "https://www.openstreetmap.org/node/4559392591",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "pham-ngu-lao",
+      "category": "stays",
+      "name": "Pham Ngu Lao and Bui Vien, District 1",
+      "about": "The main backpacker area, with many small hotels in its lanes, 10 to 15 minutes on foot from Ben Thanh Market.",
+      "source": "https://en.wikivoyage.org/wiki/Ho_Chi_Minh_City",
+      "checked": "2026-12-22"
+    }
+  ],
+  "keyNumbers": [
+    {
+      "name": "Police",
+      "number": "113",
+      "source": "https://www.gov.uk/foreign-travel-advice/vietnam/getting-help"
+    },
+    {
+      "name": "Fire",
+      "number": "114",
+      "source": "https://www.gov.uk/foreign-travel-advice/vietnam/getting-help"
+    },
+    {
+      "name": "Ambulance",
+      "number": "115",
+      "source": "https://www.gov.uk/foreign-travel-advice/vietnam/getting-help"
+    },
+    {
+      "name": "Search and rescue",
+      "number": "112",
+      "source": "https://www.gov.uk/foreign-travel-advice/vietnam/getting-help"
+    }
+  ]
+}
