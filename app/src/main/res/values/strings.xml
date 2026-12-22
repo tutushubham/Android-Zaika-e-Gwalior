@@ -21,8 +21,6 @@
     <string name="cancel">Cancel</string>
     <string name="tool_phrases">Phrases</string>
     <string name="place">Place</string>
-    <string name="city_picker">%1$s ▾</string>
-    <string name="city_change">change city</string>
     <string name="city_broken">This city\'s guide could not be opened.</string>
     <string name="photo_credit">Photo: %1$s</string>
     <string name="open_in_maps">Open in maps</string>
@@ -45,11 +43,21 @@
     <string name="phrases_say">Say it like: %1$s</string>
     <string name="phrases_from_model">Written on this phone by Gemini Nano. Check it with a local if it matters.</string>
     <string name="phrases_from_book">From the built-in phrasebook.</string>
-    <string name="phrases_no_match">No phrase for that yet. Try simpler words, like \"bill\" or \"toilet\".</string>
+    <string name="phrases_no_match">No phrase for that yet.</string>
     <string name="phrases_download">Download the on-device model</string>
     <string name="phrases_state_checking">Checking for the on-device model…</string>
     <string name="phrases_state_ready">On-device model ready. What you type stays on this phone.</string>
     <string name="phrases_state_download">The on-device model can be downloaded. Until then, the phrasebook answers.</string>
     <string name="phrases_state_downloading">Downloading the on-device model. The phrasebook answers meanwhile.</string>
     <string name="phrases_state_unavailable">This phone has no on-device model, so the built-in phrasebook answers.</string>
+    <string name="phrases_search">Search phrases</string>
+    <string name="phrases_search_clear">Clear search</string>
+    <string name="phrases_group_greetings">Greetings</string>
+    <string name="phrases_group_food">Food</string>
+    <string name="phrases_group_shopping">Shopping</string>
+    <string name="phrases_group_getting_around">Getting around</string>
+    <string name="phrases_group_help">Help</string>
+    <string name="show_full_screen">show full screen</string>
+    <string name="show_turn">Turn to face them</string>
+    <string name="close">Close</string>
 </resources>

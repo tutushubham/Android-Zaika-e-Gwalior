@@ -10,6 +10,7 @@ One `app` module: one app, one developer, about two weeks to the trip. A second 
 
 | Package | Holds |
 |---|---|
+| `design` | City colour themes and shapes, tile art, Vietnamese text; the only experimental Material opt-ins (`Expressive.kt`) |
 | `guide` | City data, categories, list, place (F1, F6, the maps hand-off) |
 | `currency` | Rate source, cache, converter (F2) |
 | `phrases` | Phrasebook, on-device helper, translation (F3) |
@@ -22,15 +23,15 @@ Each package keeps its logic in plain Kotlin, tested on the JVM, with Android ty
 `app/src/main/assets/cities/<cityId>/city.json` with the photos beside it. The app lists the folders, so a new city is files only (R3).
 
 ```json
-{"id": "hanoi", "name": "Hanoi", "currency": "VND",
- "categories": [{"id": "historical", "name": "Historical places", "image": "historical.webp"}],
+{"id": "hanoi", "name": "Hanoi", "currency": "VND", "theme": "jade",
+ "categories": [{"id": "historical", "name": "Historical places", "localName": "Di tích", "image": "historical.webp"}],
  "places": [{"id": "temple-of-literature", "category": "historical", "name": "...", "about": "...",
              "address": "...", "lat": 0.0, "lon": 0.0, "image": "...",
              "source": "...", "imageCredit": "...", "checked": "2026-12-22"}],
  "keyNumbers": [{"name": "Police", "number": "113", "source": "..."}]}
 ```
 
-`image` is optional on a category and a place (a placeholder is shown), as are `lat` and `lon`, which go together; a place with an image needs `imageCredit`. A category has no credit field, so its image is one that a place credits. Every other field is required and a misspelt one is rejected. `id` is the folder name.
+`theme` (`jade`, `vermilion`, `sea` or `lantern`; none or unknown means `jade`) and a category's `localName` are optional. `image` is optional on a category and a place (a placeholder is shown), as are `lat` and `lon`, which go together; a place with an image needs `imageCredit`. A category has no credit field, so its image is one that a place credits. Every other field is required and a misspelt one is rejected. `id` is the folder name.
 
 A test reads every city folder and fails on a missing source, an unknown category or a missing image. In the app, a city that fails these checks says it could not be opened and the others still work.
 

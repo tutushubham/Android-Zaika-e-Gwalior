@@ -2,9 +2,10 @@
   "id": "sample",
   "name": "Sample City",
   "currency": "VND",
+  "theme": "jade",
   "categories": [
-    {"id": "historical", "name": "Historical places (sample)"},
-    {"id": "food", "name": "Food (sample)"}
+    {"id": "historical", "name": "Historical places (sample)", "localName": "Di tích"},
+    {"id": "food", "name": "Food (sample)", "localName": "Chợ · Ẩm thực"}
   ],
   "places": [
     {

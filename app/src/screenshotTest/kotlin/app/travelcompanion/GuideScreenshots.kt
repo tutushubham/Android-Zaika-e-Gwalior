@@ -18,10 +18,17 @@ import com.android.tools.screenshot.PreviewTest
 @Preview(name = "light", widthDp = 360, heightDp = 640)
 @Preview(name = "dark", widthDp = 360, heightDp = 640, uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Preview(name = "large-text", widthDp = 360, heightDp = 640, fontScale = 2f)
+@Preview(name = "short", widthDp = 640, heightDp = 360)
 annotation class PhonePreviews
 
 private val categories =
-    listOf(Category("historical", "Historical places"), Category("food", "Food"), Category("museums", "Museums and galleries"))
+    listOf(
+        Category("historical", "Historical places", localName = "Di tích"),
+        Category("worship", "Places of worship", localName = "Chùa · Đền"),
+        Category("food", "Markets and food", localName = "Chợ · Ẩm thực"),
+        Category("medical", "Medical", localName = "Y tế"),
+        Category("museums", "Museums and galleries"),
+    )
 
 private val place =
     Place(
@@ -36,7 +43,18 @@ private val place =
 
 private val places = listOf(place, place.copy(id = "gate", name = "Old Gate", about = "A gate."))
 
-private val guide = HomeState.Guide(City("sample", "Sample City", "VND", categories, places, emptyList()), categories, emptyList())
+private val guide =
+    HomeState.Guide(City("sample", "Sample City", "VND", categories, places, emptyList()), categories, emptyList())
+
+private val cities =
+    listOf(
+        CityChoice("sample", "Hanoi"),
+        CityChoice("hcmc", "Ho Chi Minh City"),
+        CityChoice("danang", "Da Nang"),
+        CityChoice("hoian", "Hoi An"),
+    )
+
+private fun themed(theme: String) = guide.copy(city = guide.city.copy(theme = theme), choices = cities)
 
 @Composable
 private fun Home(state: HomeState) {
@@ -49,9 +67,24 @@ private fun Home(state: HomeState) {
 fun HomeShot() = Home(guide)
 
 @PreviewTest
+@PhonePreviews
+@Composable
+fun HomeWithSwitcherShot() = Home(themed("jade"))
+
+@PreviewTest
 @Preview(widthDp = 360, heightDp = 640)
 @Composable
-fun HomeWithPickerShot() = Home(guide.copy(choices = listOf(CityChoice("sample", "Sample City"), CityChoice("other", "Other"))))
+fun HomeVermilionShot() = Home(themed("vermilion"))
+
+@PreviewTest
+@Preview(widthDp = 360, heightDp = 640)
+@Composable
+fun HomeSeaShot() = Home(themed("sea"))
+
+@PreviewTest
+@Preview(widthDp = 360, heightDp = 640)
+@Composable
+fun HomeLanternShot() = Home(themed("lantern"))
 
 @PreviewTest
 @Preview(widthDp = 360, heightDp = 640)
@@ -59,7 +92,7 @@ fun HomeWithPickerShot() = Home(guide.copy(choices = listOf(CityChoice("sample",
 fun HomeLoadingShot() = Home(HomeState.Loading)
 
 @PreviewTest
-@Preview(widthDp = 360, heightDp = 640)
+@PhonePreviews
 @Composable
 fun HomeBrokenShot() = Home(HomeState.Broken(listOf(CityChoice("other", "Other City"))))
 

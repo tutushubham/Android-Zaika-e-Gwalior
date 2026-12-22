@@ -33,4 +33,26 @@ class PhrasebookTest {
             assert(phrase.vietnamese.isNotBlank() && phrase.sayItLike.isNotBlank() && phrase.english.isNotBlank())
         }
     }
+
+    @Test
+    fun aBlankSearchListsEveryPhraseByGroup() {
+        val groups = Phrasebook.search("  ")
+        assertEquals(Phrasebook.all.toSet(), groups.flatMap { it.second }.toSet())
+        assertEquals(Phrasebook.all.size, groups.sumOf { it.second.size })
+        // Help has no phrases yet, so it has no heading.
+        assertEquals(
+            listOf(PhraseGroup.Greetings, PhraseGroup.Food, PhraseGroup.Shopping, PhraseGroup.GettingAround),
+            groups.map { it.first },
+        )
+    }
+
+    @Test
+    fun searchReadsEnglishKeywordsAndVietnameseWithoutMarks() {
+        fun found(query: String) = Phrasebook.search(query).flatMap { it.second }.map { it.english }
+        assertEquals(listOf("Where is the toilet?"), found("TOILET"))
+        assertEquals(listOf("Not spicy"), found("chil"))
+        assertEquals(listOf("The bill, please"), found("tinh tien"))
+        assertEquals(listOf("Where is the toilet?"), found("o dau"))
+        assertEquals(emptyList<String>(), found("motorbike"))
+    }
 }
