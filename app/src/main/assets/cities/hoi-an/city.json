@@ -1,0 +1,222 @@
+{
+  "id": "hoi-an",
+  "name": "Hoi An",
+  "currency": "VND",
+  "theme": "lantern",
+  "categories": [
+    {
+      "id": "historical",
+      "name": "Historical places",
+      "localName": "Di tích"
+    },
+    {
+      "id": "worship",
+      "name": "Places of worship",
+      "localName": "Chùa · Đền"
+    },
+    {
+      "id": "markets",
+      "name": "Food areas and markets",
+      "localName": "Chợ · Ẩm thực"
+    },
+    {
+      "id": "medical",
+      "name": "Medical",
+      "localName": "Y tế"
+    },
+    {
+      "id": "stays",
+      "name": "Places to stay",
+      "localName": "Chỗ ở"
+    }
+  ],
+  "places": [
+    {
+      "id": "ancient-town",
+      "category": "historical",
+      "name": "Hoi An Ancient Town",
+      "about": "Old trading port, busy with foreign traders from the 15th to the 19th century, with over a thousand preserved old buildings and sites.",
+      "source": "https://en.wikipedia.org/wiki/H%E1%BB%99i_An_Ancient_Town",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "japanese-bridge",
+      "category": "historical",
+      "name": "Japanese Covered Bridge",
+      "about": "Footbridge with a temple on it, built by Japanese merchants in the late 16th century and repaired many times since.",
+      "lat": 15.87707,
+      "lon": 108.32601,
+      "source": "https://en.wikipedia.org/wiki/Japanese_Bridge",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "tan-ky-house",
+      "category": "historical",
+      "name": "Tan Ky House",
+      "about": "Old house kept as a museum.",
+      "address": "Nguyen Thai Hoc Street",
+      "lat": 15.87646,
+      "lon": 108.32783,
+      "source": "https://www.openstreetmap.org/way/595299310",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "phung-hung-house",
+      "category": "historical",
+      "name": "Phung Hung Ancient House",
+      "about": "Old house open to visitors.",
+      "address": "Tran Phu Street",
+      "lat": 15.87704,
+      "lon": 108.32632,
+      "source": "https://www.openstreetmap.org/node/5153761923",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "my-son",
+      "category": "historical",
+      "name": "My Son Sanctuary",
+      "about": "Group of Cham temple towers, once a religious and political centre of Champa, about 45 km from Hoi An.",
+      "lat": 15.76667,
+      "lon": 108.11667,
+      "source": "https://vi.wikipedia.org/wiki/Th%C3%A1nh_%C4%91%E1%BB%8Ba_M%E1%BB%B9_S%C6%A1n",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "fujian-assembly-hall",
+      "category": "worship",
+      "name": "Fujian Assembly Hall",
+      "about": "Assembly hall of the Fujian Chinese community, used for worship.",
+      "address": "46 Tran Phu Street",
+      "lat": 15.87814,
+      "lon": 108.33099,
+      "source": "https://www.openstreetmap.org/way/320722329",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "quan-cong-temple",
+      "category": "worship",
+      "name": "Quan Cong Temple",
+      "about": "Temple in the old town.",
+      "address": "24 Tran Phu Street",
+      "lat": 15.87754,
+      "lon": 108.33139,
+      "source": "https://www.openstreetmap.org/way/631064893",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "chuc-thanh-pagoda",
+      "category": "worship",
+      "name": "Chuc Thanh Pagoda",
+      "about": "Pagoda north of the old town.",
+      "address": "Thich Quang Duc Street",
+      "lat": 15.88897,
+      "lon": 108.32704,
+      "source": "https://www.openstreetmap.org/relation/2836882",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "hoi-an-market",
+      "category": "markets",
+      "name": "Hoi An Market",
+      "about": "Market by the river in the old town.",
+      "address": "Bach Dang Street",
+      "lat": 15.87682,
+      "lon": 108.33134,
+      "source": "https://www.openstreetmap.org/way/35952504",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "pacific-hospital",
+      "category": "medical",
+      "name": "Pacific Hospital",
+      "about": "Hospital on Phan Dinh Phung.",
+      "address": "Phan Dinh Phung Street",
+      "lat": 15.88432,
+      "lon": 108.32804,
+      "source": "https://www.openstreetmap.org/node/4732061922",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "hoi-an-medical-centre",
+      "category": "medical",
+      "name": "Hoi An Area Medical Centre",
+      "about": "Public medical centre (Trung tam Y te khu vuc Hoi An).",
+      "address": "4 Tran Hung Dao Street",
+      "lat": 15.88046,
+      "lon": 108.33259,
+      "source": "https://www.openstreetmap.org/way/1226662837",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "abc-pharmacy",
+      "category": "medical",
+      "name": "ABC Pharmacy",
+      "about": "Pharmacy listed on OpenStreetMap.",
+      "address": "29 Hoang Dieu Street",
+      "lat": 15.87723,
+      "lon": 108.33286,
+      "source": "https://www.openstreetmap.org/way/757417502",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "anh-duc-pharmacy",
+      "category": "medical",
+      "name": "Anh Duc Pharmacy",
+      "about": "Pharmacy listed on OpenStreetMap.",
+      "address": "49 Le Quy Don Street",
+      "lat": 15.87969,
+      "lon": 108.32371,
+      "source": "https://www.openstreetmap.org/way/393968675",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "pharmacy-213",
+      "category": "medical",
+      "name": "Pharmacy 213",
+      "about": "Pharmacy listed on OpenStreetMap.",
+      "address": "213 Hung Vuong Street",
+      "lat": 15.87908,
+      "lon": 108.32199,
+      "source": "https://www.openstreetmap.org/node/13893913017",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "near-old-town",
+      "category": "stays",
+      "name": "Near the Old Town",
+      "about": "Around Hai Ba Trung and Ba Trieu streets, where many budget places cluster.",
+      "source": "https://en.wikivoyage.org/wiki/Hoi_An",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "cua-dai",
+      "category": "stays",
+      "name": "Cua Dai Road",
+      "about": "Road running east from town, a longer trip from the old streets.",
+      "source": "https://en.wikivoyage.org/wiki/Hoi_An",
+      "checked": "2026-12-22"
+    }
+  ],
+  "keyNumbers": [
+    {
+      "name": "Police",
+      "number": "113",
+      "source": "https://www.gov.uk/foreign-travel-advice/vietnam/getting-help"
+    },
+    {
+      "name": "Fire",
+      "number": "114",
+      "source": "https://www.gov.uk/foreign-travel-advice/vietnam/getting-help"
+    },
+    {
+      "name": "Ambulance",
+      "number": "115",
+      "source": "https://www.gov.uk/foreign-travel-advice/vietnam/getting-help"
+    },
+    {
+      "name": "Search and rescue",
+      "number": "112",
+      "source": "https://www.gov.uk/foreign-travel-advice/vietnam/getting-help"
+    }
+  ]
+}

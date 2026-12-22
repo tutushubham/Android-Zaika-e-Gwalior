@@ -1,0 +1,225 @@
+{
+  "id": "da-nang",
+  "name": "Da Nang",
+  "currency": "VND",
+  "theme": "sea",
+  "categories": [
+    {
+      "id": "historical",
+      "name": "Historical places",
+      "localName": "Di tích"
+    },
+    {
+      "id": "worship",
+      "name": "Places of worship",
+      "localName": "Chùa · Đền"
+    },
+    {
+      "id": "markets",
+      "name": "Food areas and markets",
+      "localName": "Chợ · Ẩm thực"
+    },
+    {
+      "id": "medical",
+      "name": "Medical",
+      "localName": "Y tế"
+    },
+    {
+      "id": "stays",
+      "name": "Places to stay",
+      "localName": "Chỗ ở"
+    }
+  ],
+  "places": [
+    {
+      "id": "cham-museum",
+      "category": "historical",
+      "name": "Museum of Cham Sculpture",
+      "about": "Museum of Cham sculpture near the Han River, reported to date from 1915.",
+      "lat": 16.05989,
+      "lon": 108.22264,
+      "source": "https://en.wikipedia.org/wiki/Museum_of_Cham_Sculpture",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "dien-hai-citadel",
+      "category": "historical",
+      "name": "Dien Hai Citadel",
+      "about": "Fort first built in 1813 to guard Da Nang and rebuilt in 1823 in the European Vauban style.",
+      "source": "https://vi.wikipedia.org/wiki/Th%C3%A0nh_%C4%90i%E1%BB%87n_H%E1%BA%A3i",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "hai-van-pass",
+      "category": "historical",
+      "name": "Hai Van Pass",
+      "about": "Mountain pass of about 21 km on the border with Hue, named for the sea mists.",
+      "lat": 16.2,
+      "lon": 108.13333,
+      "source": "https://en.wikipedia.org/wiki/H%E1%BA%A3i_V%C3%A2n_Pass",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "da-nang-cathedral",
+      "category": "worship",
+      "name": "Da Nang Cathedral",
+      "about": "Catholic cathedral of the Da Nang diocese, often called the Rooster Church.",
+      "address": "156 Tran Phu Street",
+      "source": "https://vi.wikipedia.org/wiki/Nh%C3%A0_th%E1%BB%9D_ch%C3%ADnh_t%C3%B2a_%C4%90%C3%A0_N%E1%BA%B5ng",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "linh-ung-pagoda",
+      "category": "worship",
+      "name": "Linh Ung Pagoda, Son Tra",
+      "about": "Buddhist place of worship on the Son Tra peninsula.",
+      "address": "Hoang Sa Road",
+      "lat": 16.10016,
+      "lon": 108.27841,
+      "source": "https://www.openstreetmap.org/way/486703049",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "marble-mountains",
+      "category": "worship",
+      "name": "Marble Mountains",
+      "about": "Five marble and limestone hills south of the city, named after the five elements.",
+      "source": "https://en.wikipedia.org/wiki/Marble_Mountains_(Vietnam)",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "han-market",
+      "category": "markets",
+      "name": "Han Market",
+      "about": "Central market dating from 1940, between Tran Phu and Bach Dang streets.",
+      "lat": 16.06833,
+      "lon": 108.22417,
+      "source": "https://vi.wikipedia.org/wiki/Ch%E1%BB%A3_H%C3%A0n",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "con-market",
+      "category": "markets",
+      "name": "Con Market",
+      "about": "Market in the city centre.",
+      "lat": 16.06778,
+      "lon": 108.21417,
+      "source": "https://vi.wikipedia.org/wiki/Ch%E1%BB%A3_C%E1%BB%93n",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "son-tra-night-market",
+      "category": "markets",
+      "name": "Son Tra Night Market",
+      "about": "Night market east of the Han River.",
+      "address": "Cao Ba Quat Street",
+      "lat": 16.06072,
+      "lon": 108.23152,
+      "source": "https://www.openstreetmap.org/way/1556362196",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "da-nang-hospital",
+      "category": "medical",
+      "name": "Da Nang Hospital",
+      "about": "The largest hospital in the city.",
+      "lat": 16.07272,
+      "lon": 108.21568,
+      "source": "https://en.wikipedia.org/wiki/Da_Nang_Hospital",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "c-hospital",
+      "category": "medical",
+      "name": "Da Nang C Hospital",
+      "about": "Hospital in the Thach Thang area.",
+      "address": "122 Hai Phong Street",
+      "lat": 16.07319,
+      "lon": 108.21664,
+      "source": "https://www.openstreetmap.org/way/372433951",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "hoan-my-hospital",
+      "category": "medical",
+      "name": "Hoan My Da Nang Hospital",
+      "about": "Hospital on Nguyen Van Linh.",
+      "address": "291 Nguyen Van Linh Street",
+      "lat": 16.0594,
+      "lon": 108.20988,
+      "source": "https://www.openstreetmap.org/node/729405662",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "family-medical-practice",
+      "category": "medical",
+      "name": "Family Medical Practice Danang",
+      "about": "Doctors' clinic.",
+      "address": "Nguyen Van Linh Street",
+      "lat": 16.06061,
+      "lon": 108.21513,
+      "source": "https://www.openstreetmap.org/node/6320067585",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "long-chau-pharmacy",
+      "category": "medical",
+      "name": "Long Chau Pharmacy",
+      "about": "Pharmacy listed on OpenStreetMap.",
+      "address": "264 Ong Ich Khiem Street",
+      "lat": 16.06937,
+      "lon": 108.2136,
+      "source": "https://www.openstreetmap.org/node/13997634401",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "truong-sinh-pharmacy",
+      "category": "medical",
+      "name": "Truong Sinh Pharmacy",
+      "about": "Pharmacy listed on OpenStreetMap.",
+      "address": "Le Dinh Duong Street",
+      "lat": 16.06172,
+      "lon": 108.21956,
+      "source": "https://www.openstreetmap.org/node/13288569370",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "my-khe-beach",
+      "category": "stays",
+      "name": "My Khe Beach",
+      "about": "Beachfront lined with hotels: high-rises towards the north end, roomier resorts further south and farther from town.",
+      "source": "https://en.wikivoyage.org/wiki/Da_Nang",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "han-riverside",
+      "category": "stays",
+      "name": "Han River, Tran Hung Dao Street",
+      "about": "East side of the river, with many small hotels.",
+      "source": "https://en.wikivoyage.org/wiki/Da_Nang",
+      "checked": "2026-12-22"
+    }
+  ],
+  "keyNumbers": [
+    {
+      "name": "Police",
+      "number": "113",
+      "source": "https://www.gov.uk/foreign-travel-advice/vietnam/getting-help"
+    },
+    {
+      "name": "Fire",
+      "number": "114",
+      "source": "https://www.gov.uk/foreign-travel-advice/vietnam/getting-help"
+    },
+    {
+      "name": "Ambulance",
+      "number": "115",
+      "source": "https://www.gov.uk/foreign-travel-advice/vietnam/getting-help"
+    },
+    {
+      "name": "Search and rescue",
+      "number": "112",
+      "source": "https://www.gov.uk/foreign-travel-advice/vietnam/getting-help"
+    }
+  ]
+}
