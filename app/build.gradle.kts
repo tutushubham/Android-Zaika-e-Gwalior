@@ -55,6 +55,11 @@ android {
     }
 }
 
+// CityDataTest reads the assets from disk, so a change to them alone must run the tests again.
+tasks.withType<Test>().configureEach {
+    inputs.dir("src/main/assets").withPathSensitivity(PathSensitivity.RELATIVE)
+}
+
 tasks.matching { it.name == "check" }.configureEach { dependsOn("testDebugScreenshotTestDefaultTestSuite") }
 
 dependencies {
