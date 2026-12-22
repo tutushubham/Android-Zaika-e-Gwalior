@@ -29,7 +29,7 @@ data class Place(
     val category: String,
     val name: String,
     val about: String,
-    val address: String,
+    val address: String = "",
     val lat: Double? = null,
     val lon: Double? = null,
     val image: String? = null,
@@ -85,7 +85,6 @@ fun City.problems(
             if (it.category !in known) add("$what: unknown category \"${it.category}\"")
             required(it.name, "$what: name")
             required(it.about, "$what: about")
-            required(it.address, "$what: address")
             required(it.source, "$what: source")
             if (!isDate(it.checked)) add("$what: checked is not a date like 2026-12-22")
             present(it.image, what)

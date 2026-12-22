@@ -53,6 +53,17 @@ class CityDataTest {
         assertEquals(listOf("place \"p\": source is missing"), parseCity(json).problems("x", emptySet()))
     }
 
+    // An address that could not be confirmed is left out, not guessed.
+    @Test
+    fun anAddressMayBeLeftOut() {
+        val json =
+            """{"id":"x","name":"X","currency":"VND","categories":[{"id":"c","name":"C"}],
+            "places":[{"id":"p","category":"c","name":"P","about":"A","source":"S","checked":"2026-12-22"}],"keyNumbers":[]}"""
+        val parsed = parseCity(json)
+        assertEquals(emptyList<String>(), parsed.problems("x", emptySet()))
+        assertEquals("geo:0,0?q=P, X", mapsUri(parsed.places.single(), "X") { it })
+    }
+
     @Test
     fun anUnknownCategoryFails() {
         assertEquals(listOf("place \"p\": unknown category \"z\""), problemsWith(place.copy(category = "z")))

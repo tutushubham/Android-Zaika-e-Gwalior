@@ -64,5 +64,5 @@ fun mapsUri(
     if (place.lat != null && place.lon != null) {
         "geo:${place.lat},${place.lon}?q=${place.lat},${place.lon}(${encode(place.name)})"
     } else {
-        "geo:0,0?q=${encode("${place.name}, ${place.address}, $cityName")}"
+        "geo:0,0?q=${encode(listOf(place.name, place.address, cityName).filter { it.isNotBlank() }.joinToString())}"
     }

@@ -49,7 +49,9 @@ fun PlaceScreen(
             }
             Text(place.name, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
             Text(place.about, style = MaterialTheme.typography.bodyLarge)
-            SelectionContainer { Text(place.address, style = MaterialTheme.typography.bodyMedium) }
+            if (place.address.isNotBlank()) {
+                SelectionContainer { Text(place.address, style = MaterialTheme.typography.bodyMedium) }
+            }
             Button(onClick = onOpenMaps) { Text(stringResource(R.string.open_in_maps)) }
             Text(
                 stringResource(R.string.source_checked, place.source, place.checked),
