@@ -27,9 +27,55 @@ The app ships on Google Play.
 
 An itinerary is personal data: it is entered on the phone and never committed to this repository.
 
+## Users
+The owner and their travel companions, on their first trip to Vietnam: standing in a street, one-handed, often on a weak or no connection, not reading Vietnamese. Later, any traveller from Google Play.
+
+## Smallest useful version
+What must work on the trip, in the order it is built:
+1. The city guide for the cities on the trip (F1) with key numbers (F6), fully offline.
+2. Currency conversion, VND against the home currency, with the last rate kept (F2).
+3. Short phrases to show a local, from a bundled phrasebook (F3). The phrase helper in the app is the start of this.
+
+Itinerary (F5) comes next and nearby places (F4) after it: a notes app and the maps app cover both on a first trip. Opening a place in the maps app is part of F1. Play release (R1) does not block the trip: it can be side-loaded.
+
+## Success measures
+Checked on the test phone before departure and by the owner after the trip. The app collects no analytics.
+- In airplane mode after install, every guide page, key number, the last currency rate and the phrasebook open.
+- A price is converted, and a phrase is on screen, in at most 3 taps from the first screen, plus typing.
+- The app cold starts in under 2 seconds on the test phone.
+- Adding a second sample city changes data files only (R3).
+- After the trip the owner says it was used and lists what was missing.
+
+## The old app
+| Old feature | Outcome | Reason |
+|---|---|---|
+| Splash screen (fixed 4 s) | Removed | It only delays; the system splash is enough |
+| Language choice screen, Hindi and English | Replaced | English content; a translated app would follow the system language. Hindi is an open question |
+| Historical places | Kept | A category of the city guide (F1) |
+| Places of worship | Kept | A category of the city guide |
+| Hotels | Replaced | A "places to stay" category only if the content card finds sources we may ship; prices go stale |
+| Medical facilities | Kept | Hospitals and pharmacies as a category; useful in an emergency |
+| Nearby places | Replaced | Nearby places from the city data (F4) |
+| Key numbers | Kept | F6 |
+| Toilets list and map | Removed | Depended on a Gwalior list and a Places API key; toilets can return as a category if there is data |
+| Nearest facilities (hand-off to maps and dialler) | Kept | The hand-off is how F4 and F6 work |
+| About, with personal phone numbers | Replaced | About with licences and sources (R2), no personal numbers |
+| Card slider look (category, list, place) | Kept | The flow is kept, redrawn (`design.md`); the old slider code is not |
+
+## Risks
+| Risk | Effect | Answer |
+|---|---|---|
+| About two weeks to the trip | Not everything in phase 2 is ready | Build in the order above; anything unfinished drops from the end |
+| Cities not chosen | Content and design samples cannot start | Owner question below; content is data, so code does not wait |
+| Text and photos we may not ship | Play rejection or takedown (R2) | Only sources with a recorded licence; a place may ship without a photo |
+| Facts and Vietnamese phrases are wrong | A bad experience in the street | Record source and date; a native speaker checks the phrases |
+| Stale currency rate | Wrong price judgement | Always show the rate's date |
+| On-device model absent on the phone | No generated phrases | The bundled phrasebook is the base, not the model |
+
 ## Open questions
-- Which cities, and their order.
-- Is Hindi still wanted beside English?
+- Which cities are on the trip, and in what order.
+- Which home currency to convert from. Assumed INR, with others selectable.
+- Is Hindi still wanted beside English? Assumed no for the first edition.
 - A new app name and package name, if the old app was never published.
 
 ## Research
