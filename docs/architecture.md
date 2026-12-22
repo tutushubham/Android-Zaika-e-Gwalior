@@ -6,7 +6,70 @@ One Gradle module, `app`, in Kotlin and Compose, from the factory's Android temp
 Stack: AGP 9.5.3, Kotlin 2.4.21, Gradle 9.9.2, Compose BOM 2026.11.01, `compileSdk` 37.2, `targetSdk` 36, `minSdk` 26, JDK 21. `applicationId` stays `com.iiitm.android.gwalior_tourism`; the code namespace is `app.travelcompanion`. The app uses no key yet; one that is added comes from an untracked local file. Passwords and network settings stay out of the repository, and `checkTrackedFiles` fails the build if one is tracked.
 
 ## Target
-Kotlin and Compose on the factory's Android template and shared libraries, one screen per kind of page, city content as data, local storage on the phone. The architecture card settles the modules, libraries and versions.
+One `app` module: one app, one developer, about two weeks to the trip. A second module or library waits for a second user of the code.
+
+| Package | Holds |
+|---|---|
+| `guide` | City data, categories, list, place (F1, F6, the maps hand-off) |
+| `currency` | Rate source, cache, converter (F2) |
+| `phrases` | Phrasebook, on-device helper, translation (F3) |
+| `itinerary` | Days and entries on the phone (F5) |
+| `nearby` | Location and distance sorting (F4) |
+
+Each package keeps its logic in plain Kotlin, tested on the JVM, with Android types and Compose at its edge. Screens take state and callbacks, so screenshot tests can draw them.
+
+## City content as data
+`app/src/main/assets/cities/<cityId>/city.json` with the photos beside it. The app lists the folders, so a new city is files only (R3).
+
+```json
+{"id": "hanoi", "name": "Hanoi", "currency": "VND",
+ "categories": [{"id": "historical", "name": "Historical places", "image": "historical.webp"}],
+ "places": [{"id": "temple-of-literature", "category": "historical", "name": "...", "about": "...",
+             "address": "...", "lat": 0.0, "lon": 0.0, "image": "...",
+             "source": "...", "imageCredit": "...", "checked": "2026-12-22"}],
+ "keyNumbers": [{"name": "Police", "number": "113", "source": "..."}]}
+```
+
+A test reads every city folder and fails on a missing source, an unknown category or a missing image.
+
+## Stack and services
+| Need | Choice | Licence and cost | Size | Offline |
+|---|---|---|---|---|
+| City data, rate cache, itinerary parsing | kotlinx.serialization 1.13.0 | Apache-2.0, free | small | yes |
+| List and detail navigation | AndroidX Navigation 3 1.2.2 | Apache-2.0, free | small | yes |
+| Photos | Coil 3.7.0 (`coil-compose`) from assets | Apache-2.0, free | small | yes |
+| Rate cache, itinerary | AndroidX DataStore 1.3.0, one JSON document each | Apache-2.0, free | small | yes |
+| Exchange rates | ExchangeRate-API open access, `https://open.er-api.com/v6/latest/VND`, over `HttpURLConnection` | free, no key; attribution link required; rate limited, updates once a day; caching allowed, redistribution not ([terms](https://www.exchangerate-api.com/terms)) | none | last answer kept |
+| Short phrases | Bundled phrasebook, then ML Kit GenAI Prompt (in the app) | ML Kit terms, free | model is the phone's | yes |
+| Free-text translation (#14) | ML Kit Translation 17.0.3, English and Vietnamese | ML Kit terms, free, Google attribution | about 30 MB model per language, downloaded once | yes after download |
+| Maps | `geo:` and dialler intents | free | none | maps app's own |
+| Location | Platform `LocationManager` through AndroidX core, coarse only | free | none | yes |
+
+The exchange source was checked on 2026-12-22: it lists VND and INR. Frankfurter was rejected because it has no VND. Versions are the latest stable on Maven on that day; the card that adds one checks it builds.
+
+**Factory reuse** (`registry/modules.yml`): the app starts from `android-template` and takes its screenshot and CI setup from `android-libs`. It does not depend on `android-libs` yet: nothing is published, and its libraries need `minSdk` 31 while the app has 26. Revisit `disclosure` with the location permission (F4) and `designsystem` after the trip.
+
+## Hardest screen: currency converter
+It has a network, a cache, a clock and four states (fresh, stale, offline with a rate, no rate yet).
+
+```kotlin
+@Serializable data class Rates(val base: String, val updatedEpochSeconds: Long, val rates: Map<String, Double>)
+
+fun interface RateSource { suspend fun latest(base: String): Rates }          // HttpURLConnection + Json.decodeFromString
+val Context.rateStore: DataStore<Rates?>                                      // dataStore(serializer = RatesSerializer)
+
+class RateRepository(private val source: RateSource, private val store: DataStore<Rates?>) {
+    val rates: Flow<Rates?> = store.data
+    suspend fun refresh(base: String) { val new = source.latest(base); store.updateData { new } }
+}
+
+@Composable fun CurrencyScreen(state: CurrencyState, onAmount: (String) -> Unit, onSwap: () -> Unit, onRetry: () -> Unit)
+```
+
+A failed refresh keeps the stored rates; the screen always shows their date and the attribution link.
+
+## Order of work
+#9 checks, #10 screens, #11 guide from data, #12 content, then #13 currency, #14 phrases, #15 itinerary, #16 nearby. Content can be written against the JSON above while #11 is built.
 
 ## Decisions
 - Screens are rebuilt in this repository, not refactored from the Java line by line: the content and most screens are being replaced.
