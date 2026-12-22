@@ -2,26 +2,32 @@
   "id": "da-nang",
   "name": "Da Nang",
   "currency": "VND",
+  "theme": "sea",
   "categories": [
     {
       "id": "historical",
-      "name": "Historical places"
+      "name": "Historical places",
+      "localName": "Di tích"
     },
     {
       "id": "worship",
-      "name": "Places of worship"
+      "name": "Places of worship",
+      "localName": "Chùa · Đền"
     },
     {
       "id": "markets",
-      "name": "Food areas and markets"
+      "name": "Food areas and markets",
+      "localName": "Chợ · Ẩm thực"
     },
     {
       "id": "medical",
-      "name": "Medical"
+      "name": "Medical",
+      "localName": "Y tế"
     },
     {
       "id": "stays",
-      "name": "Places to stay"
+      "name": "Places to stay",
+      "localName": "Chỗ ở"
     }
   ],
   "places": [
