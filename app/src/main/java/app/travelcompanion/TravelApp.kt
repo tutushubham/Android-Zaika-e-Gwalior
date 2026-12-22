@@ -133,7 +133,14 @@ fun TravelApp() {
                                     val geo = mapsUri(place, city.name, Uri::encode)
                                     if (!context.tryStart(Intent(Intent.ACTION_VIEW, Uri.parse(geo)))) {
                                         scope.launch {
-                                            clipboard.setClipEntry(ClipEntry(ClipData.newPlainText(place.name, place.address.ifBlank { "${place.name}, ${city.name}" })))
+                                            clipboard.setClipEntry(
+                                                ClipEntry(
+                                                    ClipData.newPlainText(
+                                                        place.name,
+                                                        place.address.ifBlank { "${place.name}, ${city.name}" },
+                                                    ),
+                                                ),
+                                            )
                                             snackbar.showSnackbar(noMaps)
                                         }
                                     }

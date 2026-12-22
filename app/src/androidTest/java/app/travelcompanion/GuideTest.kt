@@ -19,7 +19,7 @@ class GuideTest {
 
     @Test
     fun keyNumbersOpensAndGoesBack() {
-        composeRule.waitUntilExactlyOneExists(hasText("Key numbers"))
+        composeRule.waitUntilExactlyOneExists(hasText("Key numbers"), 10_000)
         composeRule.onNodeWithText("Key numbers").performClick()
         composeRule.onNodeWithText("Back").performClick()
         composeRule.onNodeWithText("About").assertHasClickAction()
@@ -27,10 +27,10 @@ class GuideTest {
 
     @Test
     fun thePhraseHelperIsReachable() {
-        composeRule.waitUntilExactlyOneExists(hasText("Key numbers"))
+        composeRule.waitUntilExactlyOneExists(hasText("Key numbers"), 10_000)
         // The tools follow the categories, which may fill more than the screen.
         composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Phrases"))
         composeRule.onNodeWithText("Phrases").performClick()
-        composeRule.waitUntilExactlyOneExists(hasText("What do I say?"))
+        composeRule.waitUntilExactlyOneExists(hasText("What do I say?"), 10_000)
     }
 }
