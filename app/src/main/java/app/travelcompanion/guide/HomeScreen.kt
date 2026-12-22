@@ -49,6 +49,7 @@ fun HomeScreen(
     onCity: (String) -> Unit,
     onCategory: (String) -> Unit,
     onKeyNumbers: () -> Unit,
+    onCurrency: () -> Unit,
     onPhrases: () -> Unit,
     onAbout: () -> Unit,
 ) {
@@ -106,6 +107,9 @@ fun HomeScreen(
                         ToolRow(other.name) { onCity(other.id) }
                     }
                 }
+            }
+            item(key = "tool:currency", span = { GridItemSpan(maxLineSpan) }) {
+                ToolRow(stringResource(R.string.tool_currency), onCurrency)
             }
             item(key = "tool:phrases", span = { GridItemSpan(maxLineSpan) }) {
                 ToolRow(stringResource(R.string.tool_phrases), onPhrases)

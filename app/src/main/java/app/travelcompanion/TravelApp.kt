@@ -24,6 +24,7 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import app.travelcompanion.currency.CurrencyRoute
 import app.travelcompanion.guide.AppScreen
 import app.travelcompanion.guide.City
 import app.travelcompanion.guide.CityStore
@@ -65,10 +66,18 @@ private data class KeyNumbers(
 ) : NavKey
 
 @Serializable
+private data class Currency(
+    val base: String,
+) : NavKey
+
+@Serializable
 private data object Phrases : NavKey
 
 @Serializable
 private data object About : NavKey
+
+/** What the converter starts from while no city is open: the currency of Vietnam, the first edition. */
+private const val DEFAULT_BASE = "VND"
 
 /** The screens and the way between them: categories, list, place. */
 @Composable
@@ -95,6 +104,10 @@ fun TravelApp() {
                         onCity = { selectedCity = it },
                         onCategory = { category -> cityId?.let { backStack.add(Places(it, category)) } },
                         onKeyNumbers = { cityId?.let { backStack.add(KeyNumbers(it)) } },
+                        onCurrency = {
+                            val base = (state as? HomeState.Guide)?.city?.currency ?: DEFAULT_BASE
+                            backStack.add(Currency(base))
+                        },
                         onPhrases = { backStack.add(Phrases) },
                         onAbout = { backStack.add(About) },
                     )
@@ -133,7 +146,14 @@ fun TravelApp() {
                                     val geo = mapsUri(place, city.name, Uri::encode)
                                     if (!context.tryStart(Intent(Intent.ACTION_VIEW, Uri.parse(geo)))) {
                                         scope.launch {
-                                            clipboard.setClipEntry(ClipEntry(ClipData.newPlainText(place.name, place.address.ifBlank { "${place.name}, ${city.name}" })))
+                                            clipboard.setClipEntry(
+                                                ClipEntry(
+                                                    ClipData.newPlainText(
+                                                        place.name,
+                                                        place.address.ifBlank { "${place.name}, ${city.name}" },
+                                                    ),
+                                                ),
+                                            )
                                             snackbar.showSnackbar(noMaps)
                                         }
                                     }
@@ -158,6 +178,7 @@ fun TravelApp() {
                         )
                     }
                 }
+                entry<Currency> { key -> CurrencyRoute(base = key.base, onBack = back) }
                 entry<Phrases> { PhrasesScreen(onBack = back) }
                 entry<About> {
                     AboutScreen(
@@ -220,7 +241,7 @@ private fun assetCities(context: Context) =
     )
 
 /** False when no app on the device takes the intent. */
-private fun Context.tryStart(intent: Intent): Boolean =
+internal fun Context.tryStart(intent: Intent): Boolean =
     try {
         startActivity(intent)
         true

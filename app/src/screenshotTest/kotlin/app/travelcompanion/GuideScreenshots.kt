@@ -40,7 +40,7 @@ private val guide = HomeState.Guide(City("sample", "Sample City", "VND", categor
 
 @Composable
 private fun Home(state: HomeState) {
-    AppTheme { HomeScreen(state, {}, {}, {}, {}, {}) }
+    AppTheme { HomeScreen(state, {}, {}, {}, {}, {}, {}) }
 }
 
 @PreviewTest

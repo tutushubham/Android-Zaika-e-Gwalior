@@ -1,0 +1,13 @@
+{
+  "result": "success",
+  "provider": "https://www.exchangerate-api.com",
+  "documentation": "https://www.exchangerate-api.com/docs/free",
+  "terms_of_use": "https://www.exchangerate-api.com/terms",
+  "time_last_update_unix": 1798070551,
+  "time_last_update_utc": "Thu, 24 Dec 2026 00:02:31 +0000",
+  "time_next_update_unix": 1798157801,
+  "time_next_update_utc": "Fri, 25 Dec 2026 00:16:41 +0000",
+  "time_eol_unix": 0,
+  "base_code": "VND",
+  "rates": {"VND": 1, "INR": 0.0032, "USD": 0.00004}
+}

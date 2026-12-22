@@ -55,17 +55,20 @@ The exchange source was checked on 2026-12-22: it lists VND and INR. Frankfurter
 It has a network, a cache, a clock and four states (fresh, stale, offline with a rate, no rate yet).
 
 ```kotlin
-@Serializable data class Rates(val base: String, val updatedEpochSeconds: Long, val rates: Map<String, Double>)
+@Serializable data class Rates(val base: String, val updatedEpochSeconds: Long, val nextUpdateEpochSeconds: Long, val rates: Map<String, Double>)
+@Serializable data class CurrencyData(val rates: Rates? = null, val second: String = "INR")   // the one stored document
 
 fun interface RateSource { suspend fun latest(base: String): Rates }          // HttpURLConnection + Json.decodeFromString
-val Context.rateStore: DataStore<Rates?>                                      // dataStore(serializer = RatesSerializer)
+val Context.currencyStore: DataStore<CurrencyData>                            // dataStore(serializer = CurrencySerializer)
 
-class RateRepository(private val source: RateSource, private val store: DataStore<Rates?>) {
-    val rates: Flow<Rates?> = store.data
-    suspend fun refresh(base: String) { val new = source.latest(base); store.updateData { new } }
+class RateRepository(private val source: RateSource, private val store: DataStore<CurrencyData>) {
+    val data: Flow<CurrencyData>
+    suspend fun refreshIfDue(base: String, now: Long): Boolean                // only when the next update is past
+    suspend fun refresh(base: String): Boolean                                // false keeps the stored rates
+    suspend fun choose(second: String)
 }
 
-@Composable fun CurrencyScreen(state: CurrencyState, onAmount: (String) -> Unit, onSwap: () -> Unit, onRetry: () -> Unit)
+@Composable fun CurrencyScreen(state: CurrencyState, onAmount: (String) -> Unit, onSwap: () -> Unit, onChoose: (String) -> Unit, onRetry: () -> Unit, onAttribution: () -> Unit)
 ```
 
 A failed refresh keeps the stored rates; the screen always shows their date and the attribution link.
