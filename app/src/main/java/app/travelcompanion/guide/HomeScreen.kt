@@ -155,7 +155,7 @@ private fun Header(
             TextButton(onClick = onAbout) { Text(stringResource(R.string.about)) }
         }
         if (state is HomeState.Guide && state.choices.isNotEmpty()) {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 state.choices.forEach { choice ->
                     val current = choice.id == state.city.id
                     ToggleButton(
