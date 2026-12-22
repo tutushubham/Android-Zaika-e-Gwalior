@@ -1,4 +1,18 @@
 <resources>
     <string name="app_name">Travel Companion</string>
     <string name="home_intro">A pocket guide for your trip. The Vietnam edition is being built.</string>
+    <string name="phrases_title">What do I say?</string>
+    <string name="phrases_hint">Describe the moment, like \"no chilli, please\"</string>
+    <string name="phrases_ask">Get a phrase</string>
+    <string name="phrases_thinking">Thinking…</string>
+    <string name="phrases_say">Say it like: %1$s</string>
+    <string name="phrases_from_model">Written on this phone by Gemini Nano. Check it with a local if it matters.</string>
+    <string name="phrases_from_book">From the built-in phrasebook.</string>
+    <string name="phrases_no_match">No phrase for that yet. Try simpler words, like \"bill\" or \"toilet\".</string>
+    <string name="phrases_download">Download the on-device model</string>
+    <string name="phrases_state_checking">Checking for the on-device model…</string>
+    <string name="phrases_state_ready">On-device model ready. What you type stays on this phone.</string>
+    <string name="phrases_state_download">The on-device model can be downloaded. Until then, the phrasebook answers.</string>
+    <string name="phrases_state_downloading">Downloading the on-device model. The phrasebook answers meanwhile.</string>
+    <string name="phrases_state_unavailable">This phone has no on-device model, so the built-in phrasebook answers.</string>
 </resources>
