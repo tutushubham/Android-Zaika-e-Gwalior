@@ -36,12 +36,12 @@ import kotlinx.coroutines.launch
  * "What do I say?": type a situation, get one Vietnamese phrase. Gemini Nano
  * answers on the phone when it is there; the built-in phrasebook answers
  * everywhere else. The card always says which of the two answered.
+ *
+ * Call this above the lazy list and place the returned card inside it, so scrolling the card away
+ * does not close the model, cancel a download or drop an answer.
  */
 @Composable
-fun PhraseHelperCard(
-    onShow: (Phrase) -> Unit,
-    modifier: Modifier = Modifier,
-) {
+fun rememberPhraseHelperCard(onShow: (Phrase) -> Unit): @Composable () -> Unit {
     val onDevice = remember { OnDevicePhrases(Generation.getClient()) }
     DisposableEffect(onDevice) { onDispose { onDevice.close() } }
 
@@ -67,30 +67,31 @@ fun PhraseHelperCard(
             PhraseHelper(if (modelState == ModelState.Ready) onDevice::suggest else null)
         }
 
-    PhraseHelperContent(
-        modelState = modelState,
-        situation = situation,
-        busy = busy,
-        answer = answer,
-        noMatch = noMatch,
-        onSituation = { situation = it.take(OnDevicePhrases.MAX_SITUATION_CHARS) },
-        onDownload = {
-            modelState = ModelState.Downloading
-            scope.launch {
-                modelState = safely(ModelState.Unavailable) { onDevice.downloadAndWarm() }
-            }
-        },
-        onAsk = {
-            busy = true
-            scope.launch {
-                answer = helper.answer(situation)
-                noMatch = answer == null
-                busy = false
-            }
-        },
-        onShow = onShow,
-        modifier = modifier,
-    )
+    return {
+        PhraseHelperContent(
+            modelState = modelState,
+            situation = situation,
+            busy = busy,
+            answer = answer,
+            noMatch = noMatch,
+            onSituation = { situation = it.take(OnDevicePhrases.MAX_SITUATION_CHARS) },
+            onDownload = {
+                modelState = ModelState.Downloading
+                scope.launch {
+                    modelState = safely(ModelState.Unavailable) { onDevice.downloadAndWarm() }
+                }
+            },
+            onAsk = {
+                busy = true
+                scope.launch {
+                    answer = helper.answer(situation)
+                    noMatch = answer == null
+                    busy = false
+                }
+            },
+            onShow = onShow,
+        )
+    }
 }
 
 private val answerSaver =

@@ -39,7 +39,7 @@ fun PhrasesScreen(
     onBack: () -> Unit,
     onShow: (Phrase) -> Unit,
     initialQuery: String = "",
-    helper: @Composable () -> Unit = { PhraseHelperCard(onShow) },
+    helper: @Composable () -> Unit = rememberPhraseHelperCard(onShow),
 ) {
     var query by rememberSaveable { mutableStateOf(initialQuery) }
     val found = Phrasebook.search(query)
