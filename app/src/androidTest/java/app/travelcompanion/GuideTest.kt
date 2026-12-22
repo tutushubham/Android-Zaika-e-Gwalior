@@ -2,12 +2,12 @@ package app.travelcompanion
 
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertHasClickAction
-import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollToNode
 import org.junit.Rule
 import org.junit.Test
 
@@ -21,16 +21,27 @@ class GuideTest {
     fun keyNumbersOpensAndGoesBack() {
         composeRule.waitUntilExactlyOneExists(hasText("Key numbers"), 10_000)
         composeRule.onNodeWithText("Key numbers").performClick()
-        composeRule.onNodeWithText("Back").performClick()
+        composeRule.onNodeWithContentDescription("Back").performClick()
         composeRule.onNodeWithText("About").assertHasClickAction()
     }
 
     @Test
     fun thePhraseHelperIsReachable() {
         composeRule.waitUntilExactlyOneExists(hasText("Key numbers"), 10_000)
-        // The tools follow the categories, which may fill more than the screen.
-        composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Phrases"))
-        composeRule.onNodeWithText("Phrases").performClick()
-        composeRule.waitUntilExactlyOneExists(hasText("What do I say?"), 10_000)
+        composeRule.onNodeWithContentDescription("Phrases").performClick()
+        composeRule.waitUntilExactlyOneExists(hasText("Search phrases"), 10_000)
+    }
+
+    @Test
+    fun aPhraseOpensFullScreenAndCloses() {
+        composeRule.waitUntilExactlyOneExists(hasText("Key numbers"), 10_000)
+        composeRule.onNodeWithContentDescription("Phrases").performClick()
+        // The row is one node that holds the click and says the English, then the Vietnamese.
+        val row = hasText("Hello, Xin chào") and hasClickAction()
+        composeRule.waitUntilExactlyOneExists(row, 10_000)
+        composeRule.onNode(row).performClick()
+        composeRule.waitUntilExactlyOneExists(hasText("Turn to face them"), 10_000)
+        composeRule.onNodeWithContentDescription("Close").performClick()
+        composeRule.waitUntilExactlyOneExists(hasText("Search phrases"), 10_000)
     }
 }

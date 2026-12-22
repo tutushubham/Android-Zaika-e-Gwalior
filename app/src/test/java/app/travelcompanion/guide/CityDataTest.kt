@@ -1,7 +1,9 @@
 package app.travelcompanion.guide
 
+import app.travelcompanion.design.CityTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -62,6 +64,28 @@ class CityDataTest {
         val parsed = parseCity(json)
         assertEquals(emptyList<String>(), parsed.problems("x", emptySet()))
         assertEquals("geo:0,0?q=P, X", mapsUri(parsed.places.single(), "X") { it })
+    }
+
+    @Test
+    fun themeAndLocalNameAreReadAndMayBeLeftOut() {
+        val json =
+            """{"id":"x","name":"X","currency":"VND","theme":"sea",
+            "categories":[{"id":"c","name":"C","localName":"Di tích"},{"id":"d","name":"D"}],"places":[],"keyNumbers":[]}"""
+        val parsed = parseCity(json)
+        assertEquals("sea", parsed.theme)
+        assertEquals(listOf("Di tích", null), parsed.categories.map { it.localName })
+        assertEquals(emptyList<String>(), parsed.problems("x", emptySet()))
+        assertNull(city.theme)
+    }
+
+    @Test
+    fun aMissingOrUnknownThemeIsJade() {
+        assertEquals(CityTheme.Vermilion, CityTheme.of("vermilion"))
+        assertEquals(CityTheme.Sea, CityTheme.of("sea"))
+        assertEquals(CityTheme.Lantern, CityTheme.of("lantern"))
+        assertEquals(CityTheme.Jade, CityTheme.of(null))
+        assertEquals(CityTheme.Jade, CityTheme.of(""))
+        assertEquals(CityTheme.Jade, CityTheme.of("purple"))
     }
 
     @Test

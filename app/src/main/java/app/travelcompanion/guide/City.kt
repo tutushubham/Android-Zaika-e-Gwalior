@@ -14,6 +14,8 @@ data class City(
     val categories: List<Category>,
     val places: List<Place>,
     val keyNumbers: List<KeyNumber>,
+    /** The colour theme's name; none or unknown means the default. */
+    val theme: String? = null,
 )
 
 @Serializable
@@ -21,6 +23,8 @@ data class Category(
     val id: String,
     val name: String,
     val image: String? = null,
+    /** The category's word in the city's own language, shown like a sign. */
+    val localName: String? = null,
 )
 
 @Serializable

@@ -5,7 +5,12 @@ import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -24,6 +29,8 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import app.travelcompanion.currency.CurrencyRoute
+import app.travelcompanion.design.CityTheme
 import app.travelcompanion.guide.AppScreen
 import app.travelcompanion.guide.City
 import app.travelcompanion.guide.CityStore
@@ -39,6 +46,7 @@ import app.travelcompanion.guide.city
 import app.travelcompanion.guide.homeState
 import app.travelcompanion.guide.mapsUri
 import app.travelcompanion.phrases.PhrasesScreen
+import app.travelcompanion.phrases.ShowCard
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -65,10 +73,27 @@ private data class KeyNumbers(
 ) : NavKey
 
 @Serializable
+private data class Currency(
+    val base: String,
+) : NavKey
+
+@Serializable
 private data object Phrases : NavKey
 
 @Serializable
 private data object About : NavKey
+
+@Serializable
+private data class Show(
+    val vietnamese: String,
+    val english: String,
+) : NavKey
+
+private const val PREFERENCES = "choices"
+private const val CHOSEN_CITY = "city"
+
+/** What the converter starts from while no city is open: the currency of Vietnam, the first edition. */
+private const val DEFAULT_BASE = "VND"
 
 /** The screens and the way between them: categories, list, place. */
 @Composable
@@ -77,10 +102,15 @@ fun TravelApp() {
     val cities by produceState<List<LoadedCity>?>(null) {
         value = withContext(Dispatchers.IO) { assetCities(context).load() }
     }
-    var selectedCity by rememberSaveable { mutableStateOf<String?>(null) }
+    val choices = remember { context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE) }
+    var selectedCity by rememberSaveable { mutableStateOf(choices.getString(CHOSEN_CITY, null)) }
     val backStack = rememberNavBackStack(Home)
     // A second tap while a screen is animating out must not empty the stack.
     val back: () -> Unit = { if (backStack.size > 1) backStack.removeAt(backStack.lastIndex) }
+
+    // The show card springs in; read here because the metadata is built outside composition.
+    val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
+    val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
 
     NavDisplay(
         backStack = backStack,
@@ -92,9 +122,16 @@ fun TravelApp() {
                     val cityId = (state as? HomeState.Guide)?.city?.id
                     HomeScreen(
                         state = state,
-                        onCity = { selectedCity = it },
+                        onCity = {
+                            selectedCity = it
+                            choices.edit().putString(CHOSEN_CITY, it).apply()
+                        },
                         onCategory = { category -> cityId?.let { backStack.add(Places(it, category)) } },
                         onKeyNumbers = { cityId?.let { backStack.add(KeyNumbers(it)) } },
+                        onCurrency = {
+                            val base = (state as? HomeState.Guide)?.city?.currency ?: DEFAULT_BASE
+                            backStack.add(Currency(base))
+                        },
                         onPhrases = { backStack.add(Phrases) },
                         onAbout = { backStack.add(About) },
                     )
@@ -165,7 +202,17 @@ fun TravelApp() {
                         )
                     }
                 }
-                entry<Phrases> { PhrasesScreen(onBack = back) }
+                entry<Currency> { key -> CurrencyRoute(base = key.base, onBack = back) }
+                entry<Phrases> {
+                    PhrasesScreen(onBack = back, onShow = { backStack.add(Show(it.vietnamese, it.english)) })
+                }
+                entry<Show>(
+                    metadata =
+                        NavDisplay.transitionSpec {
+                            scaleIn(spatial, initialScale = 0.8f) + fadeIn(effects) togetherWith
+                                ExitTransition.KeepUntilTransitionsFinished
+                        },
+                ) { key -> ShowCard(key.vietnamese, key.english, onClose = back) }
                 entry<About> {
                     AboutScreen(
                         version =
@@ -194,7 +241,7 @@ private fun WithCity(
     when {
         cities == null -> AppScreen(stringResource(R.string.app_name), onBack) { Loading(Modifier.padding(it)) }
         city == null -> Missing(onBack)
-        else -> content(city)
+        else -> AppTheme(CityTheme.of(city.theme)) { content(city) }
     }
 }
 
@@ -227,7 +274,7 @@ private fun assetCities(context: Context) =
     )
 
 /** False when no app on the device takes the intent. */
-private fun Context.tryStart(intent: Intent): Boolean =
+internal fun Context.tryStart(intent: Intent): Boolean =
     try {
         startActivity(intent)
         true

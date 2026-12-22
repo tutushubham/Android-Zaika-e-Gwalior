@@ -35,6 +35,8 @@ fun AboutScreen(
             Text(stringResource(R.string.about_version, version))
             Section(stringResource(R.string.about_privacy_title))
             Text(stringResource(R.string.about_privacy))
+            Section(stringResource(R.string.about_rates_title))
+            Text(stringResource(R.string.about_rates))
             Section(stringResource(R.string.about_sources_title))
             sources.forEach { Text(it) }
             Section(stringResource(R.string.about_licences_title))
