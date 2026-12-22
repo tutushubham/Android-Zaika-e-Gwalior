@@ -20,7 +20,7 @@ Issues: https://github.com/tutushubham/Android-Zaika-e-Gwalior/issues
 | `docs/architecture.md` | Structure, modules, tech stack |
 | `docs/design.md` | Design language, flows, screens |
 
-Status: phase 1. The new Kotlin and Compose base is in place with one screen; the guide is not rebuilt yet.
+Status: phase 1. The guide (categories, places, key numbers, city picker), the phrase helper and About work from city data. The only city is a placeholder, "Sample City", until the real content is added; currency, itinerary and nearby are not built.
 
 ## Licence
 This is free software; you can redistribute it and/or modify it under the terms of the Apache License, Version 2.0. You may obtain a copy of the License at

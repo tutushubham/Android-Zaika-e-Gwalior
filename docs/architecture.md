@@ -1,7 +1,7 @@
 # Architecture
 
 ## Shape today
-One Gradle module, `app`, in Kotlin and Compose, from the factory's Android template: one Activity and a placeholder home screen. The 2018 Java app is in git history.
+One Gradle module, `app`, in Kotlin and Compose, from the factory's Android template: one Activity and a Navigation 3 back stack (`TravelApp.kt`) over the `guide` and `phrases` packages. The 2018 Java app is in git history.
 
 Stack: AGP 9.5.3, Kotlin 2.4.21, Gradle 9.9.2, Compose BOM 2026.11.01, `compileSdk` 37.2, `targetSdk` 36, `minSdk` 26, JDK 21. `applicationId` stays `com.iiitm.android.gwalior_tourism`; the code namespace is `app.travelcompanion`. The app uses no key yet; one that is added comes from an untracked local file. Passwords and network settings stay out of the repository, and `checkTrackedFiles` fails the build if one is tracked.
 
@@ -30,7 +30,9 @@ Each package keeps its logic in plain Kotlin, tested on the JVM, with Android ty
  "keyNumbers": [{"name": "Police", "number": "113", "source": "..."}]}
 ```
 
-A test reads every city folder and fails on a missing source, an unknown category or a missing image.
+`image` is optional on a category and a place (a placeholder is shown), as are `lat` and `lon`, which go together; a place with an image needs `imageCredit`. A category has no credit field, so its image is one that a place credits. Every other field is required and a misspelt one is rejected. `id` is the folder name.
+
+A test reads every city folder and fails on a missing source, an unknown category or a missing image. In the app, a city that fails these checks says it could not be opened and the others still work.
 
 ## Stack and services
 | Need | Choice | Licence and cost | Size | Offline |

@@ -1,0 +1,12 @@
+{
+  "id": "testville",
+  "name": "Testville",
+  "currency": "VND",
+  "categories": [{"id": "parks", "name": "Parks", "image": "park.webp"}],
+  "places": [
+    {"id": "test-park", "category": "parks", "name": "Test park", "about": "A park for tests.",
+     "address": "3 Test Road", "lat": 21.0, "lon": 105.8, "image": "park.webp",
+     "source": "Test fixture", "imageCredit": "Test fixture", "checked": "2026-12-22"}
+  ],
+  "keyNumbers": [{"name": "Test line", "number": "+84 000 000", "source": "Test fixture"}]
+}
