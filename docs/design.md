@@ -11,7 +11,8 @@ Principles: one thumb (main actions in the lower half), answers before chrome, o
 - Material 3 Expressive from `androidx.compose.material3` **1.5.0 (stable)**, which Compose BOM 2026.11.01 already resolves. No version change and no alpha ([release notes](https://developer.android.com/jetpack/androidx/releases/compose-material3), checked 2026-12-22, and the annotations in the resolved AAR).
 - Stable, no opt-in: `MaterialExpressiveTheme`, `MotionScheme.expressive()`, emphasized type styles, `HorizontalFloatingToolbar`, `ButtonGroup`, `ToggleButton`, `SegmentedListItem`, `LargeFlexibleTopAppBar`, wavy progress.
 - Experimental (`ExperimentalMaterial3ExpressiveApi`): `LoadingIndicator`, `MaterialShapes` and `toShape`. Use them, with the opt-in in one file (`design/Expressive.kt`), so an API change touches one place. Fallback: `CircularWavyProgressIndicator` and `RoundedCornerShape`.
-- No new dependency, font or icon library. `graphics-shapes` comes with material3. The few icons (back, phrases, rate, phone, swap, close, search, flip) are hand-written vector drawables.
+- Material's `ModalBottomSheet` needs a second experimental opt-in (`ExperimentalMaterial3Api`), so the currency sheet is a stable `Dialog` anchored at the bottom, with a Close button and no drag.
+- No new dependency, font or icon library. `graphics-shapes` comes with material3. The few icons (back, phrases, rate, phone, swap, close, search, flip, delete, offline) are hand-written vector drawables.
 
 ## Colour
 Dynamic colour is **off**: the city's colour says where you are, contrast stays known and screenshots stay stable. Light and dark follow the system.

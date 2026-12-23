@@ -69,7 +69,7 @@ class RateRepository(private val source: RateSource, private val store: DataStor
     suspend fun choose(second: String)
 }
 
-@Composable fun CurrencyScreen(state: CurrencyState, onAmount: (String) -> Unit, onSwap: () -> Unit, onChoose: (String) -> Unit, onRetry: () -> Unit, onAttribution: () -> Unit)
+@Composable fun CurrencyScreen(state: CurrencyState, onKey: (AmountKey) -> Unit, onSwap: () -> Unit, onChoose: (String) -> Unit, onRetry: () -> Unit, onAttribution: () -> Unit)
 ```
 
 A failed refresh keeps the stored rates; the screen always shows their date and the attribution link.
