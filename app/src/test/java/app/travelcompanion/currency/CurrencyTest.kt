@@ -65,19 +65,6 @@ class CurrencyTest {
     }
 
     @Test
-    fun `only a number can be typed`() {
-        listOf("", "12", "12.", ".5", "123456789012345").forEach { assertTrue(it, isAmount(it, Locale.US)) }
-        listOf("a", "1,000", "1.2.3", "-1", "1e5", " 1", "1234567890123456").forEach { assertFalse(it, isAmount(it, Locale.US)) }
-    }
-
-    @Test
-    fun `a comma is the decimal point where the language writes one`() {
-        assertTrue(isAmount("12,5", Locale.GERMANY))
-        assertFalse(isAmount("12,5.1", Locale.GERMANY))
-        assertEquals(12.5, parseAmount("12,5")!!, 0.0)
-    }
-
-    @Test
     fun `a rate is old from two days on`() {
         assertFalse(state(now = updated + 2 * day - 1).offline)
         assertTrue(state(now = updated + 2 * day).offline)

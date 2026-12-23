@@ -1,6 +1,5 @@
 package app.travelcompanion.currency
 
-import java.text.DecimalFormatSymbols
 import java.text.NumberFormat
 import java.time.Instant
 import java.time.ZoneId
@@ -12,21 +11,8 @@ import kotlin.math.abs
 /** From this age on, a rate is shown as an old one. */
 private const val STALE_SECONDS = 2 * 24 * 60 * 60L
 
-private const val MAX_AMOUNT_LENGTH = 15
-
-private val amountPattern = Regex("""[0-9]*(\.[0-9]*)?""")
-
-/** Whether the amount field takes [text]: digits with at most one decimal point, or comma where [locale] writes one. */
-fun isAmount(
-    text: String,
-    locale: Locale = Locale.getDefault(),
-): Boolean {
-    val comma = DecimalFormatSymbols.getInstance(locale).decimalSeparator == ','
-    return text.length <= MAX_AMOUNT_LENGTH && amountPattern.matches(if (comma) text.replace(',', '.') else text)
-}
-
-/** The number in an amount the field took, or null when there is none yet. */
-fun parseAmount(text: String): Double? = text.replace(',', '.').toDoubleOrNull()
+/** The number in an amount, or null when there is none yet. */
+fun parseAmount(amount: String): Double? = amount.toDoubleOrNull()
 
 /** [amount] of the base currency in the other one, or the other way round when [toBase]. */
 fun convert(

@@ -56,7 +56,7 @@ fun CurrencyRoute(
         state = currencyState(base, stored, amount, swapped, refreshing, failed, nowEpochSeconds()),
         snackbar = snackbar,
         onBack = onBack,
-        onAmount = { if (isAmount(it)) amount = it },
+        onKey = { amount = pressKey(amount, it) },
         onSwap = { swapped = !swapped },
         onChoose = { scope.launch { repository.choose(it) } },
         onRetry = {

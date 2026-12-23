@@ -5,11 +5,15 @@
     <string name="about">About</string>
     <string name="key_numbers">Key numbers</string>
     <string name="tool_currency">Currency</string>
-    <string name="currency_amount">Amount in %1$s</string>
-    <string name="currency_to">→</string>
-    <string name="currency_choice">%1$s ▾</string>
     <string name="currency_choose">choose currency</string>
-    <string name="currency_pick_title">Currency</string>
+    <string name="currency_search">Search currencies</string>
+    <string name="currency_search_none">No currency found.</string>
+    <string name="currency_note">%1$s %2$s</string>
+    <string name="currency_note_short">%1$dk</string>
+    <string name="key_three_zeros">three zeros</string>
+    <string name="key_point">decimal point</string>
+    <string name="key_delete">delete</string>
+    <string name="key_clear">clear</string>
     <string name="currency_swap">Swap currencies</string>
     <string name="currency_result">%1$s %2$s</string>
     <string name="currency_rate_of">Rate of %1$s</string>
@@ -18,7 +22,6 @@
     <string name="currency_retry">Try again</string>
     <string name="currency_attribution">Rates by Exchange Rate API</string>
     <string name="currency_no_browser">No browser found.</string>
-    <string name="cancel">Cancel</string>
     <string name="tool_phrases">Phrases</string>
     <string name="place">Place</string>
     <string name="city_broken">This city\'s guide could not be opened.</string>
