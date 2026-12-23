@@ -8,5 +8,12 @@
      "address": "3 Test Road", "lat": 21.0, "lon": 105.8, "image": "park.webp",
      "source": "Test fixture", "imageCredit": "Test fixture", "checked": "2026-12-22"}
   ],
-  "keyNumbers": [{"name": "Test line", "number": "+84 000 000", "source": "Test fixture"}]
+  "keyNumbers": [{"name": "Test line", "number": "+84 000 000", "source": "Test fixture"}],
+  "tips": [{"id": "t", "kind": "pack", "text": "Bring water.", "source": "Test fixture", "checked": "2026-12-22"}],
+  "food": [{"id": "f", "name": "Test soup", "about": "A soup for tests.", "contains": "Fish sauce", "price": "1 dong",
+            "order": "Point at it.", "source": "Test fixture", "checked": "2026-12-22"}],
+  "shots": [{"id": "s", "place": "test-park", "title": "Gate", "light": "Morning", "framing": "Wide", "rules": "None",
+             "source": "Test fixture", "checked": "2026-12-22"}],
+  "trending": [{"id": "n", "name": "Test trend", "about": "A trend for tests.", "seen": "A test video",
+                "source": "Test fixture", "checked": "2026-12-22"}]
 }
