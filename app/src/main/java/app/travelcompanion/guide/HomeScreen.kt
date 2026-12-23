@@ -200,7 +200,7 @@ private fun CategoryTile(
             },
     ) {
         Column(Modifier.clearAndSetSemantics {}) {
-            if (photo != null) Photo(photo, Modifier.fillMaxWidth().aspectRatio(16f / 9f))
+            if (photo != null) Photo(photo, id, Modifier.fillMaxWidth().aspectRatio(16f / 9f))
             Box(Modifier.fillMaxWidth().heightIn(min = if (photo == null) 148.dp else 0.dp)) {
                 if (photo == null) TileArt(id)
                 Column(Modifier.align(Alignment.BottomStart).padding(16.dp)) {

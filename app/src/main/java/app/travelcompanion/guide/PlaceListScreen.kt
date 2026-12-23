@@ -1,54 +1,59 @@
 package app.travelcompanion.guide
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import app.travelcompanion.R
+import app.travelcompanion.design.LocalCityTheme
+import app.travelcompanion.design.shape
 
-/** The places of one category: photo, name and one line of the description. */
+/** The places of one category: picture, name and two lines of the description. */
 @Composable
 fun PlaceListScreen(
     title: String,
     cityId: String,
+    cityName: String,
     places: List<Place>,
     onPlace: (String) -> Unit,
     onBack: () -> Unit,
 ) {
-    AppScreen(title, onBack) { insets ->
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = insets) {
-            items(places, key = { it.id }) { place ->
-                Row(
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .clickable(role = Role.Button) { onPlace(place.id) }
-                            .padding(horizontal = 16.dp, vertical = 12.dp),
-                    horizontalArrangement = Arrangement.spacedBy(16.dp),
-                ) {
-                    Photo(photoModel(cityId, place.image), Modifier.size(80.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(place.name, style = MaterialTheme.typography.titleMedium)
-                        Text(
-                            place.about,
-                            style = MaterialTheme.typography.bodyMedium,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                }
+    val subtitle = pluralStringResource(R.plurals.places_in_city, places.size, cityName, places.size)
+    AppScreen(title, onBack, subtitle = subtitle) { insets ->
+        LazyColumn(
+            Modifier.fillMaxSize().padding(insets),
+            contentPadding = PaddingValues(16.dp),
+            verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
+        ) {
+            itemsIndexed(places, key = { _, place -> place.id }) { index, place ->
+                SegmentedListItem(
+                    onClick = { onPlace(place.id) },
+                    shapes = ListItemDefaults.segmentedShapes(index, places.size),
+                    colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+                    leadingContent = {
+                        Box(Modifier.size(72.dp).clip(LocalCityTheme.current.shape())) {
+                            Photo(photoModel(cityId, place.image), place.id, Modifier.matchParentSize())
+                        }
+                    },
+                    supportingContent = {
+                        Text(place.about, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    },
+                    content = { Text(place.name, style = MaterialTheme.typography.titleMediumEmphasized) },
+                )
             }
         }
     }
