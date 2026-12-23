@@ -35,8 +35,10 @@ fun PlaceListScreen(
     val subtitle = pluralStringResource(R.plurals.places_in_city, places.size, cityName, places.size)
     AppScreen(title, onBack, subtitle = subtitle) { insets ->
         LazyColumn(
-            Modifier.fillMaxSize().padding(insets),
-            contentPadding = PaddingValues(16.dp),
+            // The rows scroll under the navigation bar and can still be scrolled clear of it.
+            Modifier.fillMaxSize().padding(top = insets.calculateTopPadding()),
+            contentPadding =
+                PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = insets.calculateBottomPadding() + 16.dp),
             verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
         ) {
             itemsIndexed(places, key = { _, place -> place.id }) { index, place ->

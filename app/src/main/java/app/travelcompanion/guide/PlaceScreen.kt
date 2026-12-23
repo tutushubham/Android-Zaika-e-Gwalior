@@ -3,6 +3,7 @@ package app.travelcompanion.guide
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -112,6 +113,8 @@ private fun Source(
             val spoken = stringResource(R.string.source_link_spoken, link.site)
             TextButton(
                 onClick = { onOpenSource(link.url) },
+                // Lined up with the text above and below it.
+                contentPadding = PaddingValues(0.dp),
                 modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = spoken },
             ) {
                 Text(text)

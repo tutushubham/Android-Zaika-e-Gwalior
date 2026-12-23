@@ -37,7 +37,7 @@ private val place =
         name = "Temple of the Very Long Name by the Lake",
         about = "A quiet courtyard temple with old trees, stone tablets and a pond that is worth an unhurried hour.",
         address = "58 Sample Street, Sample District",
-        source = "Sample data, not a real source",
+        source = "https://en.wikipedia.org/wiki/Sample",
         checked = "2026-12-22",
     )
 
