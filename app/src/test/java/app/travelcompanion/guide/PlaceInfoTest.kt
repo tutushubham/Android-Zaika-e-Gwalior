@@ -27,6 +27,35 @@ class PlaceInfoTest {
     }
 
     @Test
+    fun eachSiteIsListedOnceAndLinkedToTheSite() {
+        val sites =
+            sourceSites(
+                listOf(
+                    "https://en.wikipedia.org/wiki/A",
+                    "https://vi.wikipedia.org/wiki/B",
+                    "https://www.openstreetmap.org/node/1",
+                    "https://example.org/x/y",
+                    "Owner's notes",
+                ),
+            )
+        assertEquals(
+            listOf(
+                SourceLink("example.org", "https://example.org"),
+                SourceLink("OpenStreetMap", "https://www.openstreetmap.org/copyright"),
+                SourceLink("Owner's notes", null),
+                SourceLink("Wikipedia", "https://www.wikipedia.org"),
+            ),
+            sites,
+        )
+    }
+
+    @Test
+    fun policeFireAndAmbulanceAreEmergencies() {
+        val names = listOf("Police", "Fire", "Ambulance", "Search and rescue")
+        assertEquals(listOf(true, true, true, false), names.map { KeyNumber(it, "1").isEmergency() })
+    }
+
+    @Test
     fun theCheckedDateFollowsTheLocale() {
         assertEquals("Dec 2, 2026", checkedDate("2026-12-02", Locale.US))
         assertEquals("soon", checkedDate("soon", Locale.US))
