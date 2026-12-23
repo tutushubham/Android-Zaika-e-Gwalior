@@ -2,36 +2,56 @@ package app.travelcompanion.guide
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import app.travelcompanion.R
 
+/** One place. The main actions stay at the bottom, in thumb reach. */
 @Composable
 fun PlaceScreen(
     cityId: String,
     place: Place,
     onOpenMaps: () -> Unit,
+    onShowDriver: (String) -> Unit,
+    onOpenSource: (String) -> Unit,
     onBack: () -> Unit,
     snackbar: SnackbarHostState = remember { SnackbarHostState() },
 ) {
     // The place's name is the heading below, so the bar says what kind of screen this is.
-    AppScreen(stringResource(R.string.place), onBack, snackbar) { insets ->
+    AppScreen(
+        stringResource(R.string.place),
+        onBack,
+        snackbar,
+        bottomBar = { Actions(place.forDriver(), onOpenMaps, onShowDriver) },
+    ) { insets ->
         Column(
             Modifier
                 .fillMaxSize()
@@ -40,23 +60,93 @@ fun PlaceScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Photo(photoModel(cityId, place.image), Modifier.fillMaxWidth().height(220.dp), description = place.name)
-            if (place.image != null) {
-                Text(
-                    stringResource(R.string.photo_credit, place.imageCredit.orEmpty()),
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            }
-            Text(place.name, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+            Header(cityId, place)
+            Text(
+                place.name,
+                style = MaterialTheme.typography.headlineMediumEmphasized,
+                modifier = Modifier.semantics { heading() },
+            )
             Text(place.about, style = MaterialTheme.typography.bodyLarge)
             if (place.address.isNotBlank()) {
-                SelectionContainer { Text(place.address, style = MaterialTheme.typography.bodyMedium) }
+                Card(Modifier.fillMaxWidth()) {
+                    SelectionContainer {
+                        Text(place.address, Modifier.padding(16.dp), style = MaterialTheme.typography.bodyLarge)
+                    }
+                }
             }
-            Button(onClick = onOpenMaps) { Text(stringResource(R.string.open_in_maps)) }
-            Text(
-                stringResource(R.string.source_checked, place.source, place.checked),
-                style = MaterialTheme.typography.bodySmall,
-            )
+            Source(place, onOpenSource)
+        }
+    }
+}
+
+@Composable
+private fun Header(
+    cityId: String,
+    place: Place,
+) {
+    val height = if (place.image == null) 160.dp else 220.dp
+    Photo(
+        photoModel(cityId, place.image),
+        place.id,
+        Modifier.fillMaxWidth().height(height).clip(MaterialTheme.shapes.large),
+        description = place.name,
+    )
+    if (place.image != null) {
+        Text(
+            stringResource(R.string.photo_credit, place.imageCredit.orEmpty()),
+            style = MaterialTheme.typography.bodySmall,
+        )
+    }
+}
+
+@Composable
+private fun Source(
+    place: Place,
+    onOpenSource: (String) -> Unit,
+) {
+    val link = sourceLink(place.source)
+    val text = stringResource(R.string.source_named, link.site)
+    Column {
+        if (link.url == null) {
+            Text(text, style = MaterialTheme.typography.bodyMedium)
+        } else {
+            val spoken = stringResource(R.string.source_link_spoken, link.site)
+            TextButton(
+                onClick = { onOpenSource(link.url) },
+                // Lined up with the text above and below it.
+                contentPadding = PaddingValues(0.dp),
+                modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = spoken },
+            ) {
+                Text(text)
+            }
+        }
+        Text(
+            stringResource(R.string.checked_on, checkedDate(place.checked, LocalConfiguration.current.locales[0])),
+            style = MaterialTheme.typography.bodySmall,
+        )
+    }
+}
+
+/** Stacked on a narrow screen, side by side on a wide one. */
+@Composable
+private fun Actions(
+    forDriver: String?,
+    onOpenMaps: () -> Unit,
+    onShowDriver: (String) -> Unit,
+) {
+    Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
+        FlowRow(
+            Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            val button = Modifier.weight(1f).widthIn(min = 240.dp).heightIn(min = 48.dp)
+            if (forDriver != null) {
+                FilledTonalButton(onClick = { onShowDriver(forDriver) }, modifier = button) {
+                    Text(stringResource(R.string.show_to_driver))
+                }
+            }
+            Button(onClick = onOpenMaps, modifier = button) { Text(stringResource(R.string.open_in_maps)) }
         }
     }
 }

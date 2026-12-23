@@ -50,6 +50,7 @@ import app.travelcompanion.design.vietnamese
 
 private const val MIN_SP = 32
 private const val MAX_SP = 96
+private val whitespace = Regex("""\s+""")
 
 /**
  * The phrase to hold up to someone: inverted colours against glare, the Vietnamese as large
@@ -113,7 +114,7 @@ private fun largestThatFits(
     return remember(text, style, width, height, LocalDensity.current) {
         (MAX_SP downTo MIN_SP step 4).firstOrNull { size ->
             val sized = style.copy(fontSize = size.sp, lineHeight = (size * 1.3f).sp)
-            text.text.split(' ').all { measurer.measure(it, sized, softWrap = false).size.width <= width } &&
+            text.text.split(whitespace).all { measurer.measure(it, sized, softWrap = false).size.width <= width } &&
                 measurer.measure(text, sized, constraints = Constraints(maxWidth = width)).size.height <= height
         } ?: MIN_SP
     }

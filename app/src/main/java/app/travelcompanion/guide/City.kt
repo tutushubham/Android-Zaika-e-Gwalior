@@ -40,6 +40,8 @@ data class Place(
     val source: String = "",
     val imageCredit: String? = null,
     val checked: String,
+    /** The place's name in the city's own language, for showing to a driver. */
+    val localName: String = "",
 )
 
 @Serializable

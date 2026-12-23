@@ -28,7 +28,14 @@
     <string name="photo_credit">Photo: %1$s</string>
     <string name="open_in_maps">Open in maps</string>
     <string name="no_maps">No maps app found. Address copied.</string>
-    <string name="source_checked">Source: %1$s, checked %2$s</string>
+    <string name="source_named">Source: %1$s</string>
+    <string name="source_link_spoken">Source, %1$s, opens in browser</string>
+    <string name="checked_on">Checked %1$s</string>
+    <string name="show_to_driver">Show to a driver</string>
+    <plurals name="places_in_city">
+        <item quantity="one">%1$s · %2$d place</item>
+        <item quantity="other">%1$s · %2$d places</item>
+    </plurals>
     <string name="open_dialler">open dialler</string>
     <string name="no_dialler">This device cannot make calls.</string>
     <string name="about_version">Version %1$s</string>

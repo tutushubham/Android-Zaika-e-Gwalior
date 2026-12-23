@@ -87,6 +87,8 @@ private data object About : NavKey
 private data class Show(
     val vietnamese: String,
     val english: String,
+    /** The city's colour theme, for a card opened from its guide. */
+    val theme: String? = null,
 ) : NavKey
 
 private const val PREFERENCES = "choices"
@@ -145,6 +147,7 @@ fun TravelApp() {
                                     ?.name
                                     .orEmpty(),
                             cityId = city.id,
+                            cityName = city.name,
                             places = city.places.filter { it.category == key.categoryId },
                             onPlace = { backStack.add(PlaceDetail(city.id, it)) },
                             onBack = back,
@@ -161,11 +164,18 @@ fun TravelApp() {
                             val scope = rememberCoroutineScope()
                             val clipboard = LocalClipboard.current
                             val noMaps = stringResource(R.string.no_maps)
+                            val noBrowser = stringResource(R.string.currency_no_browser)
                             PlaceScreen(
                                 cityId = city.id,
                                 place = place,
                                 snackbar = snackbar,
                                 onBack = back,
+                                onShowDriver = { backStack.add(Show(it, place.name, city.theme)) },
+                                onOpenSource = { url ->
+                                    if (!context.tryStart(Intent(Intent.ACTION_VIEW, Uri.parse(url)))) {
+                                        scope.launch { snackbar.showSnackbar(noBrowser) }
+                                    }
+                                },
                                 onOpenMaps = {
                                     val geo = mapsUri(place, city.name, Uri::encode)
                                     if (!context.tryStart(Intent(Intent.ACTION_VIEW, Uri.parse(geo)))) {
@@ -212,7 +222,9 @@ fun TravelApp() {
                             scaleIn(spatial, initialScale = 0.8f) + fadeIn(effects) togetherWith
                                 ExitTransition.KeepUntilTransitionsFinished
                         },
-                ) { key -> ShowCard(key.vietnamese, key.english, onClose = back) }
+                ) { key ->
+                    AppTheme(CityTheme.of(key.theme)) { ShowCard(key.vietnamese, key.english, onClose = back) }
+                }
                 entry<About> {
                     AboutScreen(
                         version =

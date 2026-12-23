@@ -31,7 +31,7 @@ Each package keeps its logic in plain Kotlin, tested on the JVM, with Android ty
  "keyNumbers": [{"name": "Police", "number": "113", "source": "..."}]}
 ```
 
-`theme` (`jade`, `vermilion`, `sea` or `lantern`; none or unknown means `jade`) and a category's `localName` are optional. `image` is optional on a category and a place (a placeholder is shown), as are `lat` and `lon`, which go together; a place with an image needs `imageCredit`. A category has no credit field, so its image is one that a place credits. Every other field is required and a misspelt one is rejected. `id` is the folder name.
+`theme` (`jade`, `vermilion`, `sea` or `lantern`; none or unknown means `jade`) and a category's `localName` are optional. A place's `address` and `localName` (its name in Vietnamese, for showing to a driver) are optional. `image` is optional on a category and a place (a placeholder is shown), as are `lat` and `lon`, which go together; a place with an image needs `imageCredit`. A category has no credit field, so its image is one that a place credits. Every other field is required and a misspelt one is rejected. `id` is the folder name.
 
 A test reads every city folder and fails on a missing source, an unknown category or a missing image. In the app, a city that fails these checks says it could not be opened and the others still work.
 

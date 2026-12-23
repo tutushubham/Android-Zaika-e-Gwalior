@@ -1,6 +1,5 @@
 package app.travelcompanion.guide
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
@@ -16,17 +15,16 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.painter.ColorPainter
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import app.travelcompanion.R
 import app.travelcompanion.design.LoadingPanel
+import app.travelcompanion.design.TileArt
 import coil3.compose.AsyncImage
 
 /** A large top bar with the screen name and Back; it collapses as the content scrolls. */
@@ -36,6 +34,7 @@ fun AppScreen(
     onBack: () -> Unit,
     snackbar: SnackbarHostState = remember { SnackbarHostState() },
     subtitle: String? = null,
+    bottomBar: @Composable () -> Unit = {},
     content: @Composable (PaddingValues) -> Unit,
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
@@ -53,34 +52,30 @@ fun AppScreen(
                 scrollBehavior = scrollBehavior,
             )
         },
+        bottomBar = bottomBar,
         snackbarHost = { SnackbarHost(snackbar) },
         content = content,
     )
 }
 
-/** A photo from the city's folder, or a plain placeholder of the same size. */
+/** A photo from the city's folder; the tile art of [id] where there is none or it cannot be read. */
 @Composable
 fun Photo(
     model: String?,
+    id: String,
     modifier: Modifier = Modifier,
     description: String? = null,
 ) {
-    val blank = MaterialTheme.colorScheme.surfaceVariant
-    if (model == null) {
-        Box(
-            modifier.background(blank).then(
-                if (description == null) Modifier else Modifier.semantics { contentDescription = description },
-            ),
-        )
-    } else {
-        AsyncImage(
-            model = model,
-            contentDescription = description,
-            modifier = modifier,
-            placeholder = ColorPainter(blank),
-            error = ColorPainter(blank),
-            contentScale = ContentScale.Crop,
-        )
+    Box(modifier) {
+        TileArt(id)
+        if (model != null) {
+            AsyncImage(
+                model = model,
+                contentDescription = description,
+                modifier = Modifier.matchParentSize(),
+                contentScale = ContentScale.Crop,
+            )
+        }
     }
 }
 
