@@ -226,7 +226,16 @@ fun TravelApp() {
                     AppTheme(CityTheme.of(key.theme)) { ShowCard(key.vietnamese, key.english, onClose = back) }
                 }
                 entry<About> {
+                    val snackbar = remember { SnackbarHostState() }
+                    val scope = rememberCoroutineScope()
+                    val noBrowser = stringResource(R.string.currency_no_browser)
                     AboutScreen(
+                        snackbar = snackbar,
+                        onOpenLink = { url ->
+                            if (!context.tryStart(Intent(Intent.ACTION_VIEW, Uri.parse(url)))) {
+                                scope.launch { snackbar.showSnackbar(noBrowser) }
+                            }
+                        },
                         version =
                             remember {
                                 context.packageManager

@@ -33,6 +33,30 @@ fun sourceLink(source: String): SourceLink {
     return SourceLink(known?.value ?: host, source)
 }
 
+private val siteHomes =
+    mapOf(
+        "Wikipedia" to "https://www.wikipedia.org",
+        "Wikivoyage" to "https://www.wikivoyage.org",
+        // The copyright page is the link OpenStreetMap asks for.
+        "OpenStreetMap" to "https://www.openstreetmap.org/copyright",
+        "GOV.UK" to "https://www.gov.uk",
+    )
+
+/** One entry per site in [sources], linked to the site rather than to every page used. */
+fun sourceSites(sources: List<String>): List<SourceLink> =
+    sources
+        .map { source ->
+            val link = sourceLink(source)
+            val url = link.url?.let { siteHomes[link.site] ?: "https://${link.site}" }
+            SourceLink(link.site, url)
+        }.distinct()
+        .sortedBy { it.site.lowercase() }
+
+private val emergencies = setOf("police", "fire", "ambulance")
+
+/** Police, fire and ambulance are shown first, in the data's order. */
+fun KeyNumber.isEmergency(): Boolean = name.lowercase() in emergencies
+
 /** `checked` in the phone's own date style; the text as written if it is not a date. */
 fun checkedDate(
     checked: String,

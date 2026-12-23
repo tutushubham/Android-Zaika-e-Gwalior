@@ -128,7 +128,7 @@ fun PlaceWithPhotoCreditShot() {
 @PhonePreviews
 @Composable
 fun KeyNumbersShot() {
-    val numbers = listOf(KeyNumber("Sample police", "000", "S"), KeyNumber("Sample tourist help line", "+00 000 000 000", "S"))
+    val numbers = listOf(KeyNumber("Sample tourist help line", "+00 000 000 000", "S"), KeyNumber("Police", "000", "S"))
     AppTheme { KeyNumbersScreen(numbers, {}, {}) }
 }
 
@@ -136,5 +136,10 @@ fun KeyNumbersShot() {
 @PhonePreviews
 @Composable
 fun AboutShot() {
-    AppTheme { AboutScreen("2.0.0", listOf("Sample data, not a real source"), {}) }
+    AppTheme { AboutScreen(
+            "2.0.0",
+            listOf("https://en.wikipedia.org/wiki/Sample", "https://www.openstreetmap.org/node/1", "Sample data, not a real source"),
+            {},
+            {},
+        ) }
 }

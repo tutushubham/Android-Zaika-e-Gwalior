@@ -42,7 +42,11 @@
     <string name="about_privacy_title">Privacy</string>
     <string name="about_privacy">Nothing you type leaves the phone.</string>
     <string name="about_rates_title">Exchange rates</string>
-    <string name="about_rates">Rates by Exchange Rate API (exchangerate-api.com).</string>
+    <string name="about_rates">Rates by Exchange Rate API</string>
+    <string name="opens_in_browser">open in browser</string>
+    <string name="notice_openstreetmap">© OpenStreetMap contributors. Data under the Open Database License (ODbL).</string>
+    <string name="notice_wiki">Written in our own words from the articles linked on each place. CC BY-SA 4.0.</string>
+    <string name="notice_govuk">Contains public sector information licensed under the Open Government Licence v3.0.</string>
     <string name="about_sources_title">Text and photo sources</string>
     <string name="about_licences_title">Licences</string>
     <string name="about_licences">Travel Companion: Apache License 2.0.\nAndroidX (Jetpack Compose, Navigation 3, DataStore), Kotlin, kotlinx.serialization and Coil: Apache License 2.0.\nML Kit GenAI Prompt: ML Kit Terms of Service.</string>
