@@ -1,0 +1,64 @@
+{
+  "id": "ha-long",
+  "name": "Ha Long",
+  "currency": "VND",
+  "theme": "sea",
+  "categories": [
+    {
+      "id": "nature",
+      "name": "Bay and caves",
+      "localName": "Vịnh · Hang động"
+    }
+  ],
+  "places": [
+    {
+      "id": "ha-long-bay",
+      "category": "nature",
+      "name": "Ha Long Bay",
+      "about": "Bay in Quang Ninh with many limestone islands, seen by boat.",
+      "source": "https://en.wikipedia.org/wiki/H%E1%BA%A1_Long_Bay",
+      "checked": "2026-12-24",
+      "localName": "Vịnh Hạ Long"
+    },
+    {
+      "id": "sung-sot-cave",
+      "category": "nature",
+      "name": "Sung Sot Cave",
+      "about": "Large cave on an island in the bay, a common cruise stop. There are more than 100 steps.",
+      "source": "https://hanoiexploretravel.com/halong-bay/what-to-pack-for-ha-long-bay",
+      "checked": "2026-12-23",
+      "localName": "Hang Sửng Sốt"
+    }
+  ],
+  "keyNumbers": [
+    {
+      "name": "Police",
+      "number": "113",
+      "source": "https://www.gov.uk/foreign-travel-advice/vietnam/getting-help"
+    },
+    {
+      "name": "Fire",
+      "number": "114",
+      "source": "https://www.gov.uk/foreign-travel-advice/vietnam/getting-help"
+    },
+    {
+      "name": "Ambulance",
+      "number": "115",
+      "source": "https://www.gov.uk/foreign-travel-advice/vietnam/getting-help"
+    },
+    {
+      "name": "Search and rescue",
+      "number": "112",
+      "source": "https://www.gov.uk/foreign-travel-advice/vietnam/getting-help"
+    }
+  ],
+  "tips": [
+    {
+      "id": "winter-boat-clothes",
+      "kind": "pack",
+      "text": "Winter on the bay is grey and cool, roughly 14 to 19°C: take a fleece, a windproof layer, long trousers and shoes with grip.",
+      "source": "https://hanoiexploretravel.com/halong-bay/what-to-pack-for-ha-long-bay",
+      "checked": "2026-12-23"
+    }
+  ]
+}

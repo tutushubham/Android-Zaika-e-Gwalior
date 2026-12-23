@@ -33,7 +33,18 @@ Each package keeps its logic in plain Kotlin, tested on the JVM, with Android ty
 
 `theme` (`jade`, `vermilion`, `sea` or `lantern`; none or unknown means `jade`) and a category's `localName` are optional. A place's `address` and `localName` (its name in Vietnamese, for showing to a driver) are optional. `image` is optional on a category and a place (a placeholder is shown), as are `lat` and `lon`, which go together; a place with an image needs `imageCredit`. A category has no credit field, so its image is one that a place credits. Every other field is required and a misspelt one is rejected. `id` is the folder name.
 
-A test reads every city folder and fails on a missing source, an unknown category or a missing image. In the app, a city that fails these checks says it could not be opened and the others still work.
+Trip content (F8) is four more lists in the same file, each optional:
+
+```json
+"tips":     [{"id": "...", "kind": "pack", "text": "...", "source": "...", "checked": "2026-12-24", "place": "..."}],
+"food":     [{"id": "...", "name": "...", "localName": "...", "about": "...", "contains": "...", "price": "...", "order": "...", "source": "...", "checked": "..."}],
+"shots":    [{"id": "...", "place": "...", "title": "...", "light": "...", "framing": "...", "rules": "...", "source": "...", "checked": "..."}],
+"trending": [{"id": "...", "name": "...", "about": "...", "seen": "...", "source": "...", "checked": "..."}]
+```
+
+Every entry needs a `source` and the date it was `checked`. `place` is a place id of the same city; a shot needs one, the other kinds may leave it out, and `localName` on food is optional. A tip's `kind` is `pack`, `scam`, `dress`, `etiquette`, `price`, `hours`, `transport`, `money`, `safety` or `trick`. `contains` says what is in a dish, meat and fish sauce included. `seen` says where a trend was seen (a video, a forum, an article).
+
+A test reads every city folder and fails on a missing source, an unknown category or a missing image, and on trip content without a source or date or naming a missing place. In the app, a city that fails these checks says it could not be opened and the others still work.
 
 ## Stack and services
 | Need | Choice | Licence and cost | Size | Offline |

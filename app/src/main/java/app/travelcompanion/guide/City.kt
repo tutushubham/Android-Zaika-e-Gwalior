@@ -16,6 +16,10 @@ data class City(
     val keyNumbers: List<KeyNumber>,
     /** The colour theme's name; none or unknown means the default. */
     val theme: String? = null,
+    val tips: List<Tip> = emptyList(),
+    val food: List<Food> = emptyList(),
+    val shots: List<Shot> = emptyList(),
+    val trending: List<Trend> = emptyList(),
 )
 
 @Serializable
@@ -99,6 +103,7 @@ fun City.problems(
             if (it.lat != null && it.lat !in -90.0..90.0) add("$what: lat is out of range")
             if (it.lon != null && it.lon !in -180.0..180.0) add("$what: lon is out of range")
         }
+        addAll(tripProblems())
         keyNumbers.forEach {
             required(it.name, "key number \"${it.number}\": name")
             required(it.source, "key number \"${it.name}\": source")
@@ -106,7 +111,7 @@ fun City.problems(
         }
     }
 
-private fun isDate(text: String): Boolean =
+internal fun isDate(text: String): Boolean =
     try {
         LocalDate.parse(text)
         true
