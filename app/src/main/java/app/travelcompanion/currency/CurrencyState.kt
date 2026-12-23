@@ -1,5 +1,6 @@
 package app.travelcompanion.currency
 
+import java.text.DecimalFormatSymbols
 import java.text.NumberFormat
 import java.time.Instant
 import java.time.ZoneId
@@ -15,8 +16,17 @@ private const val MAX_AMOUNT_LENGTH = 15
 
 private val amountPattern = Regex("""[0-9]*(\.[0-9]*)?""")
 
-/** Whether the amount field takes [text]: digits with at most one decimal point. */
-fun isAmount(text: String): Boolean = text.length <= MAX_AMOUNT_LENGTH && amountPattern.matches(text)
+/** Whether the amount field takes [text]: digits with at most one decimal point, or comma where [locale] writes one. */
+fun isAmount(
+    text: String,
+    locale: Locale = Locale.getDefault(),
+): Boolean {
+    val comma = DecimalFormatSymbols.getInstance(locale).decimalSeparator == ','
+    return text.length <= MAX_AMOUNT_LENGTH && amountPattern.matches(if (comma) text.replace(',', '.') else text)
+}
+
+/** The number in an amount the field took, or null when there is none yet. */
+fun parseAmount(text: String): Double? = text.replace(',', '.').toDoubleOrNull()
 
 /** [amount] of the base currency in the other one, or the other way round when [toBase]. */
 fun convert(
@@ -63,7 +73,7 @@ fun currencyState(
     // Rates kept for another city's currency say nothing about this one.
     val rates = data.rates?.takeIf { it.base == base }
     val rate = rates?.rates?.get(data.second)
-    val number = amount.toDoubleOrNull()
+    val number = parseAmount(amount)
     val old = rates != null && nowEpochSeconds - rates.updatedEpochSeconds >= STALE_SECONDS
     return CurrencyState(
         base = base,
