@@ -48,7 +48,7 @@ Line height is at least 1.3 times the size wherever Vietnamese appears, so stack
 - Corners: tiles and cards 28 dp, inputs and rows 16 dp, segmented rows 4 dp inside and 20 dp at the group's ends, buttons fully round.
 - Morphing comes from the components (`ToggleButton`, button press shapes). One custom morph: the swap button turns from the city shape to a circle and rotates 180 degrees.
 - `MotionScheme.expressive()` for everything: spatial specs for size, position and shape, effects specs for colour and alpha. No hand-picked durations.
-- A tapped tile or row grows into the next screen's header (`SharedTransitionLayout` with Navigation 3's animated content scope). Back and predictive back reverse it.
+- A tapped tile grows into the next screen's top bar, and a row's picture into the place's header (`SharedTransitionLayout` with Navigation 3's animated content scope). Back and predictive back reverse it.
 - Haptic tick on keypad keys, swap and city change.
 - Reduce motion: when the animator duration scale is 0, changes are instant: no rotation, rolling digits, shared transition or looping indicator. Compose honours the scale for its animations (assumption, check on the phone); anything custom reads it.
 

@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.togetherWith
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -31,6 +33,7 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import app.travelcompanion.currency.CurrencyRoute
 import app.travelcompanion.design.CityTheme
+import app.travelcompanion.design.LocalSharedTransition
 import app.travelcompanion.guide.AppScreen
 import app.travelcompanion.guide.City
 import app.travelcompanion.guide.CityStore
@@ -114,141 +117,148 @@ fun TravelApp() {
     val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
 
-    NavDisplay(
-        backStack = backStack,
-        onBack = back,
-        entryProvider =
-            entryProvider {
-                entry<Home> {
-                    val state = homeState(cities, selectedCity)
-                    val cityId = (state as? HomeState.Guide)?.city?.id
-                    HomeScreen(
-                        state = state,
-                        onCity = {
-                            selectedCity = it
-                            choices.edit().putString(CHOSEN_CITY, it).apply()
-                        },
-                        onCategory = { category -> cityId?.let { backStack.add(Places(it, category)) } },
-                        onKeyNumbers = { cityId?.let { backStack.add(KeyNumbers(it)) } },
-                        onCurrency = {
-                            val base = (state as? HomeState.Guide)?.city?.currency ?: DEFAULT_BASE
-                            backStack.add(Currency(base))
-                        },
-                        onPhrases = { backStack.add(Phrases) },
-                        onAbout = { backStack.add(About) },
-                    )
-                }
-                entry<Places> { key ->
-                    WithCity(cities, key.cityId, back) { city ->
-                        PlaceListScreen(
-                            title =
-                                city.categories
-                                    .find { it.id == key.categoryId }
-                                    ?.name
-                                    .orEmpty(),
-                            cityId = city.id,
-                            cityName = city.name,
-                            places = city.places.filter { it.category == key.categoryId },
-                            onPlace = { backStack.add(PlaceDetail(city.id, it)) },
-                            onBack = back,
-                        )
-                    }
-                }
-                entry<PlaceDetail> { key ->
-                    WithCity(cities, key.cityId, back) { city ->
-                        val place = city.places.find { it.id == key.placeId }
-                        if (place == null) {
-                            Missing(back)
-                        } else {
+    SharedTransitionLayout {
+        val sharedScope = this
+        CompositionLocalProvider(LocalSharedTransition provides sharedScope) {
+            NavDisplay(
+                backStack = backStack,
+                sharedTransitionScope = sharedScope,
+                onBack = back,
+                entryProvider =
+                    entryProvider {
+                        entry<Home> {
+                            val state = homeState(cities, selectedCity)
+                            val cityId = (state as? HomeState.Guide)?.city?.id
+                            HomeScreen(
+                                state = state,
+                                onCity = {
+                                    selectedCity = it
+                                    choices.edit().putString(CHOSEN_CITY, it).apply()
+                                },
+                                onCategory = { category -> cityId?.let { backStack.add(Places(it, category)) } },
+                                onKeyNumbers = { cityId?.let { backStack.add(KeyNumbers(it)) } },
+                                onCurrency = {
+                                    val base = (state as? HomeState.Guide)?.city?.currency ?: DEFAULT_BASE
+                                    backStack.add(Currency(base))
+                                },
+                                onPhrases = { backStack.add(Phrases) },
+                                onAbout = { backStack.add(About) },
+                            )
+                        }
+                        entry<Places> { key ->
+                            WithCity(cities, key.cityId, back) { city ->
+                                PlaceListScreen(
+                                    title =
+                                        city.categories
+                                            .find { it.id == key.categoryId }
+                                            ?.name
+                                            .orEmpty(),
+                                    cityId = city.id,
+                                    cityName = city.name,
+                                    headerKey = "category/${city.id}/${key.categoryId}",
+                                    places = city.places.filter { it.category == key.categoryId },
+                                    onPlace = { backStack.add(PlaceDetail(city.id, it)) },
+                                    onBack = back,
+                                )
+                            }
+                        }
+                        entry<PlaceDetail> { key ->
+                            WithCity(cities, key.cityId, back) { city ->
+                                val place = city.places.find { it.id == key.placeId }
+                                if (place == null) {
+                                    Missing(back)
+                                } else {
+                                    val snackbar = remember { SnackbarHostState() }
+                                    val scope = rememberCoroutineScope()
+                                    val clipboard = LocalClipboard.current
+                                    val noMaps = stringResource(R.string.no_maps)
+                                    val noBrowser = stringResource(R.string.currency_no_browser)
+                                    PlaceScreen(
+                                        cityId = city.id,
+                                        place = place,
+                                        snackbar = snackbar,
+                                        onBack = back,
+                                        onShowDriver = { backStack.add(Show(it, place.name, city.theme)) },
+                                        onOpenSource = { url ->
+                                            if (!context.tryStart(Intent(Intent.ACTION_VIEW, Uri.parse(url)))) {
+                                                scope.launch { snackbar.showSnackbar(noBrowser) }
+                                            }
+                                        },
+                                        onOpenMaps = {
+                                            val geo = mapsUri(place, city.name, Uri::encode)
+                                            if (!context.tryStart(Intent(Intent.ACTION_VIEW, Uri.parse(geo)))) {
+                                                scope.launch {
+                                                    clipboard.setClipEntry(
+                                                        ClipEntry(
+                                                            ClipData.newPlainText(
+                                                                place.name,
+                                                                place.address.ifBlank { "${place.name}, ${city.name}" },
+                                                            ),
+                                                        ),
+                                                    )
+                                                    snackbar.showSnackbar(noMaps)
+                                                }
+                                            }
+                                        },
+                                    )
+                                }
+                            }
+                        }
+                        entry<KeyNumbers> { key ->
+                            WithCity(cities, key.cityId, back) { city ->
+                                val snackbar = remember { SnackbarHostState() }
+                                val scope = rememberCoroutineScope()
+                                val noDialler = stringResource(R.string.no_dialler)
+                                KeyNumbersScreen(
+                                    numbers = city.keyNumbers,
+                                    snackbar = snackbar,
+                                    onBack = back,
+                                    onDial = { number ->
+                                        val dial = Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", number, null))
+                                        if (!context.tryStart(dial)) scope.launch { snackbar.showSnackbar(noDialler) }
+                                    },
+                                )
+                            }
+                        }
+                        entry<Currency> { key -> CurrencyRoute(base = key.base, onBack = back) }
+                        entry<Phrases> {
+                            PhrasesScreen(onBack = back, onShow = { backStack.add(Show(it.vietnamese, it.english)) })
+                        }
+                        entry<Show>(
+                            metadata =
+                                NavDisplay.transitionSpec {
+                                    scaleIn(spatial, initialScale = 0.8f) + fadeIn(effects) togetherWith
+                                        ExitTransition.KeepUntilTransitionsFinished
+                                },
+                        ) { key ->
+                            AppTheme(CityTheme.of(key.theme)) { ShowCard(key.vietnamese, key.english, onClose = back) }
+                        }
+                        entry<About> {
                             val snackbar = remember { SnackbarHostState() }
                             val scope = rememberCoroutineScope()
-                            val clipboard = LocalClipboard.current
-                            val noMaps = stringResource(R.string.no_maps)
                             val noBrowser = stringResource(R.string.currency_no_browser)
-                            PlaceScreen(
-                                cityId = city.id,
-                                place = place,
+                            AboutScreen(
                                 snackbar = snackbar,
-                                onBack = back,
-                                onShowDriver = { backStack.add(Show(it, place.name, city.theme)) },
-                                onOpenSource = { url ->
+                                onOpenLink = { url ->
                                     if (!context.tryStart(Intent(Intent.ACTION_VIEW, Uri.parse(url)))) {
                                         scope.launch { snackbar.showSnackbar(noBrowser) }
                                     }
                                 },
-                                onOpenMaps = {
-                                    val geo = mapsUri(place, city.name, Uri::encode)
-                                    if (!context.tryStart(Intent(Intent.ACTION_VIEW, Uri.parse(geo)))) {
-                                        scope.launch {
-                                            clipboard.setClipEntry(
-                                                ClipEntry(
-                                                    ClipData.newPlainText(
-                                                        place.name,
-                                                        place.address.ifBlank { "${place.name}, ${city.name}" },
-                                                    ),
-                                                ),
-                                            )
-                                            snackbar.showSnackbar(noMaps)
-                                        }
-                                    }
-                                },
+                                version =
+                                    remember {
+                                        context.packageManager
+                                            .getPackageInfo(context.packageName, 0)
+                                            .versionName
+                                            .orEmpty()
+                                    },
+                                sources = sources(cities.orEmpty()),
+                                onBack = back,
                             )
                         }
-                    }
-                }
-                entry<KeyNumbers> { key ->
-                    WithCity(cities, key.cityId, back) { city ->
-                        val snackbar = remember { SnackbarHostState() }
-                        val scope = rememberCoroutineScope()
-                        val noDialler = stringResource(R.string.no_dialler)
-                        KeyNumbersScreen(
-                            numbers = city.keyNumbers,
-                            snackbar = snackbar,
-                            onBack = back,
-                            onDial = { number ->
-                                val dial = Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", number, null))
-                                if (!context.tryStart(dial)) scope.launch { snackbar.showSnackbar(noDialler) }
-                            },
-                        )
-                    }
-                }
-                entry<Currency> { key -> CurrencyRoute(base = key.base, onBack = back) }
-                entry<Phrases> {
-                    PhrasesScreen(onBack = back, onShow = { backStack.add(Show(it.vietnamese, it.english)) })
-                }
-                entry<Show>(
-                    metadata =
-                        NavDisplay.transitionSpec {
-                            scaleIn(spatial, initialScale = 0.8f) + fadeIn(effects) togetherWith
-                                ExitTransition.KeepUntilTransitionsFinished
-                        },
-                ) { key ->
-                    AppTheme(CityTheme.of(key.theme)) { ShowCard(key.vietnamese, key.english, onClose = back) }
-                }
-                entry<About> {
-                    val snackbar = remember { SnackbarHostState() }
-                    val scope = rememberCoroutineScope()
-                    val noBrowser = stringResource(R.string.currency_no_browser)
-                    AboutScreen(
-                        snackbar = snackbar,
-                        onOpenLink = { url ->
-                            if (!context.tryStart(Intent(Intent.ACTION_VIEW, Uri.parse(url)))) {
-                                scope.launch { snackbar.showSnackbar(noBrowser) }
-                            }
-                        },
-                        version =
-                            remember {
-                                context.packageManager
-                                    .getPackageInfo(context.packageName, 0)
-                                    .versionName
-                                    .orEmpty()
-                            },
-                        sources = sources(cities.orEmpty()),
-                        onBack = back,
-                    )
-                }
-            },
-    )
+                    },
+            )
+        }
+    }
 }
 
 @Composable

@@ -33,6 +33,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import app.travelcompanion.R
+import app.travelcompanion.design.grows
 
 /** One place. The main actions stay at the bottom, in thumb reach. */
 @Composable
@@ -88,7 +89,11 @@ private fun Header(
     Photo(
         photoModel(cityId, place.image),
         place.id,
-        Modifier.fillMaxWidth().height(height).clip(MaterialTheme.shapes.large),
+        Modifier
+            .grows("place/$cityId/${place.id}")
+            .fillMaxWidth()
+            .height(height)
+            .clip(MaterialTheme.shapes.large),
         description = place.name,
     )
     if (place.image != null) {
