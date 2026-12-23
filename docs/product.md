@@ -14,6 +14,16 @@ The Vietnam edition covers Hanoi, Ho Chi Minh City, Da Nang and Hoi An, in that 
 
 The app ships on Google Play.
 
+## Trip edition
+Decided by the owner on 2026-12-24. The first edition is the only app a first-time visitor needs on the trip: a content creator, traveller and foodie who wants to miss nothing. Cities: Hanoi, Ha Long, Ho Chi Minh City, Da Nang (with Ba Na Hills) and Hoi An. The owner handles bookings and travel arrangements; the app does not. It should also stand out on Google Play, with Material 3 Expressive used fully.
+
+- **Today:** during a trip, the first screen shows the day's places in order, what to wear and pack, what to eat there, what to capture and what to watch out for.
+- **Eat:** dishes and places per city, with what is in them (including meat and fish sauce), usual price and how to order.
+- **Shoot:** photo spots and reel ideas per place: the shot, best light, how to frame it, filming rules. Ticked off as captured.
+- **Trending:** places and experiences people are sharing now, each with where that was seen and the date checked.
+- **Know:** per place and city, dress code, price, hours, scams, etiquette and travel tricks.
+- **Before you go:** a checklist with ticks kept on the phone.
+
 ## Requirements
 | ID | Requirement | Permission; if denied or unavailable |
 |---|---|---|
@@ -23,6 +33,9 @@ The app ships on Google Play.
 | F4 | Getting around: places open in the maps app; nearby places | location, only for "nearby"; without it the list still works |
 | F5 | Itinerary by day, kept on the phone | none; works offline |
 | F6 | Key numbers open the dialler | none |
+| F7 | Today: the day's places, packing, food, shots and warnings, from a plan file on the phone | none; works offline; without a plan the city guide is the first screen |
+| F8 | Eat, Shoot, Trending and Know content per city and place, as data with source and date | none; works offline |
+| F9 | Checklists (before the trip, shots captured) | none; works offline |
 | R1 | Current target SDK, privacy policy, data safety form, a disclosure before any permission | |
 | R2 | Text, photos and code shipped are ones we may distribute, with their notices | |
 | R3 | A new city is added as content, not code | |
@@ -38,7 +51,7 @@ What must work on the trip, in the order it is built:
 2. Currency conversion, VND against the home currency, with the last rate kept (F2).
 3. Short phrases to show a local, from a bundled phrasebook (F3). The phrase helper in the app is the start of this.
 
-Itinerary (F5) comes next and nearby places (F4) after it: a notes app and the maps app cover both on a first trip. Opening a place in the maps app is part of F1. Play release (R1) does not block the trip: it can be side-loaded.
+The trip edition (F7 to F9) follows these three. Itinerary editing (F5) comes next and nearby places (F4) after it: a notes app and the maps app cover both on a first trip. Opening a place in the maps app is part of F1. Play release (R1) does not block the trip: it can be side-loaded.
 
 ## Success measures
 Checked on the test phone before departure and by the owner after the trip. The app collects no analytics.
