@@ -20,6 +20,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.travelcompanion.R
 import app.travelcompanion.design.LocalCityTheme
+import app.travelcompanion.design.grows
 import app.travelcompanion.design.shape
 
 /** The places of one category: picture, name and two lines of the description. */
@@ -31,9 +32,10 @@ fun PlaceListScreen(
     places: List<Place>,
     onPlace: (String) -> Unit,
     onBack: () -> Unit,
+    headerKey: String? = null,
 ) {
     val subtitle = pluralStringResource(R.plurals.places_in_city, places.size, cityName, places.size)
-    AppScreen(title, onBack, subtitle = subtitle) { insets ->
+    AppScreen(title, onBack, subtitle = subtitle, headerKey = headerKey) { insets ->
         LazyColumn(
             // The rows scroll under the navigation bar and can still be scrolled clear of it.
             Modifier.fillMaxSize().padding(top = insets.calculateTopPadding()),
@@ -47,7 +49,7 @@ fun PlaceListScreen(
                     shapes = ListItemDefaults.segmentedShapes(index, places.size),
                     colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
                     leadingContent = {
-                        Box(Modifier.size(72.dp).clip(LocalCityTheme.current.shape())) {
+                        Box(Modifier.grows("place/$cityId/${place.id}").size(72.dp).clip(LocalCityTheme.current.shape())) {
                             Photo(photoModel(cityId, place.image), place.id, Modifier.matchParentSize())
                         }
                     },

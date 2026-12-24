@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import app.travelcompanion.R
 import app.travelcompanion.design.LoadingPanel
 import app.travelcompanion.design.TileArt
+import app.travelcompanion.design.grows
 import coil3.compose.AsyncImage
 
 /** A large top bar with the screen name and Back; it collapses as the content scrolls. */
@@ -35,6 +36,7 @@ fun AppScreen(
     snackbar: SnackbarHostState = remember { SnackbarHostState() },
     subtitle: String? = null,
     bottomBar: @Composable () -> Unit = {},
+    headerKey: String? = null,
     content: @Composable (PaddingValues) -> Unit,
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
@@ -42,6 +44,7 @@ fun AppScreen(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             LargeFlexibleTopAppBar(
+                modifier = Modifier.grows(headerKey),
                 title = { Text(title, Modifier.semantics { heading() }) },
                 subtitle = subtitle?.let { { Text(it) } },
                 navigationIcon = {
