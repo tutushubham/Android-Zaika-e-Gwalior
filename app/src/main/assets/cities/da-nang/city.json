@@ -5,6 +5,16 @@
   "theme": "sea",
   "categories": [
     {
+      "id": "experiences",
+      "name": "Things to do",
+      "localName": "Vui chơi"
+    },
+    {
+      "id": "ba-na",
+      "name": "Ba Na Hills",
+      "localName": "Bà Nà"
+    },
+    {
       "id": "historical",
       "name": "Historical places",
       "localName": "Di tích"
@@ -83,7 +93,7 @@
       "id": "marble-mountains",
       "category": "worship",
       "name": "Marble Mountains",
-      "about": "Five marble and limestone hills south of the city, named after the five elements.",
+      "about": "Five marble and limestone hills south of the city, named after the five elements. Huyen Khong and Am Phu are its best-known caves.",
       "source": "https://en.wikipedia.org/wiki/Marble_Mountains_(Vietnam)",
       "checked": "2026-12-22"
     },
@@ -198,6 +208,86 @@
       "about": "East side of the river, with many small hotels.",
       "source": "https://en.wikivoyage.org/wiki/Da_Nang",
       "checked": "2026-12-22"
+    },
+    {
+      "id": "dragon-bridge",
+      "category": "experiences",
+      "name": "Dragon Bridge",
+      "about": "Bridge over the Han River with a fire and water show on weekend evenings.",
+      "source": "https://danangleisure.com/events/dragon-bridge-fire-water-show",
+      "checked": "2026-12-23",
+      "localName": "Cầu Rồng"
+    },
+    {
+      "id": "huyen-khong-cave",
+      "category": "experiences",
+      "name": "Huyen Khong Cave",
+      "about": "Cave on Thuy Son in the Marble Mountains; light beams fall inside in the morning.",
+      "source": "https://vietnamspot.ru/en/blog/da-nang-marble-mountains",
+      "checked": "2026-12-23",
+      "localName": "Động Huyền Không"
+    },
+    {
+      "id": "am-phu-cave",
+      "category": "experiences",
+      "name": "Am Phu Cave",
+      "about": "Cave at the Marble Mountains with its own ticket.",
+      "source": "https://vietnamspot.ru/en/blog/da-nang-marble-mountains",
+      "checked": "2026-12-23",
+      "localName": "Động Âm Phủ"
+    },
+    {
+      "id": "non-nuoc-village",
+      "category": "experiences",
+      "name": "Non Nuoc Stone Village",
+      "about": "Stone-carving village beside the Marble Mountains.",
+      "source": "https://vietnamspot.ru/en/blog/da-nang-marble-mountains",
+      "checked": "2026-12-23",
+      "localName": "Làng đá Non Nước"
+    },
+    {
+      "id": "ba-na-cable-car",
+      "category": "ba-na",
+      "name": "Ba Na Hills cable car",
+      "about": "Cable car up to Ba Na Hills; it can stop in storms.",
+      "source": "https://live-less-ordinary.com/ba-na-hills-in-bad-weather/",
+      "checked": "2026-12-23",
+      "localName": "Cáp treo Bà Nà"
+    },
+    {
+      "id": "golden-bridge",
+      "category": "ba-na",
+      "name": "Golden Bridge",
+      "about": "Walkway held by two giant stone hands, included in Ba Na Hills tickets.",
+      "source": "https://www.vietnamtourism.com/en/ba-na-hills-and-the-golden-bridge-tickets-cable-car-and-what-is-actually-included",
+      "checked": "2026-12-25",
+      "localName": "Cầu Vàng"
+    },
+    {
+      "id": "french-village",
+      "category": "ba-na",
+      "name": "French Village",
+      "about": "French-style square and streets on the hill.",
+      "source": "https://vietnamnews.vn/brandinfo/1784610/one-ticket-many-experiences-at-da-nang-s-ba-na-hills.html",
+      "checked": "2026-12-25",
+      "localName": "Làng Pháp"
+    },
+    {
+      "id": "fantasy-park",
+      "category": "ba-na",
+      "name": "Fantasy Park",
+      "about": "Indoor amusement park at Ba Na; most rides are included.",
+      "source": "https://www.vietnamtourism.com/en/ba-na-hills-and-the-golden-bridge-tickets-cable-car-and-what-is-actually-included",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "linh-ung-ba-na",
+      "category": "ba-na",
+      "name": "Linh Ung Pagoda (Ba Na)",
+      "about": "Pagoda with a large Buddha on Ba Na Hills, not the one on Son Tra.",
+      "source": "https://vietnamnews.vn/brandinfo/1784610/one-ticket-many-experiences-at-da-nang-s-ba-na-hills.html",
+      "checked": "2026-12-25",
+      "localName": "Chùa Linh Ứng Bà Nà"
     }
   ],
   "keyNumbers": [
@@ -220,6 +310,535 @@
       "name": "Search and rescue",
       "number": "112",
       "source": "https://www.gov.uk/foreign-travel-advice/vietnam/getting-help"
+    }
+  ],
+  "tips": [
+    {
+      "id": "dragon-show",
+      "kind": "hours",
+      "text": "Fire and water show Friday to Sunday at 9 PM and on some holidays. Stand back or you will get wet.",
+      "source": "https://danangleisure.com/events/dragon-bridge-fire-water-show",
+      "checked": "2026-12-23",
+      "place": "dragon-bridge"
+    },
+    {
+      "id": "mykhe-sea",
+      "kind": "safety",
+      "text": "The sea is rough in winter. Swim only between flags in lifeguard hours.",
+      "source": "https://thingstododanang.com/my-khe-beach/",
+      "checked": "2026-12-23",
+      "place": "my-khe-beach"
+    },
+    {
+      "id": "markets-morning",
+      "kind": "trick",
+      "text": "Go in the morning. Han is for souvenirs, Con is cheaper and better for food. Bargain for goods, not food.",
+      "source": "https://github.com/tutushubham/Android-Zaika-e-Gwalior/blob/master/docs/research/vietnam-practical.md",
+      "checked": "2026-12-23",
+      "place": "han-market"
+    },
+    {
+      "id": "marble-tickets",
+      "kind": "price",
+      "text": "Thuy Son entry about 40,000 VND with Huyen Khong cave; Am Phu about 20,000 more; lift about 15,000 each way.",
+      "source": "https://vietnamspot.ru/en/blog/da-nang-marble-mountains",
+      "checked": "2026-12-23",
+      "place": "marble-mountains"
+    },
+    {
+      "id": "marble-steps",
+      "kind": "safety",
+      "text": "Over 150 steps without the lift, slippery when wet. Wear shoes with grip.",
+      "source": "https://vietnamspot.ru/en/blog/da-nang-marble-mountains",
+      "checked": "2026-12-23",
+      "place": "marble-mountains"
+    },
+    {
+      "id": "cave-beams",
+      "kind": "trick",
+      "text": "Cave light beams are best from 9:00 to 11:00.",
+      "source": "https://vietnamspot.ru/en/blog/da-nang-marble-mountains",
+      "checked": "2026-12-23",
+      "place": "huyen-khong-cave"
+    },
+    {
+      "id": "am-phu-ticket",
+      "kind": "price",
+      "text": "Am Phu cave has a separate ticket of about 20,000 VND.",
+      "source": "https://vietnamspot.ru/en/blog/da-nang-marble-mountains",
+      "checked": "2026-12-23",
+      "place": "am-phu-cave"
+    },
+    {
+      "id": "non-nuoc-buy",
+      "kind": "money",
+      "text": "Do not buy heavy stone on impulse; ask about weight and shipping first.",
+      "source": "https://vietnamspot.ru/en/blog/da-nang-marble-mountains",
+      "checked": "2026-12-23",
+      "place": "non-nuoc-village"
+    },
+    {
+      "id": "bana-ticket",
+      "kind": "price",
+      "text": "Cable car tickets are reported at about 750,000 to 1,300,000 VND depending on type and lunch, and from 2026 valid up to three days.",
+      "source": "https://www.vietnamtourism.com/en/ba-na-hills-and-the-golden-bridge-tickets-cable-car-and-what-is-actually-included",
+      "checked": "2026-12-25",
+      "place": "ba-na-cable-car"
+    },
+    {
+      "id": "bana-extras",
+      "kind": "price",
+      "text": "Reported extra charges, about 100,000 VND each: Wax Museum, Debay wine cellar, alpine coaster, climbing wall.",
+      "source": "https://thaiest.com/vietnam/travel/ba-na-hills-ticket-prices",
+      "checked": "2026-12-25",
+      "place": "fantasy-park"
+    },
+    {
+      "id": "bana-weather",
+      "kind": "pack",
+      "text": "Ba Na is 7 to 10°C cooler than Da Nang with fog and rain in December and January: jacket and rain layer.",
+      "source": "https://live-less-ordinary.com/ba-na-hills-in-bad-weather/",
+      "checked": "2026-12-23",
+      "place": "ba-na-cable-car"
+    },
+    {
+      "id": "bana-early",
+      "kind": "trick",
+      "text": "Crowded after about 9:00. The bridge can clear within minutes, so wait a little in fog.",
+      "source": "https://live-less-ordinary.com/ba-na-hills-in-bad-weather/",
+      "checked": "2026-12-23",
+      "place": "golden-bridge"
+    },
+    {
+      "id": "central-weather",
+      "kind": "pack",
+      "text": "Central coast: rain can continue into December, about 18 to 25°C: rain shell or umbrella, quick-dry clothes, grippy sandals.",
+      "source": "https://www.vietnamtourism.com/en/vietnam-in-december-weather-best-destinations-and-what-to-pack",
+      "checked": "2026-12-25"
+    }
+  ],
+  "food": [
+    {
+      "id": "mi-quang",
+      "name": "Mi Quang noodles",
+      "localName": "Mì Quảng",
+      "about": "Turmeric noodles with little broth, a Da Nang and Quang Nam dish.",
+      "contains": "Usually pork, shrimp or chicken, peanuts; seasoned with fish sauce.",
+      "price": "About 30,000 to 50,000 VND",
+      "order": "Say \"một tô mì Quảng\".",
+      "source": "https://vietnamspot.ru/en/blog/vietnam-mi-quang",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "banh-xeo",
+      "name": "Banh xeo",
+      "localName": "Bánh xèo",
+      "about": "Crisp rice pancake wrapped in greens.",
+      "contains": "Usually pork and shrimp; dipping sauce often has fish sauce or liver.",
+      "price": "Price not found; ask before ordering",
+      "order": "Say \"bánh xèo\", then wrap a piece in greens.",
+      "source": "https://vietnamspot.ru/en/blog/hoi-an-food",
+      "checked": "2026-12-25"
+    }
+  ],
+  "shots": [
+    {
+      "id": "dragon-bridge-1",
+      "place": "dragon-bridge",
+      "title": "Fire breath",
+      "light": "Night, Friday to Sunday 9 PM",
+      "framing": "From the dragon head end, stand back from the spray",
+      "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
+      "source": "https://danangleisure.com/events/dragon-bridge-fire-water-show",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "dragon-bridge-2",
+      "place": "dragon-bridge",
+      "title": "Bridge lights from the river bank",
+      "light": "Blue hour",
+      "framing": "Wide, reflections in the lower third",
+      "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
+      "source": "https://danangleisure.com/events/dragon-bridge-fire-water-show",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "my-khe-beach-1",
+      "place": "my-khe-beach",
+      "title": "Sunrise over the sea",
+      "light": "Sunrise",
+      "framing": "Horizon on the upper third, walker for scale",
+      "rules": "Do not film strangers in swimwear.",
+      "source": "https://thingstododanang.com/my-khe-beach/",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "my-khe-beach-2",
+      "place": "my-khe-beach",
+      "title": "Boats and waves",
+      "light": "Early morning",
+      "framing": "Low angle near the basket boats",
+      "rules": "Do not film strangers in swimwear.",
+      "source": "https://thingstododanang.com/my-khe-beach/",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "han-market-1",
+      "place": "han-market",
+      "title": "Stall colours",
+      "light": "Morning",
+      "framing": "Top-down close-ups",
+      "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
+      "source": "https://vi.wikipedia.org/wiki/Ch%E1%BB%A3_H%C3%A0n",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "han-market-2",
+      "place": "han-market",
+      "title": "Seller at work",
+      "light": "Morning",
+      "framing": "Ask first; frame hands and goods",
+      "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
+      "source": "https://vi.wikipedia.org/wiki/Ch%E1%BB%A3_H%C3%A0n",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "con-market-1",
+      "place": "con-market",
+      "title": "Food counter",
+      "light": "Late morning",
+      "framing": "Steam and bowls, close",
+      "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
+      "source": "https://vi.wikipedia.org/wiki/Ch%E1%BB%A3_C%E1%BB%93n",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "con-market-2",
+      "place": "con-market",
+      "title": "Aisle walk-through",
+      "light": "Morning",
+      "framing": "Slow forward reel at chest height",
+      "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
+      "source": "https://vi.wikipedia.org/wiki/Ch%E1%BB%A3_C%E1%BB%93n",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "marble-mountains-1",
+      "place": "marble-mountains",
+      "title": "View from Thuy Son",
+      "light": "Late afternoon",
+      "framing": "Wide with pagoda roof in front",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://en.wikipedia.org/wiki/Marble_Mountains_(Vietnam)",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "marble-mountains-2",
+      "place": "marble-mountains",
+      "title": "Stone steps",
+      "light": "Soft light",
+      "framing": "Vertical, person climbing",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://en.wikipedia.org/wiki/Marble_Mountains_(Vietnam)",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "huyen-khong-cave-1",
+      "place": "huyen-khong-cave",
+      "title": "Light beam",
+      "light": "9:00 to 11:00",
+      "framing": "Person at the edge of the beam, expose for the light",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://vietnamspot.ru/en/blog/da-nang-marble-mountains",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "huyen-khong-cave-2",
+      "place": "huyen-khong-cave",
+      "title": "Shrine wide shot",
+      "light": "9:00 to 11:00",
+      "framing": "Low angle, vertical",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://vietnamspot.ru/en/blog/da-nang-marble-mountains",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "am-phu-cave-1",
+      "place": "am-phu-cave",
+      "title": "Statues in shadow",
+      "light": "Dim; night mode",
+      "framing": "Close, one figure per frame",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://vietnamspot.ru/en/blog/da-nang-marble-mountains",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "am-phu-cave-2",
+      "place": "am-phu-cave",
+      "title": "Way up reveal",
+      "light": "Any",
+      "framing": "Video from dark to the exit light",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://vietnamspot.ru/en/blog/da-nang-marble-mountains",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "non-nuoc-village-1",
+      "place": "non-nuoc-village",
+      "title": "Carver at work",
+      "light": "Daylight",
+      "framing": "Hands and chisel, close; ask first",
+      "rules": "Ask before filming carvers or workshops.",
+      "source": "https://vietnamspot.ru/en/blog/da-nang-marble-mountains",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "non-nuoc-village-2",
+      "place": "non-nuoc-village",
+      "title": "Rows of statues",
+      "light": "Late afternoon",
+      "framing": "Use repetition, shallow depth",
+      "rules": "Ask before filming carvers or workshops.",
+      "source": "https://vietnamspot.ru/en/blog/da-nang-marble-mountains",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "ba-na-cable-car-1",
+      "place": "ba-na-cable-car",
+      "title": "Ride up",
+      "light": "Morning, when clear",
+      "framing": "Film through the glass, lens close",
+      "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
+      "source": "https://live-less-ordinary.com/ba-na-hills-in-bad-weather/",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "ba-na-cable-car-2",
+      "place": "ba-na-cable-car",
+      "title": "Cabins in cloud",
+      "light": "Fog",
+      "framing": "Silhouette of the next cabin",
+      "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
+      "source": "https://live-less-ordinary.com/ba-na-hills-in-bad-weather/",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "golden-bridge-1",
+      "place": "golden-bridge",
+      "title": "Hands and walkway",
+      "light": "Before 9:00",
+      "framing": "From the end, leading lines",
+      "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
+      "source": "https://www.vietnamtourism.com/en/ba-na-hills-and-the-golden-bridge-tickets-cable-car-and-what-is-actually-included",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "golden-bridge-2",
+      "place": "golden-bridge",
+      "title": "Person on the bridge in mist",
+      "light": "Soft cloud",
+      "framing": "Wide, subject small",
+      "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
+      "source": "https://www.vietnamtourism.com/en/ba-na-hills-and-the-golden-bridge-tickets-cable-car-and-what-is-actually-included",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "french-village-1",
+      "place": "french-village",
+      "title": "Square and facades",
+      "light": "Morning",
+      "framing": "Vertical, spire centred",
+      "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
+      "source": "https://vietnamnews.vn/brandinfo/1784610/one-ticket-many-experiences-at-da-nang-s-ba-na-hills.html",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "french-village-2",
+      "place": "french-village",
+      "title": "Lane walk",
+      "light": "Overcast",
+      "framing": "Follow a companion from behind",
+      "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
+      "source": "https://vietnamnews.vn/brandinfo/1784610/one-ticket-many-experiences-at-da-nang-s-ba-na-hills.html",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "fantasy-park-1",
+      "place": "fantasy-park",
+      "title": "Arcade lights",
+      "light": "Indoor",
+      "framing": "Short handheld clips",
+      "rules": "Ride staff may forbid filming on rides.",
+      "source": "https://www.vietnamtourism.com/en/ba-na-hills-and-the-golden-bridge-tickets-cable-car-and-what-is-actually-included",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "fantasy-park-2",
+      "place": "fantasy-park",
+      "title": "Reaction shot",
+      "light": "Indoor",
+      "framing": "Companion's face during a game",
+      "rules": "Ride staff may forbid filming on rides.",
+      "source": "https://www.vietnamtourism.com/en/ba-na-hills-and-the-golden-bridge-tickets-cable-car-and-what-is-actually-included",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "linh-ung-ba-na-1",
+      "place": "linh-ung-ba-na",
+      "title": "Buddha statue",
+      "light": "Open sky or mist",
+      "framing": "Low angle with space above",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://vietnamnews.vn/brandinfo/1784610/one-ticket-many-experiences-at-da-nang-s-ba-na-hills.html",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "linh-ung-ba-na-2",
+      "place": "linh-ung-ba-na",
+      "title": "Pagoda roof detail",
+      "light": "Any soft light",
+      "framing": "Close on roof lines",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://vietnamnews.vn/brandinfo/1784610/one-ticket-many-experiences-at-da-nang-s-ba-na-hills.html",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "linh-ung-pagoda-1",
+      "place": "linh-ung-pagoda",
+      "title": "Statue with the sea",
+      "light": "Late afternoon",
+      "framing": "Wide with coast below",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://www.openstreetmap.org/way/486703049",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "linh-ung-pagoda-2",
+      "place": "linh-ung-pagoda",
+      "title": "Courtyard",
+      "light": "Soft light",
+      "framing": "Symmetry from the gate",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://www.openstreetmap.org/way/486703049",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "cham-museum-1",
+      "place": "cham-museum",
+      "title": "Sculpture portrait",
+      "light": "Soft gallery light",
+      "framing": "Eye level, one piece per frame",
+      "rules": "No filming rule was found. Follow signs and staff, and ask before filming people.",
+      "source": "https://en.wikipedia.org/wiki/Museum_of_Cham_Sculpture",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "cham-museum-2",
+      "place": "cham-museum",
+      "title": "Gallery walk",
+      "light": "Daylight",
+      "framing": "Slow reel past the arches",
+      "rules": "No filming rule was found. Follow signs and staff, and ask before filming people.",
+      "source": "https://en.wikipedia.org/wiki/Museum_of_Cham_Sculpture",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "dien-hai-citadel-1",
+      "place": "dien-hai-citadel",
+      "title": "Walls and moat",
+      "light": "Late afternoon",
+      "framing": "Wide with the wall leading in",
+      "rules": "No filming rule was found. Follow signs and staff, and ask before filming people.",
+      "source": "https://vi.wikipedia.org/wiki/Th%C3%A0nh_%C4%90i%E1%BB%87n_H%E1%BA%A3i",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "dien-hai-citadel-2",
+      "place": "dien-hai-citadel",
+      "title": "Gate",
+      "light": "Morning",
+      "framing": "Person in the archway",
+      "rules": "No filming rule was found. Follow signs and staff, and ask before filming people.",
+      "source": "https://vi.wikipedia.org/wiki/Th%C3%A0nh_%C4%90i%E1%BB%87n_H%E1%BA%A3i",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "hai-van-pass-1",
+      "place": "hai-van-pass",
+      "title": "Coast from the top",
+      "light": "Clear morning",
+      "framing": "Road curve leading to the sea",
+      "rules": "Stop only where it is safe; never film while riding. Drones need a permit.",
+      "source": "https://en.wikipedia.org/wiki/H%E1%BA%A3i_V%C3%A2n_Pass",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "hai-van-pass-2",
+      "place": "hai-van-pass",
+      "title": "Old fortifications",
+      "light": "Any soft light",
+      "framing": "Frame the sea through an opening",
+      "rules": "Stop only where it is safe; never film while riding. Drones need a permit.",
+      "source": "https://en.wikipedia.org/wiki/H%E1%BA%A3i_V%C3%A2n_Pass",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "da-nang-cathedral-1",
+      "place": "da-nang-cathedral",
+      "title": "Pink facade",
+      "light": "Morning",
+      "framing": "Vertical from the gate",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://vi.wikipedia.org/wiki/Nh%C3%A0_th%E1%BB%9D_ch%C3%ADnh_t%C3%B2a_%C4%90%C3%A0_N%E1%BA%B5ng",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "da-nang-cathedral-2",
+      "place": "da-nang-cathedral",
+      "title": "Spire detail",
+      "light": "Late afternoon",
+      "framing": "Look up, spire against sky",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://vi.wikipedia.org/wiki/Nh%C3%A0_th%E1%BB%9D_ch%C3%ADnh_t%C3%B2a_%C4%90%C3%A0_N%E1%BA%B5ng",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "son-tra-night-market-1",
+      "place": "son-tra-night-market",
+      "title": "Lights and stalls reel",
+      "light": "After dark",
+      "framing": "Chest-height walk",
+      "rules": "Ask the seller before filming them or their stall.",
+      "source": "https://www.openstreetmap.org/way/1556362196",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "son-tra-night-market-2",
+      "place": "son-tra-night-market",
+      "title": "Food on the grill",
+      "light": "Stall lamps",
+      "framing": "Close on smoke and hands",
+      "rules": "Ask the seller before filming them or their stall.",
+      "source": "https://www.openstreetmap.org/way/1556362196",
+      "checked": "2026-12-22"
+    }
+  ],
+  "trending": [
+    {
+      "id": "bana-lion-museum",
+      "name": "Lion and Dragon Dance Art Museum at Ba Na",
+      "about": "New museum at Sun World Ba Na Hills; opening date not confirmed.",
+      "seen": "Da Nang tourism site article",
+      "source": "https://danangfantasticity.com/cn/discovery/inauguration-of-the-lion-dragon-dance-art-museum-at-sun-world-ba-na-hills",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "da-nang-2027",
+      "name": "Da Nang and Hoi An on 2027 destination lists",
+      "about": "Named among Asia's top ten places to visit in 2027.",
+      "seen": "VietNamNet article",
+      "source": "https://vietnamnet.vn/en/da-nang-hoi-an-among-asia-s-top-10-destinations-to-visit-in-2027-2575773.html",
+      "checked": "2026-12-25"
     }
   ]
 }

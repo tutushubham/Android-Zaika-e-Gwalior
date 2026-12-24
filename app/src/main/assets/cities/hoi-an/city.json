@@ -5,6 +5,11 @@
   "theme": "lantern",
   "categories": [
     {
+      "id": "experiences",
+      "name": "Things to do",
+      "localName": "Vui chơi"
+    },
+    {
       "id": "historical",
       "name": "Historical places",
       "localName": "Di tích"
@@ -195,6 +200,24 @@
       "about": "Road running east from town, a longer trip from the old streets.",
       "source": "https://en.wikivoyage.org/wiki/Hoi_An",
       "checked": "2026-12-22"
+    },
+    {
+      "id": "cam-thanh-coconut-forest",
+      "category": "experiences",
+      "name": "Cam Thanh coconut basket boat",
+      "about": "Round basket boats rowed through water coconut palms near Hoi An.",
+      "source": "https://hoianit.com/hoi-an-basket-boat/",
+      "checked": "2026-12-23",
+      "localName": "Rừng dừa Bảy Mẫu"
+    },
+    {
+      "id": "lantern-boat",
+      "category": "experiences",
+      "name": "Lantern boat on the Hoai River",
+      "about": "Short evening boat ride with paper lanterns beside the old town.",
+      "source": "https://hoairiverhoian.com/travel-tips/hoi-an-lantern-boat-price/",
+      "checked": "2026-12-23",
+      "localName": "Thuyền hoa đăng sông Hoài"
     }
   ],
   "keyNumbers": [
@@ -217,6 +240,341 @@
       "name": "Search and rescue",
       "number": "112",
       "source": "https://www.gov.uk/foreign-travel-advice/vietnam/getting-help"
+    }
+  ],
+  "tips": [
+    {
+      "id": "basket-tips",
+      "kind": "money",
+      "text": "A tip of 20,000 to 50,000 VND to the rower is generous; you may decline the spinning show.",
+      "source": "https://hoianit.com/hoi-an-basket-boat/",
+      "checked": "2026-12-23",
+      "place": "cam-thanh-coconut-forest"
+    },
+    {
+      "id": "lantern-price",
+      "kind": "price",
+      "text": "Paying yourself, about 150,000 to 200,000 VND a boat. Agree time and lanterns first.",
+      "source": "https://hoairiverhoian.com/travel-tips/hoi-an-lantern-boat-price/",
+      "checked": "2026-12-23",
+      "place": "lantern-boat"
+    },
+    {
+      "id": "town-ticket",
+      "kind": "price",
+      "text": "Ancient Town ticket sources differ (80,000, 120,000 or 150,000 VND). Ask at the booth; guides say the bridge is included.",
+      "source": "https://hoianheritage.danang.gov.vn/en/news/news-events/announcement-of-the-visiting-in-hoi-an-ancient-town-125.html",
+      "checked": "2026-12-25",
+      "place": "ancient-town"
+    },
+    {
+      "id": "bridge-hours",
+      "kind": "hours",
+      "text": "Walking on the bridge and entering its shrine: one official centre gives 9:00 to 11:00 and 15:00 to 22:00; others differ.",
+      "source": "https://danangfantasticity.com/en/see-and-do/japanese-covered-bridge-chua-cau",
+      "checked": "2026-12-25",
+      "place": "japanese-bridge"
+    },
+    {
+      "id": "bridge-dress",
+      "kind": "dress",
+      "text": "The bridge is a sacred site: dress modestly and keep quiet.",
+      "source": "https://danangfantasticity.com/en/see-and-do/japanese-covered-bridge-chua-cau",
+      "checked": "2026-12-25",
+      "place": "japanese-bridge"
+    },
+    {
+      "id": "fake-monks",
+      "kind": "scam",
+      "text": "Decline \"monks\" asking for donations near the Japanese Bridge.",
+      "source": "https://www.atlas-guide.com/resources/scams/vietnam",
+      "checked": "2026-12-25",
+      "place": "japanese-bridge"
+    },
+    {
+      "id": "old-house-manners",
+      "kind": "etiquette",
+      "text": "Old houses are family homes: take off shoes where asked and do not film residents without permission.",
+      "source": "https://hoianheritage.danang.gov.vn/en/news/news-events/announcement-of-the-visiting-in-hoi-an-ancient-town-125.html",
+      "checked": "2026-12-25",
+      "place": "tan-ky-house"
+    }
+  ],
+  "food": [
+    {
+      "id": "cao-lau",
+      "name": "Cao lau",
+      "localName": "Cao lầu",
+      "about": "Thick noodles with pork and greens, a Hoi An speciality.",
+      "contains": "Pork and pork crackling; soy and often fish sauce.",
+      "price": "About 35,000 to 45,000 VND at stalls",
+      "order": "Say \"một tô cao lầu\".",
+      "source": "https://vietnamspot.ru/en/blog/hoi-an-food",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "white-rose",
+      "name": "White rose dumplings",
+      "localName": "Bánh bao bánh vạc",
+      "about": "Thin steamed dumplings shaped like a flower.",
+      "contains": "Shrimp or pork; dipping sauce usually has fish sauce.",
+      "price": "Price not found; ask before ordering",
+      "order": "Say \"bánh bao bánh vạc\".",
+      "source": "https://vietnamspot.ru/en/blog/hoi-an-food",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "com-ga",
+      "name": "Hoi An chicken rice",
+      "localName": "Cơm gà Hội An",
+      "about": "Yellow rice with shredded chicken and herbs.",
+      "contains": "Chicken, herbs, often fish sauce.",
+      "price": "Price not found; ask before ordering",
+      "order": "Say \"một phần cơm gà\".",
+      "source": "https://vietnamspot.ru/en/blog/hoi-an-food",
+      "checked": "2026-12-25"
+    }
+  ],
+  "shots": [
+    {
+      "id": "japanese-bridge-1",
+      "place": "japanese-bridge",
+      "title": "Bridge from the side",
+      "light": "Dawn or just before sunset",
+      "framing": "From the bank or lane, arches and roof in one frame",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://en.wikipedia.org/wiki/Japanese_Bridge",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "japanese-bridge-2",
+      "place": "japanese-bridge",
+      "title": "Roof and carving detail",
+      "light": "Soft morning light",
+      "framing": "Close crop",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://en.wikipedia.org/wiki/Japanese_Bridge",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "ancient-town-1",
+      "place": "ancient-town",
+      "title": "Yellow walls and lanterns",
+      "light": "Blue hour",
+      "framing": "Vertical lane, person walking away",
+      "rules": "Do not film residents or monks without permission.",
+      "source": "https://en.wikipedia.org/wiki/H%E1%BB%99i_An_Ancient_Town",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "ancient-town-2",
+      "place": "ancient-town",
+      "title": "Morning empty street",
+      "light": "Sunrise",
+      "framing": "Wide, leading lines",
+      "rules": "Do not film residents or monks without permission.",
+      "source": "https://en.wikipedia.org/wiki/H%E1%BB%99i_An_Ancient_Town",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "tan-ky-house-1",
+      "place": "tan-ky-house",
+      "title": "Courtyard light",
+      "light": "Late morning",
+      "framing": "From the shade into the light",
+      "rules": "Family home: ask before filming inside.",
+      "source": "https://www.openstreetmap.org/way/595299310",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "tan-ky-house-2",
+      "place": "tan-ky-house",
+      "title": "Carved beams",
+      "light": "Window light",
+      "framing": "Look up, close",
+      "rules": "Family home: ask before filming inside.",
+      "source": "https://www.openstreetmap.org/way/595299310",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "phung-hung-house-1",
+      "place": "phung-hung-house",
+      "title": "Wooden interior",
+      "light": "Late morning",
+      "framing": "Frame through a doorway",
+      "rules": "Family home: ask before filming inside.",
+      "source": "https://www.openstreetmap.org/node/5153761923",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "phung-hung-house-2",
+      "place": "phung-hung-house",
+      "title": "Balcony over the street",
+      "light": "Afternoon",
+      "framing": "Person from behind",
+      "rules": "Family home: ask before filming inside.",
+      "source": "https://www.openstreetmap.org/node/5153761923",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "cam-thanh-coconut-forest-1",
+      "place": "cam-thanh-coconut-forest",
+      "title": "Palm tunnel",
+      "light": "Morning",
+      "framing": "From inside the boat, wide, phone leashed",
+      "rules": "Ask before filming the rower.",
+      "source": "https://hoianit.com/hoi-an-basket-boat/",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "cam-thanh-coconut-forest-2",
+      "place": "cam-thanh-coconut-forest",
+      "title": "Spinning basket",
+      "light": "Any daylight",
+      "framing": "Film from another boat or the bank",
+      "rules": "Ask before filming the rower.",
+      "source": "https://hoianit.com/hoi-an-basket-boat/",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "lantern-boat-1",
+      "place": "lantern-boat",
+      "title": "Lantern release",
+      "light": "After dark",
+      "framing": "Close on hands and water",
+      "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
+      "source": "https://hoairiverhoian.com/travel-tips/hoi-an-lantern-boat-price/",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "lantern-boat-2",
+      "place": "lantern-boat",
+      "title": "Boat among lanterns",
+      "light": "Blue hour",
+      "framing": "From the bank or bridge, reflections",
+      "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
+      "source": "https://hoairiverhoian.com/travel-tips/hoi-an-lantern-boat-price/",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "my-son-1",
+      "place": "my-son",
+      "title": "Towers in the valley",
+      "light": "Early morning",
+      "framing": "Wide, hills behind",
+      "rules": "Stay on the paths and do not climb the ruins. Drones need a permit.",
+      "source": "https://vi.wikipedia.org/wiki/Th%C3%A1nh_%C4%91%E1%BB%8Ba_M%E1%BB%B9_S%C6%A1n",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "my-son-2",
+      "place": "my-son",
+      "title": "Brick carving",
+      "light": "Side light",
+      "framing": "Close on texture",
+      "rules": "Stay on the paths and do not climb the ruins. Drones need a permit.",
+      "source": "https://vi.wikipedia.org/wiki/Th%C3%A1nh_%C4%91%E1%BB%8Ba_M%E1%BB%B9_S%C6%A1n",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "fujian-assembly-hall-1",
+      "place": "fujian-assembly-hall",
+      "title": "Entrance gate",
+      "light": "Morning",
+      "framing": "Centred and symmetrical",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://www.openstreetmap.org/way/320722329",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "fujian-assembly-hall-2",
+      "place": "fujian-assembly-hall",
+      "title": "Incense coils",
+      "light": "Soft light",
+      "framing": "Look up through the coils",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://www.openstreetmap.org/way/320722329",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "quan-cong-temple-1",
+      "place": "quan-cong-temple",
+      "title": "Red doors",
+      "light": "Any soft light",
+      "framing": "Person pausing at the door",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://www.openstreetmap.org/way/631064893",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "quan-cong-temple-2",
+      "place": "quan-cong-temple",
+      "title": "Roof dragons",
+      "light": "Clear sky",
+      "framing": "Close crop",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://www.openstreetmap.org/way/631064893",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "chuc-thanh-pagoda-1",
+      "place": "chuc-thanh-pagoda",
+      "title": "Garden and tower",
+      "light": "Morning",
+      "framing": "Wide, quiet corner",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://www.openstreetmap.org/relation/2836882",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "chuc-thanh-pagoda-2",
+      "place": "chuc-thanh-pagoda",
+      "title": "Gate detail",
+      "light": "Soft light",
+      "framing": "Close crop",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://www.openstreetmap.org/relation/2836882",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "hoi-an-market-1",
+      "place": "hoi-an-market",
+      "title": "Herb baskets",
+      "light": "Early morning",
+      "framing": "Top-down",
+      "rules": "Ask the seller before filming them or their stall.",
+      "source": "https://www.openstreetmap.org/way/35952504",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "hoi-an-market-2",
+      "place": "hoi-an-market",
+      "title": "Riverside sellers",
+      "light": "Morning",
+      "framing": "Ask first; hands and goods",
+      "rules": "Ask the seller before filming them or their stall.",
+      "source": "https://www.openstreetmap.org/way/35952504",
+      "checked": "2026-12-22"
+    }
+  ],
+  "trending": [
+    {
+      "id": "hoian-prison-night",
+      "name": "Night tour at the Hoi An Prison relic",
+      "about": "New evening tour listed among 2026 products.",
+      "seen": "Da Nang tourism site article",
+      "source": "https://danangfantasticity.com/en/news/new-tourism-products-in-da-nang-2026",
+      "checked": "2026-12-25",
+      "place": "ancient-town"
+    },
+    {
+      "id": "phan-boi-chau",
+      "name": "Vietnam-France art street, Phan Boi Chau",
+      "about": "New art street listed among 2026 products.",
+      "seen": "Da Nang tourism site article",
+      "source": "https://danangfantasticity.com/en/news/new-tourism-products-in-da-nang-2026",
+      "checked": "2026-12-25",
+      "place": "ancient-town"
     }
   ]
 }

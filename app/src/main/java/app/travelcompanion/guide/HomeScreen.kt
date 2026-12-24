@@ -62,6 +62,7 @@ import app.travelcompanion.R
 import app.travelcompanion.design.CityTheme
 import app.travelcompanion.design.TileArt
 import app.travelcompanion.design.englishThenVietnamese
+import app.travelcompanion.design.grows
 import app.travelcompanion.design.vietnamese
 
 /** At this font scale the tiles take one column each. */
@@ -194,7 +195,7 @@ private fun CategoryTile(
         color = MaterialTheme.colorScheme.primaryContainer,
         // One target that says the English name first, whatever the order on screen.
         modifier =
-            modifier.fillMaxWidth().semantics {
+            modifier.grows("category/$id").fillMaxWidth().semantics {
                 role = Role.Button
                 text = spoken
             },
