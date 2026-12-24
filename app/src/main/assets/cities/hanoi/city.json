@@ -251,6 +251,15 @@
       "about": "Stalls along Hang Dao towards Dong Xuan Market on Friday to Sunday evenings, with souvenirs, clothes and street snacks. Vehicles are kept out, so take a Grab to Hoan Kiem Lake and walk in.",
       "source": "https://www.vietnamtourism.com/en/hanoi-weekend-night-market-what-to-eat-and-buy-on-the-old-quarter-walking-street",
       "checked": "2026-12-25"
+    },
+    {
+      "id": "old-quarter-street-food",
+      "category": "markets",
+      "name": "Old Quarter street food",
+      "about": "Stalls in the old streets; pho, banh cuon and sticky rice are morning food and can sell out before 10:00.",
+      "source": "https://travell-xyz.pages.dev/travel-guides/hanoi-street-food-guide",
+      "checked": "2026-12-25",
+      "localName": "Ẩm thực đường phố phố cổ"
     }
   ],
   "keyNumbers": [
@@ -319,7 +328,7 @@
     {
       "id": "hanoi-winter-pack",
       "kind": "pack",
-      "text": "December in Hanoi is grey and about 14 to 21°C: bring a warm layer, a light rain jacket and shoes with grip.",
+      "text": "Winter in Hanoi is grey and about 14 to 21°C: bring a warm layer, a light rain jacket and shoes with grip.",
       "source": "https://github.com/tutushubham/Android-Zaika-e-Gwalior/blob/master/docs/research/vietnam-practical.md",
       "checked": "2026-12-25"
     },
@@ -330,6 +339,38 @@
       "source": "https://github.com/tutushubham/Android-Zaika-e-Gwalior/blob/master/docs/research/vietnam-practical.md",
       "checked": "2026-12-25",
       "place": "tran-quoc-pagoda"
+    },
+    {
+      "id": "street-food-early",
+      "kind": "trick",
+      "text": "Go before 10:00 for pho, banh cuon and sticky rice. Choose a busy stall, ask the price first and carry small notes.",
+      "source": "https://travell-xyz.pages.dev/travel-guides/hanoi-street-food-guide",
+      "checked": "2026-12-25",
+      "place": "old-quarter-street-food"
+    },
+    {
+      "id": "one-pillar-dress",
+      "kind": "dress",
+      "text": "A small Buddhist shrine: cover shoulders and knees and keep quiet. Opening hours were not confirmed.",
+      "source": "https://github.com/tutushubham/Android-Zaika-e-Gwalior/blob/master/docs/research/vietnam-practical.md",
+      "checked": "2026-12-23",
+      "place": "one-pillar-pagoda"
+    },
+    {
+      "id": "mausoleum-hours",
+      "kind": "hours",
+      "text": "Mornings only, Tuesday, Wednesday, Thursday, Saturday and Sunday, about 8:00 to 11:00 in winter.",
+      "source": "https://www.vietnamtourism.com/en/ho-chi-minh-mausoleum-opening-hours-free-entry-and-the-dress-code",
+      "checked": "2026-12-23",
+      "place": "ho-chi-minh-mausoleum"
+    },
+    {
+      "id": "train-street-legal",
+      "kind": "trick",
+      "text": "For a legal view of the trains, try Hoa Xa cafe at Long Bien station.",
+      "source": "https://vietnambyregion.com/north/hanoi-train-street/",
+      "checked": "2026-12-23",
+      "place": "train-street"
     }
   ],
   "food": [
@@ -338,8 +379,8 @@
       "name": "Bun cha",
       "localName": "Bún chả",
       "about": "Grilled pork patties and sliced pork belly served with cold rice noodles, herbs and a bowl of sweet-sour dipping broth.",
-      "contains": "Pork (belly and minced patties), rice vermicelli, herbs, a nuoc cham dipping broth; sources do not state fish sauce, so ask if you avoid it.",
-      "price": "About 40,000 to 60,000 VND for a plain bowl; the Obama combo with a spring roll and beer is about 100,000 to 130,000 VND.",
+      "contains": "Pork (belly and patties), rice noodles, herbs and a dipping broth made with fish sauce.",
+      "price": "About 40,000 to 70,000 VND for a plain bowl; the \"Obama\" set with spring roll and beer about 100,000 to 130,000 VND.",
       "order": "Ask for one bun cha; add nem (spring roll) if you want. The famous shop is at 24 Le Van Huu; other places copy the 'Obama' name, so match the address. Hours vary by source, 8:00 to 20:00 is common.",
       "source": "https://www.vietnamtourism.com/en/bun-cha-huong-lien-in-hanoi-the-obama-bun-cha-restaurant",
       "checked": "2026-12-25"
@@ -353,7 +394,8 @@
       "price": "About 35,000 VND hot and 40,000 VND iced.",
       "order": "Order at the counter, hot or iced, and pay there. The cup comes in a bowl of hot water to keep the foam warm. Open about 7:00 to 22:00 and busy.",
       "source": "https://tablejourney.com/vietnam/hanoi/cafes/cafe-giang/",
-      "checked": "2026-12-25"
+      "checked": "2026-12-25",
+      "place": "old-quarter-street-food"
     },
     {
       "id": "bia-hoi",
@@ -364,7 +406,32 @@
       "price": "About 5,000 to 15,000 VND a glass at a corner; bottled beer 20,000 to 70,000 VND depending on the venue.",
       "order": "Sit at a plastic-stool corner, say the number of glasses and check the price of the size first. Pay in cash.",
       "source": "https://www.vietnamtourism.com/en/hanoi-nightlife-ta-hien-bia-hoi-corners-and-the-midnight-closing-rules-explained",
-      "checked": "2026-12-25"
+      "checked": "2026-12-25",
+      "place": "ta-hien-beer-street"
+    },
+    {
+      "id": "banh-cuon",
+      "name": "Steamed rice rolls",
+      "localName": "Bánh cuốn",
+      "about": "Thin steamed rice sheets, a morning dish.",
+      "contains": "Usually minced pork and wood ear mushroom; the dip is usually fish sauce.",
+      "price": "About 30,000 to 40,000 VND.",
+      "order": "Say \"một đĩa bánh cuốn\" (one plate).",
+      "source": "https://travell-xyz.pages.dev/travel-guides/hanoi-street-food-guide",
+      "checked": "2026-12-25",
+      "place": "old-quarter-street-food"
+    },
+    {
+      "id": "pho-cuon",
+      "name": "Pho rolls, Truc Bach",
+      "localName": "Phở cuốn",
+      "about": "Fresh rolls of pho sheet, a speciality of the Truc Bach area next to Tran Quoc Pagoda.",
+      "contains": "Usually beef and herbs; the dip is usually fish sauce.",
+      "price": "No current price found; ask before ordering.",
+      "order": "Say \"một đĩa phở cuốn\".",
+      "source": "https://www.travelfish.org/blogs/vietnam/2011/11/06/bia-hoi-in-hanoi/",
+      "checked": "2026-12-25",
+      "place": "tran-quoc-pagoda"
     }
   ],
   "shots": [
@@ -372,7 +439,7 @@
       "id": "train-street-train",
       "place": "train-street",
       "title": "Train passing the cafe tables",
-      "light": "After dark, with the cafe string lights and the train headlamp as the only light.",
+      "light": "After dark, with the cafe string lights and the train headlamp.",
       "framing": "Shoot from your seat along the alley, wide, with the table in the foreground. Keep your phone inside the table line and do not lean toward the track.",
       "rules": "Not an approved attraction; sit where told, never stand on the tracks, leave when police say so.",
       "source": "https://www.vietnamtourism.com/en/train-street-hanoi-the-complete-guide-to-phung-hung-and-the-railway-alley",
@@ -384,7 +451,7 @@
       "title": "Empty alley before the train",
       "light": "Daylight, when the alley is quiet and the facades are clear.",
       "framing": "Down the length of the alley, with the rails as lines leading the eye to the vanishing point from the cafe step.",
-      "rules": "Stay behind the line the cafe sets and step back when the barrier is raised.",
+      "rules": "Stay behind the line the cafe sets. When a train is due (barrier coming down, staff calling), stop filming and get back against the wall.",
       "source": "https://www.vietnamtourism.com/en/train-street-hanoi-the-complete-guide-to-phung-hung-and-the-railway-alley",
       "checked": "2026-12-25"
     },
@@ -444,7 +511,7 @@
       "title": "Line of visitors on the approach",
       "light": "Morning, side light.",
       "framing": "From the path edge, long lens or zoom, the queue leading toward the building.",
-      "rules": "No filming of the guards in the building; follow staff directions.",
+      "rules": "No photos inside the mausoleum. Outside, follow staff directions.",
       "source": "https://www.vietnamtourism.com/en/ho-chi-minh-mausoleum-opening-hours-free-entry-and-the-dress-code",
       "checked": "2026-12-25"
     },
@@ -487,6 +554,26 @@
       "rules": "Do not climb the barriers.",
       "source": "https://github.com/tutushubham/Android-Zaika-e-Gwalior/blob/master/docs/research/vietnam-practical.md",
       "checked": "2026-12-25"
+    },
+    {
+      "id": "street-food-stall",
+      "place": "old-quarter-street-food",
+      "title": "Stall at work",
+      "light": "Morning daylight",
+      "framing": "Close on steam, pan and hands",
+      "rules": "Ask before filming the cook or other diners.",
+      "source": "https://travell-xyz.pages.dev/travel-guides/hanoi-street-food-guide",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "street-food-table",
+      "place": "old-quarter-street-food",
+      "title": "First bite from the stool",
+      "light": "Shade",
+      "framing": "From above: bowl, herbs and chopsticks",
+      "rules": "Keep other diners out of frame.",
+      "source": "https://travell-xyz.pages.dev/travel-guides/hanoi-street-food-guide",
+      "checked": "2026-12-25"
     }
   ],
   "trending": [
@@ -502,7 +589,7 @@
       "id": "weekend-walking-streets",
       "name": "Old Quarter weekend no-traffic streets",
       "about": "A travel guide says that from July to the end of December 2026 eleven streets in Hoan Kiem keep out motorbikes and cars from Friday to Sunday evening, which makes the Old Quarter quieter on foot. The period ends with the year, so check whether it was extended.",
-      "seen": "A 2026 travel guide to Hanoi.",
+      "seen": "The 2026 Hanoi travel guide on loudavymkrokem.cz.",
       "source": "https://loudavymkrokem.cz/en/hanoi-vietnam-things-to-do/",
       "checked": "2026-12-25"
     }

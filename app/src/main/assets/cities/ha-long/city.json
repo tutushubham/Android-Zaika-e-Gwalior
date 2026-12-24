@@ -20,7 +20,7 @@
       "id": "ha-long-bay",
       "category": "nature",
       "name": "Ha Long Bay",
-      "about": "Bay in Quang Ninh with many limestone islands, seen by boat.",
+      "about": "Bay of limestone islands in Quang Ninh, seen by boat.",
       "source": "https://en.wikipedia.org/wiki/H%E1%BA%A1_Long_Bay",
       "checked": "2026-12-24",
       "localName": "Vịnh Hạ Long"
@@ -29,7 +29,7 @@
       "id": "sung-sot-cave",
       "category": "nature",
       "name": "Sung Sot Cave",
-      "about": "Large cave on an island in the bay, a common cruise stop. There are more than 100 steps.",
+      "about": "Cave in the bay with more than 100 steps.",
       "source": "https://hanoiexploretravel.com/halong-bay/what-to-pack-for-ha-long-bay",
       "checked": "2026-12-23",
       "localName": "Hang Sửng Sốt"
@@ -68,6 +68,14 @@
       "localName": "Đảo Ti Tốp",
       "about": "Island with a small beach and a climb to a viewpoint over the bay. The beach can be crowded or untidy according to reviews.",
       "source": "https://www.booking.com/attractions/vn/prnpsnxjt8xk-ha-long-bay-cruise-day-tour-best-selling-kayaking-swimming-hiking-l.html",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "sunset-party",
+      "category": "cruise",
+      "name": "Sunset party on the boat",
+      "about": "Snacks and drinks on the top deck as the sun gets low, on cruises that list it. Check that yours does.",
+      "source": "https://ae.trip.com/things-to-do/detail/109084576/",
       "checked": "2026-12-25"
     }
   ],
@@ -123,6 +131,22 @@
       "source": "https://www.expedia.co.uk/things-to-do/hanoi-ha-long-bay-day-cruise-with-lunch.a51738773.activity-details",
       "checked": "2026-12-25",
       "place": "day-cruise-lunch"
+    },
+    {
+      "id": "sunset-party-check",
+      "kind": "trick",
+      "text": "Not every day cruise has a sunset party. Ask what is included and whether drinks cost extra.",
+      "source": "https://ae.trip.com/things-to-do/detail/109084576/",
+      "checked": "2026-12-25",
+      "place": "sunset-party"
+    },
+    {
+      "id": "kayak-safety",
+      "kind": "safety",
+      "text": "Wear a life jacket on the kayak or sampan and keep the phone in a dry pouch. No source says jackets are provided, so ask.",
+      "source": "https://ae.trip.com/things-to-do/detail/109084576/",
+      "checked": "2026-12-25",
+      "place": "luon-cave-lagoon"
     }
   ],
   "food": [
@@ -134,7 +158,20 @@
       "price": "Usually included in the tour price.",
       "order": "Tell the crew your dietary needs when you board; ask what is in each dish.",
       "source": "https://www.expedia.co.uk/things-to-do/hanoi-ha-long-bay-day-cruise-with-lunch.a51738773.activity-details",
-      "checked": "2026-12-25"
+      "checked": "2026-12-25",
+      "place": "day-cruise-lunch"
+    },
+    {
+      "id": "sundeck-snacks",
+      "name": "Sundeck snacks",
+      "localName": "",
+      "about": "Snacks, cakes and fruit served at some cruises' sunset party.",
+      "contains": "Varies; ask about meat, seafood and fish sauce.",
+      "price": "Listed as part of some tours; drinks may cost extra.",
+      "order": "Help yourself or ask the crew.",
+      "source": "https://ae.trip.com/things-to-do/detail/109084576/",
+      "checked": "2026-12-25",
+      "place": "sunset-party"
     }
   ],
   "shots": [
@@ -236,6 +273,46 @@
       "framing": "From the stern, the wake and the shore receding.",
       "rules": "Stay behind the rail.",
       "source": "https://lokalee.app/tours/halong-bay-cruise-day-tour-small-group-depart-from-tuan-chau",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "sunset-toast",
+      "place": "sunset-party",
+      "title": "Drinks against the islands",
+      "light": "Late afternoon, low sun",
+      "framing": "Glasses in front, karst behind",
+      "rules": "Ask before filming other guests.",
+      "source": "https://ae.trip.com/things-to-do/detail/109084576/",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "sunset-deck-reel",
+      "place": "sunset-party",
+      "title": "Deck reel",
+      "light": "Late afternoon",
+      "framing": "Slow pan from companions to the sun",
+      "rules": "Ask before filming other guests or crew.",
+      "source": "https://ae.trip.com/things-to-do/detail/109084576/",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "lunch-spread",
+      "place": "day-cruise-lunch",
+      "title": "Lunch spread",
+      "light": "Window light",
+      "framing": "From above before anyone starts",
+      "rules": "Keep other guests out of frame.",
+      "source": "https://www.expedia.co.uk/things-to-do/hanoi-ha-long-bay-day-cruise-with-lunch.a51738773.activity-details",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "lunch-window",
+      "place": "day-cruise-lunch",
+      "title": "Table with the bay outside",
+      "light": "Midday",
+      "framing": "Expose for the window, companion in profile",
+      "rules": "Ask before filming crew.",
+      "source": "https://www.expedia.co.uk/things-to-do/hanoi-ha-long-bay-day-cruise-with-lunch.a51738773.activity-details",
       "checked": "2026-12-25"
     }
   ]
