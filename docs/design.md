@@ -145,6 +145,91 @@ The city's places by distance with "Open in maps". Location only on "Sort by dis
 ### About
 Reached from the top of Home. Segmented groups: version, privacy, rates, sources (one linked row per site, not every address), licences. Section names are headings; links read their destination.
 
+## Trip edition
+Screens for F7 to F9. The idea is a travel journal that fills itself: each day is a page, each thing done gets a stamp. Colour, shape, type, motion and the show card are the ones above; no new library, font or icon set.
+
+### Navigation
+- With a plan, the start screen is **Today**. Without one it is Home, unchanged, and no Today entry is shown.
+- Today's top bar has "All places" (Home) and "Checklists". Home gains a row of four section buttons above the tiles, a `ButtonGroup`: **Eat**, **Shoot**, **Trending**, **Know**, each for the chosen city, hidden when the city has no entry of that kind.
+- The floating toolbar is unchanged. Back from any section returns to where it was opened.
+
+```mermaid
+flowchart LR
+  Today --> Place
+  Today --> Eat & Shoot & Know
+  Today --> Home --> Eat & Shoot & Trending & Know
+  Today --> Checklists
+  Home --> Checklists
+  Eat --> Show[Show card]
+  Shoot --> Place
+```
+
+### Today
+The sample below uses a made-up plan.
+```
+Day 2                         (All places) (Checklists)
+Wed 14 Apr · Da Nang
+( 1 )(*2*)( 3 )( 4 )                  day strip
+| 1  Train to Da Nang                  stops, a timeline
+| 2  Cham Museum                    >  numbers in the city shape
+[ Wear and pack ]  poncho · grippy shoes
+[ Eat today ]      mi Quang, banh xeo      See all >
+[ Capture ]        2 of 7  ~~~~~~----      See all >
+[ Watch out ]      sea is rough in winter
+```
+- The header takes the day's city theme and shape; changing day cross-fades it, as the city switcher does.
+- **Day strip:** `ToggleButton`s, today marked with a dot and the word "Today" for TalkBack; any day can be opened. The strip scrolls to the selected day.
+- **Stops:** the plan's order. A stop with a place opens it; plain text (a flight) does not. A round check marks it done, with a haptic tick; done stops dim and keep their text.
+- **Wear and pack:** the day's own line from the plan, then the city's `pack` tips. Items are not ticked here.
+- **Eat today:** the plan's note of meals already covered ("Breakfast and lunch are covered"), then up to three dishes of the day's cities.
+- **Capture:** shots of the day's places, with a wavy progress bar of those ticked; up to three shown.
+- **Watch out:** `scam`, `dress`, `safety` and `hours` tips of the day's places and cities, place ones first, at most four, then "All tips".
+- A card with nothing to show is absent, never empty.
+
+| State | What shows |
+|---|---|
+| Before the first day | "<n> days to go", the checklist progress ring, "Open checklists", and the day strip to preview any day |
+| During | As above; the app opens on the phone's current date |
+| After the last day | "Trip done", the count of shots captured, "All places" |
+| Plan unreadable | Home, with a snackbar "Your day plan could not be read." |
+| A stop names a missing place | The stop shows its id as text; the rest works |
+
+TalkBack: the day and date are one heading; the strip announces "Day 2, Wednesday 14 April, selected"; each card title is a heading; a stop reads "Stop 2 of 4, Cham Museum, not done", with the check as a custom action.
+
+### Eat
+Top bar "Eat in <city>". A search field, then `SegmentedListItem` rows: English name, Vietnamese name marked `vi-VN`, price at the end. A row expands in place: about, **In it** (`contains`), **Order** (`order`), source and date, and "Show to the waiter", which opens the show card with the Vietnamese name.
+- Above the list, filter chips "No meat" and "No fish sauce" appear only once every dish in the city says so in data; until then **In it** is the answer and nothing is filtered, so no dish is wrongly called safe.
+- Empty search: "No dish for that."
+
+### Shoot
+Top bar "Capture <city>", subtitle "<done> of <total>". A staggered grid (one column at font scale 1.3 and above) of tile-art cards: shot title, place name, a light label ("Sunset", "Night"). A tap opens a bottom-anchored dialog: **The shot**, **Light**, **Framing**, **Rules**, source and date, "Open the place", and **Got it**.
+- "Got it" stamps the card: a `MaterialShapes` seal with a check springs on. With animations removed it simply appears. "Undo" in the dialog removes it.
+- Filter: "All", "To do", "Done". "To do" empty: "Everything here is captured."
+
+### Trending
+Cards, one per entry: name, about, **Seen:** where, date checked, "Source" link. A line at the top: "What people were sharing when this was checked. It changes fast."
+
+### Know
+Tips of the city grouped by kind under headings, in this order: safety, scams, money, transport, dress, etiquette, prices, hours, what to pack, tricks. Chips jump to a group. Each tip shows its source and date on expand.
+
+### Place
+Under the address card, only when the data has them: **Good to know** (the place's tips) and **Capture here** (its shots, with the same stamp). "Open in maps" stays at the bottom.
+
+### Checklists
+`LargeFlexibleTopAppBar` "Checklists" with overall progress. Groups (Documents, Money, Phone, Clothes, Creator kit, then "Mine") as segmented rows with a checkbox; a note line under an item when it has one. "Add item" is the floating button and adds to "Mine"; own items can be deleted, with "Undo" in a snackbar. All ticked: the ring fills and morphs once into the seal. Saving fails: "Could not save. Try again." and the tick returns to what it was.
+- TalkBack: a row is one checkbox, "Passport, not checked"; the progress reads "12 of 30 done".
+
+### What the screens need
+For the architect; names are a proposal.
+
+| Data | Fields | Where |
+|---|---|---|
+| Day plan (private, never committed) | start date; per day: city ids, stops (place id or text), a pack line, a meals line | the phone |
+| Checklists | group, item id, text, optional note | `assets`, public |
+| Ticks | ids of stops done, shots captured, items checked; own items | DataStore on the phone |
+
+The date comes from the phone's clock in its own time zone; tests pass it in.
+
 ## App icon
 An adaptive icon with a monochrome layer: the lotus shape on jade. The system splash shows it.
 
