@@ -721,6 +721,106 @@
       "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
       "source": "https://www.openstreetmap.org/way/486703049",
       "checked": "2026-12-25"
+    },
+    {
+      "id": "cham-museum-1",
+      "place": "cham-museum",
+      "title": "Sculpture portrait",
+      "light": "Soft gallery light",
+      "framing": "Eye level, one piece per frame",
+      "rules": "No filming rule was found. Follow signs and staff, and ask before filming people.",
+      "source": "https://en.wikipedia.org/wiki/Museum_of_Cham_Sculpture",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "cham-museum-2",
+      "place": "cham-museum",
+      "title": "Gallery walk",
+      "light": "Daylight",
+      "framing": "Slow reel past the arches",
+      "rules": "No filming rule was found. Follow signs and staff, and ask before filming people.",
+      "source": "https://en.wikipedia.org/wiki/Museum_of_Cham_Sculpture",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "dien-hai-citadel-1",
+      "place": "dien-hai-citadel",
+      "title": "Walls and moat",
+      "light": "Late afternoon",
+      "framing": "Wide with the wall leading in",
+      "rules": "No filming rule was found. Follow signs and staff, and ask before filming people.",
+      "source": "https://vi.wikipedia.org/wiki/Th%C3%A0nh_%C4%90i%E1%BB%87n_H%E1%BA%A3i",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "dien-hai-citadel-2",
+      "place": "dien-hai-citadel",
+      "title": "Gate",
+      "light": "Morning",
+      "framing": "Person in the archway",
+      "rules": "No filming rule was found. Follow signs and staff, and ask before filming people.",
+      "source": "https://vi.wikipedia.org/wiki/Th%C3%A0nh_%C4%90i%E1%BB%87n_H%E1%BA%A3i",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "hai-van-pass-1",
+      "place": "hai-van-pass",
+      "title": "Coast from the top",
+      "light": "Clear morning",
+      "framing": "Road curve leading to the sea",
+      "rules": "Stop only where it is safe; never film while riding. Drones need a permit.",
+      "source": "https://en.wikipedia.org/wiki/H%E1%BA%A3i_V%C3%A2n_Pass",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "hai-van-pass-2",
+      "place": "hai-van-pass",
+      "title": "Old fortifications",
+      "light": "Any soft light",
+      "framing": "Frame the sea through an opening",
+      "rules": "Stop only where it is safe; never film while riding. Drones need a permit.",
+      "source": "https://en.wikipedia.org/wiki/H%E1%BA%A3i_V%C3%A2n_Pass",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "da-nang-cathedral-1",
+      "place": "da-nang-cathedral",
+      "title": "Pink facade",
+      "light": "Morning",
+      "framing": "Vertical from the gate",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://vi.wikipedia.org/wiki/Nh%C3%A0_th%E1%BB%9D_ch%C3%ADnh_t%C3%B2a_%C4%90%C3%A0_N%E1%BA%B5ng",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "da-nang-cathedral-2",
+      "place": "da-nang-cathedral",
+      "title": "Spire detail",
+      "light": "Late afternoon",
+      "framing": "Look up, spire against sky",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://vi.wikipedia.org/wiki/Nh%C3%A0_th%E1%BB%9D_ch%C3%ADnh_t%C3%B2a_%C4%90%C3%A0_N%E1%BA%B5ng",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "son-tra-night-market-1",
+      "place": "son-tra-night-market",
+      "title": "Lights and stalls reel",
+      "light": "After dark",
+      "framing": "Chest-height walk",
+      "rules": "Ask the seller before filming them or their stall.",
+      "source": "https://www.openstreetmap.org/way/1556362196",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "son-tra-night-market-2",
+      "place": "son-tra-night-market",
+      "title": "Food on the grill",
+      "light": "Stall lamps",
+      "framing": "Close on smoke and hands",
+      "rules": "Ask the seller before filming them or their stall.",
+      "source": "https://www.openstreetmap.org/way/1556362196",
+      "checked": "2026-12-22"
     }
   ],
   "trending": [
@@ -730,8 +830,7 @@
       "about": "New museum at Sun World Ba Na Hills; opening date not confirmed.",
       "seen": "Da Nang tourism site article",
       "source": "https://danangfantasticity.com/cn/discovery/inauguration-of-the-lion-dragon-dance-art-museum-at-sun-world-ba-na-hills",
-      "checked": "2026-12-25",
-      "place": "french-village"
+      "checked": "2026-12-25"
     },
     {
       "id": "da-nang-2027",

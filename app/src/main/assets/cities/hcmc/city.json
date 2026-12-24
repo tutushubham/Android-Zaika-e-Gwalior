@@ -598,6 +598,186 @@
       "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
       "source": "https://www.aaa.com/tripcanvas/thing-to-do/small-group-1-day-tour-cu-chi-tunnels-and-mekong-delta-11894P14",
       "checked": "2026-12-25"
+    },
+    {
+      "id": "city-museum-1",
+      "place": "city-museum",
+      "title": "Facade and columns",
+      "light": "Late afternoon",
+      "framing": "Centred, straight verticals",
+      "rules": "No filming rule was found. Follow signs and staff, and ask before filming people.",
+      "source": "https://en.wikipedia.org/wiki/Museum_of_Ho_Chi_Minh_City",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "city-museum-2",
+      "place": "city-museum",
+      "title": "Staircase",
+      "light": "Window light",
+      "framing": "From the foot of the stairs",
+      "rules": "No filming rule was found. Follow signs and staff, and ask before filming people.",
+      "source": "https://en.wikipedia.org/wiki/Museum_of_Ho_Chi_Minh_City",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "opera-house-1",
+      "place": "opera-house",
+      "title": "Front at night",
+      "light": "Blue hour",
+      "framing": "Wide from across the square",
+      "rules": "No filming rule was found. Follow signs and staff, and ask before filming people.",
+      "source": "https://en.wikipedia.org/wiki/Ho_Chi_Minh_City_Opera_House",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "opera-house-2",
+      "place": "opera-house",
+      "title": "Facade details",
+      "light": "Morning",
+      "framing": "Close on the carvings",
+      "rules": "No filming rule was found. Follow signs and staff, and ask before filming people.",
+      "source": "https://en.wikipedia.org/wiki/Ho_Chi_Minh_City_Opera_House",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "jade-emperor-pagoda-1",
+      "place": "jade-emperor-pagoda",
+      "title": "Incense haze",
+      "light": "Morning, light from doors and roof",
+      "framing": "Side on, smoke in the light",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://en.wikipedia.org/wiki/Jade_Emperor_Pagoda",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "jade-emperor-pagoda-2",
+      "place": "jade-emperor-pagoda",
+      "title": "Roof and gate",
+      "light": "Soft light",
+      "framing": "Look up, roof lines",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://en.wikipedia.org/wiki/Jade_Emperor_Pagoda",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "notre-dame-cathedral-1",
+      "place": "notre-dame-cathedral",
+      "title": "Front with the square",
+      "light": "Early morning",
+      "framing": "Vertical, towers in frame; check for scaffolding",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://en.wikipedia.org/wiki/Notre-Dame_Cathedral_Basilica_of_Saigon",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "notre-dame-cathedral-2",
+      "place": "notre-dame-cathedral",
+      "title": "Brickwork detail",
+      "light": "Side light",
+      "framing": "Close on texture",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://en.wikipedia.org/wiki/Notre-Dame_Cathedral_Basilica_of_Saigon",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "mariamman-temple-1",
+      "place": "mariamman-temple",
+      "title": "Gate tower colours",
+      "light": "Midday",
+      "framing": "Vertical, fill the frame",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://en.wikipedia.org/wiki/Mariamman_Temple,_Ho_Chi_Minh_City",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "mariamman-temple-2",
+      "place": "mariamman-temple",
+      "title": "Flower offerings",
+      "light": "Shaded light",
+      "framing": "Close, hands only",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://en.wikipedia.org/wiki/Mariamman_Temple,_Ho_Chi_Minh_City",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "vinh-nghiem-pagoda-1",
+      "place": "vinh-nghiem-pagoda",
+      "title": "Tower and courtyard",
+      "light": "Morning",
+      "framing": "Wide, person for scale",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://en.wikipedia.org/wiki/V%C4%A9nh_Nghi%C3%AAm_Pagoda,_Ho_Chi_Minh_City",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "vinh-nghiem-pagoda-2",
+      "place": "vinh-nghiem-pagoda",
+      "title": "Roof ornaments",
+      "light": "Late afternoon",
+      "framing": "Close against the sky",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://en.wikipedia.org/wiki/V%C4%A9nh_Nghi%C3%AAm_Pagoda,_Ho_Chi_Minh_City",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "giac-lam-pagoda-1",
+      "place": "giac-lam-pagoda",
+      "title": "Stupa and tree",
+      "light": "Morning",
+      "framing": "Vertical from the gate",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://en.wikipedia.org/wiki/Gi%C3%A1c_L%C3%A2m_Temple",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "giac-lam-pagoda-2",
+      "place": "giac-lam-pagoda",
+      "title": "Altar hall",
+      "light": "Soft indoor light",
+      "framing": "Wide from the doorway, if allowed",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://en.wikipedia.org/wiki/Gi%C3%A1c_L%C3%A2m_Temple",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "tue-thanh-assembly-hall-1",
+      "place": "tue-thanh-assembly-hall",
+      "title": "Hanging incense coils",
+      "light": "Morning",
+      "framing": "Look up through the coils",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://www.openstreetmap.org/way/1497050780",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "tue-thanh-assembly-hall-2",
+      "place": "tue-thanh-assembly-hall",
+      "title": "Roof figurines",
+      "light": "Clear sky",
+      "framing": "Close crop",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://www.openstreetmap.org/way/1497050780",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "binh-tay-market-1",
+      "place": "binh-tay-market",
+      "title": "Courtyard and clock tower",
+      "light": "Morning",
+      "framing": "Symmetrical from the centre",
+      "rules": "Ask the seller before filming them or their stall.",
+      "source": "https://en.wikipedia.org/wiki/B%C3%ACnh_T%C3%A2y_Market",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "binh-tay-market-2",
+      "place": "binh-tay-market",
+      "title": "Wholesale aisles",
+      "light": "Morning",
+      "framing": "Slow walking reel",
+      "rules": "Ask the seller before filming them or their stall.",
+      "source": "https://en.wikipedia.org/wiki/B%C3%ACnh_T%C3%A2y_Market",
+      "checked": "2026-12-22"
     }
   ],
   "trending": [

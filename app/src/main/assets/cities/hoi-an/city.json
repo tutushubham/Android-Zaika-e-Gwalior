@@ -262,7 +262,7 @@
     {
       "id": "town-ticket",
       "kind": "price",
-      "text": "Ancient Town ticket sources differ (80,000, 120,000 or 150,000 VND). Ask at the booth; the bridge is inside the ticket.",
+      "text": "Ancient Town ticket sources differ (80,000, 120,000 or 150,000 VND). Ask at the booth; guides say the bridge is included.",
       "source": "https://hoianheritage.danang.gov.vn/en/news/news-events/announcement-of-the-visiting-in-hoi-an-ancient-town-125.html",
       "checked": "2026-12-25",
       "place": "ancient-town"
@@ -455,6 +455,106 @@
       "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
       "source": "https://hoairiverhoian.com/travel-tips/hoi-an-lantern-boat-price/",
       "checked": "2026-12-23"
+    },
+    {
+      "id": "my-son-1",
+      "place": "my-son",
+      "title": "Towers in the valley",
+      "light": "Early morning",
+      "framing": "Wide, hills behind",
+      "rules": "Stay on the paths and do not climb the ruins. Drones need a permit.",
+      "source": "https://vi.wikipedia.org/wiki/Th%C3%A1nh_%C4%91%E1%BB%8Ba_M%E1%BB%B9_S%C6%A1n",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "my-son-2",
+      "place": "my-son",
+      "title": "Brick carving",
+      "light": "Side light",
+      "framing": "Close on texture",
+      "rules": "Stay on the paths and do not climb the ruins. Drones need a permit.",
+      "source": "https://vi.wikipedia.org/wiki/Th%C3%A1nh_%C4%91%E1%BB%8Ba_M%E1%BB%B9_S%C6%A1n",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "fujian-assembly-hall-1",
+      "place": "fujian-assembly-hall",
+      "title": "Entrance gate",
+      "light": "Morning",
+      "framing": "Centred and symmetrical",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://www.openstreetmap.org/way/320722329",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "fujian-assembly-hall-2",
+      "place": "fujian-assembly-hall",
+      "title": "Incense coils",
+      "light": "Soft light",
+      "framing": "Look up through the coils",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://www.openstreetmap.org/way/320722329",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "quan-cong-temple-1",
+      "place": "quan-cong-temple",
+      "title": "Red doors",
+      "light": "Any soft light",
+      "framing": "Person pausing at the door",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://www.openstreetmap.org/way/631064893",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "quan-cong-temple-2",
+      "place": "quan-cong-temple",
+      "title": "Roof dragons",
+      "light": "Clear sky",
+      "framing": "Close crop",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://www.openstreetmap.org/way/631064893",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "chuc-thanh-pagoda-1",
+      "place": "chuc-thanh-pagoda",
+      "title": "Garden and tower",
+      "light": "Morning",
+      "framing": "Wide, quiet corner",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://www.openstreetmap.org/relation/2836882",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "chuc-thanh-pagoda-2",
+      "place": "chuc-thanh-pagoda",
+      "title": "Gate detail",
+      "light": "Soft light",
+      "framing": "Close crop",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://www.openstreetmap.org/relation/2836882",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "hoi-an-market-1",
+      "place": "hoi-an-market",
+      "title": "Herb baskets",
+      "light": "Early morning",
+      "framing": "Top-down",
+      "rules": "Ask the seller before filming them or their stall.",
+      "source": "https://www.openstreetmap.org/way/35952504",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "hoi-an-market-2",
+      "place": "hoi-an-market",
+      "title": "Riverside sellers",
+      "light": "Morning",
+      "framing": "Ask first; hands and goods",
+      "rules": "Ask the seller before filming them or their stall.",
+      "source": "https://www.openstreetmap.org/way/35952504",
+      "checked": "2026-12-22"
     }
   ],
   "trending": [
