@@ -63,3 +63,12 @@ No candidate yet: hanoi stays, da-nang worship, da-nang medical, hoi-an historic
 | hoi-an | stays | https://commons.wikimedia.org/wiki/File:2024-11-23_A_street_in_Hoi_An_1.jpg | Alexkom000 | CC BY 4.0 | 4832x3221, 6.5 MB |
 | hoi-an | stays | https://commons.wikimedia.org/wiki/File:2024-11-23_A_street_in_Hoi_An_2.jpg | Alexkom000 | CC BY 4.0 | 4001x2667, 4.5 MB |
 | hoi-an | stays | https://commons.wikimedia.org/wiki/File:2024-11-23_A_street_in_Hoi_An_3.jpg | Alexkom000 | CC BY 4.0 | 5188x3459, 7.0 MB |
+
+## Trip content for Ho Chi Minh City, Da Nang and Hoi An
+
+Checked 2026-12-25 with web search summaries (facts carried over from `vietnam-practical.md` keep its 2026-12-23). Each entry names its source in the city file. Weak points:
+
+- Mostly travel blogs, tour sellers and tourism sites; pages were read as search summaries, not opened. Prices and hours often disagree between sources.
+- Where a source gives only the place or the fact, shot light, framing and filming rules are our own suggestions.
+- No filming rule was found for most places, and no price for banh xeo, white rose dumplings or Hoi An chicken rice.
+- Food is listed by city, not tied to a stop.

@@ -5,6 +5,11 @@
   "theme": "vermilion",
   "categories": [
     {
+      "id": "experiences",
+      "name": "Things to do",
+      "localName": "Vui chơi"
+    },
+    {
       "id": "historical",
       "name": "Historical places",
       "localName": "Di tích"
@@ -203,6 +208,48 @@
       "about": "The main backpacker area, with many small hotels in its lanes, 10 to 15 minutes on foot from Ben Thanh Market.",
       "source": "https://en.wikivoyage.org/wiki/Ho_Chi_Minh_City",
       "checked": "2026-12-22"
+    },
+    {
+      "id": "cafe-apartment",
+      "category": "experiences",
+      "name": "The Cafe Apartment, 42 Nguyen Hue",
+      "about": "Old block of flats on the Nguyen Hue walking street, now full of small cafes.",
+      "source": "https://www.vietnamairlines.com/en/useful-information/travel-guide/the-cafe-apartment",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "bui-vien-street",
+      "category": "experiences",
+      "name": "Bui Vien Street",
+      "about": "Busy night street of bars and food in the backpacker area.",
+      "source": "https://localvietnam.com/ho-chi-minh-city/is-ho-chi-minh-city-safe-common-scams/",
+      "checked": "2026-12-25",
+      "localName": "Phố đi bộ Bùi Viện"
+    },
+    {
+      "id": "landmark-81",
+      "category": "experiences",
+      "name": "Landmark 81 SkyView",
+      "about": "Viewing deck on floors 79 to 81 of the Landmark 81 tower.",
+      "source": "https://www.klook.com/activity/27021",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "cu-chi-tunnels",
+      "category": "experiences",
+      "name": "Cu Chi Tunnels (day trip)",
+      "about": "War-time tunnel network outside the city, visited at Ben Dinh or Ben Duoc.",
+      "source": "https://mekongsmile.com/cu-chi-tunnels/",
+      "checked": "2026-12-25",
+      "localName": "Địa đạo Củ Chi"
+    },
+    {
+      "id": "mekong-delta",
+      "category": "experiences",
+      "name": "Mekong Delta (day trip)",
+      "about": "River day out from the city, often sold as one long tour together with Cu Chi.",
+      "source": "https://www.aaa.com/tripcanvas/thing-to-do/small-group-1-day-tour-cu-chi-tunnels-and-mekong-delta-11894P14",
+      "checked": "2026-12-25"
     }
   ],
   "keyNumbers": [
@@ -225,6 +272,350 @@
       "name": "Search and rescue",
       "number": "112",
       "source": "https://www.gov.uk/foreign-travel-advice/vietnam/getting-help"
+    }
+  ],
+  "tips": [
+    {
+      "id": "war-museum-tickets",
+      "kind": "price",
+      "text": "Buy War Remnants Museum tickets only at the Vo Van Tan gate or the museum's own site; fake ticket sites have been reported. Guides give 40,000 to 60,000 VND and 7:30 to 17:30.",
+      "source": "https://vietnamdiscovery.com/ho-chi-minh-city/attractions/war-remnants-museum/",
+      "checked": "2026-12-25",
+      "place": "war-remnants-museum"
+    },
+    {
+      "id": "palace-hours",
+      "kind": "hours",
+      "text": "Independence Palace prices and hours differ between sources (65,000 to 80,000 VND). Check at the gate.",
+      "source": "https://dinhdoclap.gov.vn/en/?p=346",
+      "checked": "2026-12-25",
+      "place": "independence-palace"
+    },
+    {
+      "id": "cafe-lift",
+      "kind": "price",
+      "text": "The lift costs about 5,000 VND, often taken off your bill if you buy a drink. Walk down to skip the queue.",
+      "source": "https://www.vietnamairlines.com/en/useful-information/travel-guide/the-cafe-apartment",
+      "checked": "2026-12-25",
+      "place": "cafe-apartment"
+    },
+    {
+      "id": "phone-snatch",
+      "kind": "safety",
+      "text": "Phone and bag snatching from motorbikes is the main risk. Keep the bag on the side away from the road and do not stand at the kerb with your phone out.",
+      "source": "https://localvietnam.com/ho-chi-minh-city/is-ho-chi-minh-city-safe-common-scams/",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "bui-vien-bars",
+      "kind": "scam",
+      "text": "Some side-street bars off Bui Vien run up large bills. Choose places with a printed price list and check the bill.",
+      "source": "https://tabiji.ai/scams/ho-chi-minh-city/",
+      "checked": "2026-12-25",
+      "place": "bui-vien-street"
+    },
+    {
+      "id": "ben-thanh-haggle",
+      "kind": "money",
+      "text": "Ben Thanh prices start high, often two or three times what others pay. Agree the price before buying.",
+      "source": "https://vietnamspot.ru/en/blog/ho-chi-minh-food-shopping-prices",
+      "checked": "2026-12-25",
+      "place": "ben-thanh-market"
+    },
+    {
+      "id": "grab-in-app",
+      "kind": "transport",
+      "text": "Ride through the app only. Refuse a driver who asks to cancel and pay cash.",
+      "source": "https://localvietnam.com/ho-chi-minh-city/is-ho-chi-minh-city-safe-common-scams/",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "cu-chi-price",
+      "kind": "price",
+      "text": "Cu Chi opens about 7:00 to 17:00. A 2026 guide gives 35,000 VND entry plus a 100,000 VND guide ticket; older listings differ.",
+      "source": "https://mekongsmile.com/cu-chi-tunnels/",
+      "checked": "2026-12-25",
+      "place": "cu-chi-tunnels"
+    },
+    {
+      "id": "cu-chi-clothes",
+      "kind": "pack",
+      "text": "Tunnels are tight and hot: light clothes you can get dirty, closed shoes, water and insect repellent (our advice, not from a source).",
+      "source": "https://mekongsmile.com/cu-chi-tunnels/",
+      "checked": "2026-12-25",
+      "place": "cu-chi-tunnels"
+    },
+    {
+      "id": "mekong-long-day",
+      "kind": "trick",
+      "text": "Tour listings run about 10 to 12 hours with early pickup, at roughly US$33 to 73 a person for a shared tour. Ask what lunch and boat ride include.",
+      "source": "https://www.aaa.com/tripcanvas/thing-to-do/small-group-1-day-tour-cu-chi-tunnels-and-mekong-delta-11894P14",
+      "checked": "2026-12-25",
+      "place": "mekong-delta"
+    },
+    {
+      "id": "south-weather",
+      "kind": "pack",
+      "text": "December and January are dry and hot, about 24 to 33°C: light clothes, sun protection, water, and something to cover shoulders for temples.",
+      "source": "https://www.vietnamtourism.com/en/vietnam-in-december-weather-best-destinations-and-what-to-pack",
+      "checked": "2026-12-25"
+    }
+  ],
+  "food": [
+    {
+      "id": "com-tam",
+      "name": "Broken rice with grilled pork",
+      "localName": "Cơm tấm",
+      "about": "Broken rice with a grilled pork chop, a Saigon staple.",
+      "contains": "Pork, often egg and pork skin; fish sauce dressing.",
+      "price": "30,000 to 70,000 VND",
+      "order": "Say \"một cơm tấm sườn\" (one broken rice with pork chop).",
+      "source": "https://vietnamspot.ru/en/blog/ho-chi-minh-food-shopping-prices",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "pho-south",
+      "name": "Pho",
+      "localName": "Phở",
+      "about": "Noodle soup with beef or chicken.",
+      "contains": "Beef or chicken broth; fish sauce is usually in the broth.",
+      "price": "40,000 to 70,000 VND at street shops",
+      "order": "Say \"phở bò\" (beef) or \"phở gà\" (chicken).",
+      "source": "https://vietnamspot.ru/en/blog/ho-chi-minh-food-shopping-prices",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "banh-mi",
+      "name": "Banh mi",
+      "localName": "Bánh mì",
+      "about": "Filled baguette.",
+      "contains": "Usually pork, pate, pickles, chilli; ask for no chilli with \"không ớt\".",
+      "price": "15,000 to 40,000 VND",
+      "order": "Point at the fillings you want.",
+      "source": "https://vietnamspot.ru/en/blog/ho-chi-minh-food-shopping-prices",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "ca-phe-sua-da",
+      "name": "Iced milk coffee",
+      "localName": "Cà phê sữa đá",
+      "about": "Strong coffee over condensed milk and ice.",
+      "contains": "Coffee, sweetened condensed milk; no meat.",
+      "price": "15,000 to 35,000 VND at local shops, 60,000 to 90,000 at specialty cafes",
+      "order": "Say \"cà phê sữa đá\".",
+      "source": "https://vietnamspot.ru/en/blog/ho-chi-minh-food-shopping-prices",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "com-binh-dan",
+      "name": "Pick-your-own rice plate",
+      "localName": "Cơm bình dân",
+      "about": "Canteen-style rice where you point at the dishes.",
+      "contains": "Varies; most dishes have meat or fish sauce. Look for \"chay\" for vegetarian.",
+      "price": "About US$1.20 for three dishes",
+      "order": "Point at three dishes.",
+      "source": "https://vietnamspot.ru/en/blog/ho-chi-minh-food-shopping-prices",
+      "checked": "2026-12-25"
+    }
+  ],
+  "shots": [
+    {
+      "id": "independence-palace-1",
+      "place": "independence-palace",
+      "title": "Front lawn and facade",
+      "light": "Morning, sun on the front",
+      "framing": "Wide from the gate axis, palace centred",
+      "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
+      "source": "https://en.wikipedia.org/wiki/Independence_Palace",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "independence-palace-2",
+      "place": "independence-palace",
+      "title": "Period rooms",
+      "light": "Soft window light inside",
+      "framing": "Shoot from a doorway to keep the room symmetrical",
+      "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
+      "source": "https://en.wikipedia.org/wiki/Independence_Palace",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "war-remnants-museum-1",
+      "place": "war-remnants-museum",
+      "title": "Aircraft and tanks in the yard",
+      "light": "Early, before crowds",
+      "framing": "Low angle with the hardware filling the frame",
+      "rules": "Be respectful: exhibits are graphic. No rule was found; check signs before filming inside.",
+      "source": "https://en.wikipedia.org/wiki/War_Remnants_Museum",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "war-remnants-museum-2",
+      "place": "war-remnants-museum",
+      "title": "Entrance and banner",
+      "light": "Late afternoon",
+      "framing": "Vertical, sign and building together",
+      "rules": "Be respectful: exhibits are graphic. No rule was found; check signs before filming inside.",
+      "source": "https://en.wikipedia.org/wiki/War_Remnants_Museum",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "central-post-office-1",
+      "place": "central-post-office",
+      "title": "Arched hall",
+      "light": "Daylight through the high windows",
+      "framing": "Stand at the back, centre line, vertical",
+      "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
+      "source": "https://en.wikipedia.org/wiki/Saigon_Central_Post_Office",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "central-post-office-2",
+      "place": "central-post-office",
+      "title": "Phone booths and counters",
+      "light": "Midday light inside",
+      "framing": "Close detail with shallow depth",
+      "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
+      "source": "https://en.wikipedia.org/wiki/Saigon_Central_Post_Office",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "ben-thanh-market-1",
+      "place": "ben-thanh-market",
+      "title": "Clock tower front",
+      "light": "Blue hour, lights on",
+      "framing": "From across the road, safely on the pavement",
+      "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
+      "source": "https://en.wikipedia.org/wiki/B%E1%BA%BFn_Th%C3%A0nh_Market",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "ben-thanh-market-2",
+      "place": "ben-thanh-market",
+      "title": "Fruit and spice stalls",
+      "light": "Morning",
+      "framing": "Tight top-down on colours; ask the seller first",
+      "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
+      "source": "https://en.wikipedia.org/wiki/B%E1%BA%BFn_Th%C3%A0nh_Market",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "cafe-apartment-1",
+      "place": "cafe-apartment",
+      "title": "Whole facade",
+      "light": "Dusk when the windows light up",
+      "framing": "From the middle of Nguyen Hue walking street, vertical",
+      "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
+      "source": "https://www.vietnamairlines.com/en/useful-information/travel-guide/the-cafe-apartment",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "cafe-apartment-2",
+      "place": "cafe-apartment",
+      "title": "Stairwell vintage look",
+      "light": "Daylight on the stairs",
+      "framing": "Shoot down or up the stairs",
+      "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
+      "source": "https://www.vietnamairlines.com/en/useful-information/travel-guide/the-cafe-apartment",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "bui-vien-street-1",
+      "place": "bui-vien-street",
+      "title": "Neon walk-through reel",
+      "light": "After dark",
+      "framing": "Phone held close to the body, slow walk",
+      "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
+      "source": "https://localvietnam.com/ho-chi-minh-city/is-ho-chi-minh-city-safe-common-scams/",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "bui-vien-street-2",
+      "place": "bui-vien-street",
+      "title": "Street food stall",
+      "light": "Evening lamps",
+      "framing": "Close on the pan and hands; ask first",
+      "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
+      "source": "https://localvietnam.com/ho-chi-minh-city/is-ho-chi-minh-city-safe-common-scams/",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "landmark-81-1",
+      "place": "landmark-81",
+      "title": "City and river from the deck",
+      "light": "The hour before sunset",
+      "framing": "Lens close to the glass to cut reflections",
+      "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
+      "source": "https://www.klook.com/activity/27021",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "landmark-81-2",
+      "place": "landmark-81",
+      "title": "Tower from below",
+      "light": "Blue hour",
+      "framing": "Low angle, vertical",
+      "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
+      "source": "https://www.klook.com/activity/27021",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "cu-chi-tunnels-1",
+      "place": "cu-chi-tunnels",
+      "title": "Tunnel entrance reveal",
+      "light": "Dappled forest light",
+      "framing": "Film a person lifting the cover",
+      "rules": "Follow the guide; no filming rule was found.",
+      "source": "https://mekongsmile.com/cu-chi-tunnels/",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "cu-chi-tunnels-2",
+      "place": "cu-chi-tunnels",
+      "title": "Inside the tunnel",
+      "light": "Dim; use night mode",
+      "framing": "Short clip from behind the person ahead",
+      "rules": "Follow the guide; no filming rule was found.",
+      "source": "https://mekongsmile.com/cu-chi-tunnels/",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "mekong-delta-1",
+      "place": "mekong-delta",
+      "title": "Boat through the channel",
+      "light": "Late morning under palms",
+      "framing": "From the front of the boat, level horizon",
+      "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
+      "source": "https://www.aaa.com/tripcanvas/thing-to-do/small-group-1-day-tour-cu-chi-tunnels-and-mekong-delta-11894P14",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "mekong-delta-2",
+      "place": "mekong-delta",
+      "title": "Workshop or lunch stop",
+      "light": "Shaded daylight",
+      "framing": "Hands at work, close",
+      "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
+      "source": "https://www.aaa.com/tripcanvas/thing-to-do/small-group-1-day-tour-cu-chi-tunnels-and-mekong-delta-11894P14",
+      "checked": "2026-12-25"
+    }
+  ],
+  "trending": [
+    {
+      "id": "vinh-khanh",
+      "name": "Vinh Khanh seafood street",
+      "about": "Street of seafood grills, named by Time Out among the world's coolest streets.",
+      "seen": "VnExpress news on a Time Out list",
+      "source": "https://e.vnexpress.net/hcmc-travel/tag-1527621.html",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "christmas-cafes",
+      "name": "Christmas-decorated cafes",
+      "about": "Cafes dressed with trees and artificial snow as check-in spots, reported for the 2025 season.",
+      "seen": "Vietnamese news article, Christmas 2025",
+      "source": "https://baonghean.vn/en/tphcm-mua-giang-sinh-dao-quan-ca-phe-ruc-ro-anh-den-10316748.html",
+      "checked": "2026-12-25"
     }
   ]
 }
