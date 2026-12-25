@@ -147,10 +147,14 @@ fun TravelApp() {
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
 
     val scope = rememberCoroutineScope()
-    val done by
-        remember { context.tickStore.data.catch { if (it is IOException) emit(emptySet()) else throw it } }
-            .onEach { readTicks = it }
-            .collectAsState(readTicks)
+    // One flow for the screen's life: a new one on each recomposition would be collected from the start.
+    val ticks =
+        remember {
+            context.tickStore.data
+                .catch { if (it is IOException) emit(emptySet()) else throw it }
+                .onEach { readTicks = it }
+        }
+    val done by ticks.collectAsState(readTicks)
 
     /** Stamps or unstamps a shot; says so in [snackbar] when it cannot be kept. */
     fun stamp(
