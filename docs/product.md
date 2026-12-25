@@ -1,7 +1,7 @@
 # Product
 
 ## Vision
-A pocket travel companion for one city or country at a time: what to see, how to get around, currency conversion, quick translations and an itinerary. The first edition is Vietnam and replaces Gwalior. Success: it is usable on a phone for a real trip by early January 2027, and it can later take more cities as content, without new code.
+A pocket travel companion for one city or country at a time: what to see, how to get around, currency conversion, quick translations and an itinerary. The first edition is Vietnam and replaces Gwalior. Success: it is usable on a phone for a real trip, and it can later take more cities as content, without new code.
 
 ## Scope
 Decided by the owner on 2026-12-14.
@@ -43,7 +43,7 @@ Decided by the owner on 2026-12-24. The first edition is the only app a first-ti
 An itinerary is personal data: it is entered on the phone and never committed to this repository.
 
 ## Users
-The owner and their travel companions, on their first trip to Vietnam: standing in a street, one-handed, often on a weak or no connection, not reading Vietnamese. Later, any traveller from Google Play.
+First-time visitors to Vietnam: standing in a street, one-handed, often on a weak or no connection, not reading Vietnamese. Later, any traveller from Google Play.
 
 ## Smallest useful version
 What must work on the trip, in the order it is built:

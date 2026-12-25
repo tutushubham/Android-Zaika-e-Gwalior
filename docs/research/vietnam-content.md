@@ -19,7 +19,7 @@ The About screen (R2) needs these four notices. Because OpenStreetMap data is mi
 - Entries sourced to OpenStreetMap rest on one community-edited element; pharmacies and clinics change often. Their `about` says only what the element shows. Street names are written without diacritics in places.
 - Hospitals: emergency department, English-speaking staff and opening hours are not confirmed for any of them.
 - Coordinates from Wikipedia can be coarse (Saigon Central Post Office, Hai Van Pass).
-- No coordinates, because no clear match was found: Marble Mountains, Huyen Khong Cave, French Village, Landmark 81, Bui Vien, the coconut forest, the lantern boats, the Mekong Delta, and the places to stay, which are areas. Maps searches for them by their Vietnamese name.
+- No coordinates, because no clear match was found: Marble Mountains, Huyen Khong Cave, French Village, Landmark 81, Bui Vien, the coconut forest, the lantern boats, the Mekong Delta, the Ha Long places, and the places to stay, which are areas. Maps searches for them by their Vietnamese name where the data has one, else by the English name.
 - Places to stay come from Wikivoyage listings that may be several years old.
 - Emergency numbers are answered in Vietnamese only (GOV.UK).
 - Ward and district names are left out: they changed in the 2025 reorganisation.
