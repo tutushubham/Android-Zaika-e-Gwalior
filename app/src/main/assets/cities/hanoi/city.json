@@ -232,7 +232,9 @@
       "localName": "Phố đường tàu",
       "about": "Narrow alley where trains pass a few steps from cafe tables. It is not an approved attraction: the authorities have repeatedly cleared cafes off the tracks and told tour firms not to run visits, and cafes keep reopening. Go only through a cafe, sit where you are told, and leave if police ask.",
       "source": "https://www.vietnamtourism.com/en/train-street-hanoi-the-complete-guide-to-phung-hung-and-the-railway-alley",
-      "checked": "2026-12-25"
+      "checked": "2026-12-25",
+      "lat": 21.029582,
+      "lon": 105.843319
     },
     {
       "id": "ta-hien-beer-street",
@@ -241,7 +243,9 @@
       "localName": "Phố Tạ Hiện",
       "about": "Old Quarter street of draught-beer corners and bars, busiest at the junction with Luong Ngoc Quyen. Entry is free and you pay only for what you order. Crowded and loud at night.",
       "source": "https://www.vietnamtourism.com/en/hanoi-nightlife-ta-hien-bia-hoi-corners-and-the-midnight-closing-rules-explained",
-      "checked": "2026-12-25"
+      "checked": "2026-12-25",
+      "lat": 21.035303,
+      "lon": 105.851985
     },
     {
       "id": "hanoi-weekend-night-market",
@@ -250,7 +254,9 @@
       "localName": "Chợ đêm phố cổ",
       "about": "Stalls along Hang Dao towards Dong Xuan Market on Friday to Sunday evenings, with souvenirs, clothes and street snacks. Vehicles are kept out, so take a Grab to Hoan Kiem Lake and walk in.",
       "source": "https://www.vietnamtourism.com/en/hanoi-weekend-night-market-what-to-eat-and-buy-on-the-old-quarter-walking-street",
-      "checked": "2026-12-25"
+      "checked": "2026-12-25",
+      "lat": 21.033516,
+      "lon": 105.850933
     },
     {
       "id": "old-quarter-street-food",
@@ -288,7 +294,7 @@
     {
       "id": "mausoleum-dress",
       "kind": "dress",
-      "text": "At the Ho Chi Minh Mausoleum cover shoulders and knees, take hats off inside and do not photograph; it opens in the morning only on Tuesday, Wednesday, Thursday, Saturday and Sunday.",
+      "text": "At the Ho Chi Minh Mausoleum cover shoulders and knees, take hats off inside and do not photograph.",
       "source": "https://www.vietnamtourism.com/en/ho-chi-minh-mausoleum-opening-hours-free-entry-and-the-dress-code",
       "checked": "2026-12-25",
       "place": "ho-chi-minh-mausoleum"
@@ -328,15 +334,15 @@
     {
       "id": "hanoi-winter-pack",
       "kind": "pack",
-      "text": "Winter in Hanoi is grey and about 14 to 21°C: bring a warm layer, a light rain jacket and shoes with grip.",
-      "source": "https://github.com/tutushubham/Android-Zaika-e-Gwalior/blob/master/docs/research/vietnam-practical.md",
+      "text": "The coldest month in Hanoi averages about 16°C, often grey and damp: bring a warm layer, a light rain jacket and shoes with grip.",
+      "source": "https://en.wikipedia.org/wiki/Hanoi",
       "checked": "2026-12-25"
     },
     {
       "id": "pagoda-dress",
-      "kind": "etiquette",
-      "text": "At the pagodas dress modestly. Opening hours were not confirmed, so check on the day.",
-      "source": "https://github.com/tutushubham/Android-Zaika-e-Gwalior/blob/master/docs/research/vietnam-practical.md",
+      "kind": "dress",
+      "text": "Cover shoulders and knees: shorts, short skirts and sleeveless tops may be turned away at the gate. Entry is free.",
+      "source": "https://vietnamtourexpert.com/tran-quoc-pagoda/",
       "checked": "2026-12-25",
       "place": "tran-quoc-pagoda"
     },
@@ -351,9 +357,9 @@
     {
       "id": "one-pillar-dress",
       "kind": "dress",
-      "text": "A small Buddhist shrine: dress modestly. Opening hours were not confirmed.",
-      "source": "https://github.com/tutushubham/Android-Zaika-e-Gwalior/blob/master/docs/research/vietnam-practical.md",
-      "checked": "2026-12-23",
+      "text": "A small Buddhist shrine over a pond: cover shoulders and knees. Opening hours and any fee were not confirmed, so check on the day.",
+      "source": "https://en.wikipedia.org/wiki/One_Pillar_Pagoda",
+      "checked": "2026-12-25",
       "place": "one-pillar-pagoda"
     },
     {
@@ -371,6 +377,28 @@
       "source": "https://vietnambyregion.com/north/hanoi-train-street/",
       "checked": "2026-12-23",
       "place": "train-street"
+    },
+    {
+      "id": "tran-quoc-hours",
+      "kind": "hours",
+      "text": "Open about 8:00 to 16:00, longer on the 1st and 15th of the lunar month and around Tet.",
+      "source": "https://vietnamtourexpert.com/tran-quoc-pagoda/",
+      "checked": "2026-12-25",
+      "place": "tran-quoc-pagoda"
+    },
+    {
+      "id": "tet-closures",
+      "kind": "hours",
+      "text": "Tet, the lunar new year, is on 6 February 2027 with a public holiday from 4 to 10 February. Small shops, markets and family restaurants shut for two to five days from 5 February; hotel kitchens and tourist streets mostly stay open.",
+      "source": "https://www.thevietnamguides.com/events/tet-festival-2027/",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "tet-flowers",
+      "kind": "trick",
+      "text": "In the two weeks before Tet, go in the morning to the flower markets at Hang Luoc and Hang Ma in the Old Quarter, and to the peach-blossom gardens of Nhat Tan.",
+      "source": "https://www.thevietnamguides.com/events/tet-festival-2027/",
+      "checked": "2026-12-25"
     }
   ],
   "food": [
@@ -414,10 +442,10 @@
       "name": "Steamed rice rolls",
       "localName": "Bánh cuốn",
       "about": "Thin steamed rice sheets, a morning dish.",
-      "contains": "Usually minced pork and wood ear mushroom; the dip is usually fish sauce.",
-      "price": "About 30,000 to 40,000 VND.",
+      "contains": "Minced pork and mushroom, fried shallots; the dip is fish sauce.",
+      "price": "About 30,000 to 50,000 VND",
       "order": "Say \"một đĩa bánh cuốn\" (one plate).",
-      "source": "https://travell-xyz.pages.dev/travel-guides/hanoi-street-food-guide",
+      "source": "https://vietnamspot.ru/en/blog/hanoi-food",
       "checked": "2026-12-25",
       "place": "old-quarter-street-food"
     },
@@ -425,13 +453,49 @@
       "id": "pho-cuon",
       "name": "Pho rolls, Truc Bach",
       "localName": "Phở cuốn",
-      "about": "Fresh rolls of pho sheet, a speciality of the Truc Bach area next to Tran Quoc Pagoda.",
-      "contains": "Usually beef and herbs; the dip is usually fish sauce.",
-      "price": "No current price found; ask before ordering.",
+      "about": "Fresh rolls of pho sheet around beef and herbs, a speciality of Ngu Xa street near Tran Quoc Pagoda.",
+      "contains": "Beef and herbs; the dip is usually fish sauce.",
+      "price": "About 50,000 to 70,000 VND for five or six rolls",
       "order": "Say \"một đĩa phở cuốn\".",
-      "source": "https://www.travelfish.org/blogs/vietnam/2011/11/06/bia-hoi-in-hanoi/",
+      "source": "https://vietnamspot.ru/en/blog/hanoi-food",
       "checked": "2026-12-25",
       "place": "tran-quoc-pagoda"
+    },
+    {
+      "id": "pho-hanoi",
+      "name": "Pho",
+      "localName": "Phở",
+      "about": "The northern style: clear broth, spring onion and pickled garlic. Known shops: Pho Gia Truyen, 49 Bat Dan (from 6:00, sold out by about 10:00, cash only), and Pho 10, 10 Ly Quoc Su, open late.",
+      "contains": "Beef or chicken broth; fish sauce is usually in the broth.",
+      "price": "About 40,000 to 55,000 VND in the Old Quarter, 60,000 to 80,000 VND at Pho 10",
+      "order": "Say \"một phở bò\" (beef) or \"một phở gà\" (chicken).",
+      "source": "https://vietnamspot.ru/en/blog/hanoi-food",
+      "checked": "2026-12-25",
+      "place": "old-quarter-street-food"
+    },
+    {
+      "id": "cha-ca",
+      "name": "Cha ca",
+      "localName": "Chả cá",
+      "about": "Turmeric fish fried with dill at your table. The best-known house is Cha Ca La Vong, 14 Cha Ca Street.",
+      "contains": "Fish, dill, peanuts and noodles; the dip is often shrimp paste.",
+      "price": "About 250,000 VND a person",
+      "order": "Say how many people; the pan is shared.",
+      "source": "https://vietnamspot.ru/en/blog/hanoi-food",
+      "checked": "2026-12-25",
+      "place": "old-quarter-street-food"
+    },
+    {
+      "id": "banh-mi-hanoi",
+      "name": "Banh mi",
+      "localName": "Bánh mì",
+      "about": "Filled baguette. A well-known shop is Banh Mi 25, 25 Hang Ca.",
+      "contains": "Usually pork, pate, pickled carrot and chilli; ask for no chilli with \"không ớt\".",
+      "price": "About 20,000 to 50,000 VND",
+      "order": "Say \"một bánh mì\" and point at the fillings.",
+      "source": "https://vietnamspot.ru/en/blog/hanoi-food",
+      "checked": "2026-12-25",
+      "place": "old-quarter-street-food"
     }
   ],
   "shots": [
@@ -519,10 +583,10 @@
       "id": "tran-quoc-lake",
       "place": "tran-quoc-pagoda",
       "title": "Pagoda tower by the lake",
-      "light": "Late afternoon, before the light flattens.",
-      "framing": "From the lakeside path with the tower reflected; keep the water in the lower third.",
+      "light": "8:00 to 9:30 for soft light on the tower, or 15:00 to 16:00 for warm light",
+      "framing": "From the end of the causeway, with the water in the lower third.",
       "rules": "Dress modestly; hours not confirmed, so check on the day.",
-      "source": "https://github.com/tutushubham/Android-Zaika-e-Gwalior/blob/master/docs/research/vietnam-practical.md",
+      "source": "https://vietnamtourexpert.com/tran-quoc-pagoda/",
       "checked": "2026-12-25"
     },
     {
@@ -532,7 +596,7 @@
       "light": "Soft daylight through the door.",
       "framing": "Close detail of the incense, without people's faces.",
       "rules": "Ask staff before photographing inside the halls.",
-      "source": "https://github.com/tutushubham/Android-Zaika-e-Gwalior/blob/master/docs/research/vietnam-practical.md",
+      "source": "https://vietnamtourexpert.com/tran-quoc-pagoda/",
       "checked": "2026-12-25"
     },
     {
@@ -542,7 +606,7 @@
       "light": "Morning, before the crowd.",
       "framing": "Low from the pond edge so the pillar and its reflection fill the frame.",
       "rules": "Dress modestly; hours not confirmed.",
-      "source": "https://github.com/tutushubham/Android-Zaika-e-Gwalior/blob/master/docs/research/vietnam-practical.md",
+      "source": "https://en.wikipedia.org/wiki/One_Pillar_Pagoda",
       "checked": "2026-12-25"
     },
     {
@@ -552,7 +616,7 @@
       "light": "Any, overcast gives even colour.",
       "framing": "Tight on the curved roof and its single pillar.",
       "rules": "Do not climb the barriers.",
-      "source": "https://github.com/tutushubham/Android-Zaika-e-Gwalior/blob/master/docs/research/vietnam-practical.md",
+      "source": "https://en.wikipedia.org/wiki/One_Pillar_Pagoda",
       "checked": "2026-12-25"
     },
     {
@@ -574,6 +638,166 @@
       "rules": "Keep other diners out of frame.",
       "source": "https://travell-xyz.pages.dev/travel-guides/hanoi-street-food-guide",
       "checked": "2026-12-25"
+    },
+    {
+      "id": "temple-of-literature-1",
+      "place": "temple-of-literature",
+      "title": "Courtyards in line",
+      "light": "Early morning, before school groups",
+      "framing": "Stand centred in a gate so the next gates repeat inside it",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://en.wikipedia.org/wiki/Temple_of_Literature,_Hanoi",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "temple-of-literature-2",
+      "place": "temple-of-literature",
+      "title": "Stone tablets on turtles",
+      "light": "Soft side light",
+      "framing": "Low and close, the row fading out of focus",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://en.wikipedia.org/wiki/Temple_of_Literature,_Hanoi",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "thang-long-citadel-1",
+      "place": "thang-long-citadel",
+      "title": "Main gate",
+      "light": "Late afternoon, warm on the wall",
+      "framing": "Wide and centred, a person small in the arch",
+      "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
+      "source": "https://en.wikipedia.org/wiki/Imperial_Citadel_of_Th%C4%83ng_Long",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "thang-long-citadel-2",
+      "place": "thang-long-citadel",
+      "title": "Old brick and dragon detail",
+      "light": "Overcast",
+      "framing": "Close crop with a hand or shoe for scale",
+      "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
+      "source": "https://en.wikipedia.org/wiki/Imperial_Citadel_of_Th%C4%83ng_Long",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "hoa-lo-prison-1",
+      "place": "hoa-lo-prison",
+      "title": "The gate from the street",
+      "light": "Morning",
+      "framing": "Straight on, with the sign over the arch",
+      "rules": "A place of remembrance: keep quiet, use no flash and follow any no-photo sign.",
+      "source": "https://en.wikipedia.org/wiki/H%E1%BB%8Fa_L%C3%B2_Prison",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "hoa-lo-prison-2",
+      "place": "hoa-lo-prison",
+      "title": "Corridor of cells",
+      "light": "Indoor light",
+      "framing": "One slow forward clip, no flash",
+      "rules": "A place of remembrance: keep quiet, use no flash and follow any no-photo sign.",
+      "source": "https://en.wikipedia.org/wiki/H%E1%BB%8Fa_L%C3%B2_Prison",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "museum-of-ethnology-1",
+      "place": "museum-of-ethnology",
+      "title": "Tall communal house in the garden",
+      "light": "Late afternoon",
+      "framing": "Low angle, roof against the sky",
+      "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
+      "source": "https://en.wikipedia.org/wiki/Vietnam_Museum_of_Ethnology",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "museum-of-ethnology-2",
+      "place": "museum-of-ethnology",
+      "title": "Weaving and craft detail",
+      "light": "Window light",
+      "framing": "Close, one colour filling the frame",
+      "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
+      "source": "https://en.wikipedia.org/wiki/Vietnam_Museum_of_Ethnology",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "quan-thanh-temple-1",
+      "place": "quan-thanh-temple",
+      "title": "Gate under old trees",
+      "light": "Morning",
+      "framing": "Vertical, gate framed by leaves",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://en.wikipedia.org/wiki/Qu%C3%A1n_Th%C3%A1nh_Temple",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "quan-thanh-temple-2",
+      "place": "quan-thanh-temple",
+      "title": "Courtyard incense",
+      "light": "Side light through smoke",
+      "framing": "Medium shot against a dark doorway",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://en.wikipedia.org/wiki/Qu%C3%A1n_Th%C3%A1nh_Temple",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "st-josephs-cathedral-1",
+      "place": "st-josephs-cathedral",
+      "title": "Front towers",
+      "light": "Blue hour, when the lamps come on",
+      "framing": "From across the square, vertical, both towers in frame",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://en.wikipedia.org/wiki/St._Joseph's_Cathedral,_Hanoi",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "st-josephs-cathedral-2",
+      "place": "st-josephs-cathedral",
+      "title": "Iced tea on the square",
+      "light": "Late afternoon",
+      "framing": "Small stool and glass in front, the towers behind",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://en.wikipedia.org/wiki/St._Joseph's_Cathedral,_Hanoi",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "ngoc-son-temple-1",
+      "place": "ngoc-son-temple",
+      "title": "Red bridge to the temple",
+      "light": "Early morning, soft and quiet",
+      "framing": "From the shore at a slant, with its reflection",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://en.wikipedia.org/wiki/Ng%E1%BB%8Dc_S%C6%A1n_Temple",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "ngoc-son-temple-2",
+      "place": "ngoc-son-temple",
+      "title": "Walk over the red bridge",
+      "light": "Early morning",
+      "framing": "Reel: follow the walk at waist height towards the gate",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://en.wikipedia.org/wiki/Ng%E1%BB%8Dc_S%C6%A1n_Temple",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "dong-xuan-market-1",
+      "place": "dong-xuan-market",
+      "title": "Aisles from above",
+      "light": "Midday, light from the roof",
+      "framing": "From the upper floor, looking down the lanes",
+      "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
+      "source": "https://www.openstreetmap.org/way/1212230635",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "dong-xuan-market-2",
+      "place": "dong-xuan-market",
+      "title": "Colour stacks",
+      "light": "Shade",
+      "framing": "Fabric or dried fruit filling the frame",
+      "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
+      "source": "https://www.openstreetmap.org/way/1212230635",
+      "checked": "2026-12-25"
     }
   ],
   "trending": [
@@ -583,14 +807,31 @@
       "about": "The street is still talked about and visited, while the city repeatedly orders cafes off the tracks and has banned tour operators from organising visits. Conditions change from week to week.",
       "seen": "News articles (Dan Tri, VnExpress, VietnamNet) about bans and cafes reopening.",
       "source": "https://dtinews.dantri.com.vn/vietnam-today/hanoi-bans-train-street-tours-20250310200041837.htm",
+      "checked": "2026-12-25",
+      "place": "train-street"
+    },
+    {
+      "id": "note-coffee",
+      "name": "The Note Coffee",
+      "about": "Cafe at 64 Luong Van Can with walls and furniture covered in notes left by visitors. The top floor looks over Hoan Kiem Lake.",
+      "seen": "A guide to Hanoi photo spots",
+      "source": "https://localvietnam.com/blog/instagram-spots-cafes-hanoi/",
       "checked": "2026-12-25"
     },
     {
-      "id": "weekend-walking-streets",
-      "name": "Old Quarter weekend no-traffic streets",
-      "about": "A travel guide says that from July to the end of December 2026 eleven streets in Hoan Kiem keep out motorbikes and cars from Friday to Sunday evening, which makes the Old Quarter quieter on foot. The period ends with the year, so check whether it was extended.",
-      "seen": "The 2026 Hanoi travel guide on loudavymkrokem.cz.",
-      "source": "https://loudavymkrokem.cz/en/hanoi-vietnam-things-to-do/",
+      "id": "mao-bookstore",
+      "name": "Mao Bookstore",
+      "about": "Two-floor bookshop at 5 Dinh Le with shelves from floor to ceiling, open about 9:30 to 19:00.",
+      "seen": "A guide to Hanoi photo spots",
+      "source": "https://localvietnam.com/blog/instagram-spots-cafes-hanoi/",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "loading-t",
+      "name": "Loading T Cafe",
+      "about": "Coffee roasted with cinnamon on the second floor of a colonial house at 8 Chan Cam, open about 8:00 to 22:00.",
+      "seen": "A guide to Hanoi photo spots",
+      "source": "https://localvietnam.com/blog/instagram-spots-cafes-hanoi/",
       "checked": "2026-12-25"
     }
   ]
