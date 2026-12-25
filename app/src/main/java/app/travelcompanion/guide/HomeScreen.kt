@@ -61,6 +61,7 @@ import app.travelcompanion.AppTheme
 import app.travelcompanion.R
 import app.travelcompanion.design.CityTheme
 import app.travelcompanion.design.TileArt
+import app.travelcompanion.design.categoryKey
 import app.travelcompanion.design.englishThenVietnamese
 import app.travelcompanion.design.grows
 import app.travelcompanion.design.vietnamese
@@ -85,6 +86,7 @@ fun HomeScreen(
     val theme = CityTheme.of((state as? HomeState.Guide)?.city?.theme)
     AppTheme(theme) {
         Scaffold(
+            contentWindowInsets = screenInsets,
             bottomBar = {
                 Tools(
                     onKeyNumbers = onKeyNumbers.takeIf { state is HomeState.Guide },
@@ -121,7 +123,7 @@ fun HomeScreen(
                             span = { index, _ -> GridItemSpan(if (index == 0) maxLineSpan else 1) },
                         ) { _, category ->
                             CategoryTile(
-                                id = "${state.city.id}/${category.id}",
+                                cityId = state.city.id,
                                 category = category,
                                 photo = photoModel(state.city.id, category.image),
                                 modifier = Modifier.animateItem(),
@@ -182,12 +184,13 @@ private fun Header(
 /** A sign: the category's word in Vietnamese, large, over its English name. */
 @Composable
 private fun CategoryTile(
-    id: String,
+    cityId: String,
     category: Category,
     photo: String?,
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
+    val id = "$cityId/${category.id}"
     val spoken = englishThenVietnamese(category.name, category.localName)
     Surface(
         onClick = onClick,
@@ -195,7 +198,7 @@ private fun CategoryTile(
         color = MaterialTheme.colorScheme.primaryContainer,
         // One target that says the English name first, whatever the order on screen.
         modifier =
-            modifier.grows("category/$id").fillMaxWidth().semantics {
+            modifier.grows(categoryKey(cityId, category.id)).fillMaxWidth().semantics {
                 role = Role.Button
                 text = spoken
             },

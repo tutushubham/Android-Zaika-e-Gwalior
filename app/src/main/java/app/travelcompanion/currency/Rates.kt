@@ -45,6 +45,9 @@ fun parseRates(
     return Rates(response.base, response.updated, response.nextUpdate, response.rates)
 }
 
+/** The link the rate source asks for. */
+const val RATES_SITE = "https://www.exchangerate-api.com"
+
 private const val TIMEOUT_MILLIS = 10_000
 
 /** ExchangeRate-API open access: no key, attribution required, updated once a day. */

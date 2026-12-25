@@ -34,6 +34,7 @@ import androidx.navigation3.ui.NavDisplay
 import app.travelcompanion.currency.CurrencyRoute
 import app.travelcompanion.design.CityTheme
 import app.travelcompanion.design.LocalSharedTransition
+import app.travelcompanion.design.categoryKey
 import app.travelcompanion.guide.AppScreen
 import app.travelcompanion.guide.City
 import app.travelcompanion.guide.CityStore
@@ -110,7 +111,8 @@ fun TravelApp() {
     val choices = remember { context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE) }
     var selectedCity by rememberSaveable { mutableStateOf(choices.getString(CHOSEN_CITY, null)) }
     val backStack = rememberNavBackStack(Home)
-    // A second tap while a screen is animating out must not empty the stack.
+    // A second tap while a screen is animating must neither open it twice nor empty the stack.
+    val open: (NavKey) -> Unit = { if (backStack.last() != it) backStack.add(it) }
     val back: () -> Unit = { if (backStack.size > 1) backStack.removeAt(backStack.lastIndex) }
 
     // The show card springs in; read here because the metadata is built outside composition.
@@ -135,14 +137,14 @@ fun TravelApp() {
                                     selectedCity = it
                                     choices.edit().putString(CHOSEN_CITY, it).apply()
                                 },
-                                onCategory = { category -> cityId?.let { backStack.add(Places(it, category)) } },
-                                onKeyNumbers = { cityId?.let { backStack.add(KeyNumbers(it)) } },
+                                onCategory = { category -> cityId?.let { open(Places(it, category)) } },
+                                onKeyNumbers = { cityId?.let { open(KeyNumbers(it)) } },
                                 onCurrency = {
                                     val base = (state as? HomeState.Guide)?.city?.currency ?: DEFAULT_BASE
-                                    backStack.add(Currency(base))
+                                    open(Currency(base))
                                 },
-                                onPhrases = { backStack.add(Phrases) },
-                                onAbout = { backStack.add(About) },
+                                onPhrases = { open(Phrases) },
+                                onAbout = { open(About) },
                             )
                         }
                         entry<Places> { key ->
@@ -155,9 +157,9 @@ fun TravelApp() {
                                             .orEmpty(),
                                     cityId = city.id,
                                     cityName = city.name,
-                                    headerKey = "category/${city.id}/${key.categoryId}",
+                                    headerKey = categoryKey(city.id, key.categoryId),
                                     places = city.places.filter { it.category == key.categoryId },
-                                    onPlace = { backStack.add(PlaceDetail(city.id, it)) },
+                                    onPlace = { open(PlaceDetail(city.id, it)) },
                                     onBack = back,
                                 )
                             }
@@ -172,18 +174,13 @@ fun TravelApp() {
                                     val scope = rememberCoroutineScope()
                                     val clipboard = LocalClipboard.current
                                     val noMaps = stringResource(R.string.no_maps)
-                                    val noBrowser = stringResource(R.string.currency_no_browser)
                                     PlaceScreen(
                                         cityId = city.id,
                                         place = place,
                                         snackbar = snackbar,
                                         onBack = back,
-                                        onShowDriver = { backStack.add(Show(it, place.name, city.theme)) },
-                                        onOpenSource = { url ->
-                                            if (!context.tryStart(Intent(Intent.ACTION_VIEW, Uri.parse(url)))) {
-                                                scope.launch { snackbar.showSnackbar(noBrowser) }
-                                            }
-                                        },
+                                        onShowDriver = { open(Show(it, place.name, city.theme)) },
+                                        onOpenSource = browser(snackbar),
                                         onOpenMaps = {
                                             val geo = mapsUri(place, city.name, Uri::encode)
                                             if (!context.tryStart(Intent(Intent.ACTION_VIEW, Uri.parse(geo)))) {
@@ -222,7 +219,7 @@ fun TravelApp() {
                         }
                         entry<Currency> { key -> CurrencyRoute(base = key.base, onBack = back) }
                         entry<Phrases> {
-                            PhrasesScreen(onBack = back, onShow = { backStack.add(Show(it.vietnamese, it.english)) })
+                            PhrasesScreen(onBack = back, onShow = { open(Show(it.vietnamese, it.english)) })
                         }
                         entry<Show>(
                             metadata =
@@ -235,15 +232,9 @@ fun TravelApp() {
                         }
                         entry<About> {
                             val snackbar = remember { SnackbarHostState() }
-                            val scope = rememberCoroutineScope()
-                            val noBrowser = stringResource(R.string.currency_no_browser)
                             AboutScreen(
                                 snackbar = snackbar,
-                                onOpenLink = { url ->
-                                    if (!context.tryStart(Intent(Intent.ACTION_VIEW, Uri.parse(url)))) {
-                                        scope.launch { snackbar.showSnackbar(noBrowser) }
-                                    }
-                                },
+                                onOpenLink = browser(snackbar),
                                 version =
                                     remember {
                                         context.packageManager
@@ -312,3 +303,14 @@ internal fun Context.tryStart(intent: Intent): Boolean =
     } catch (e: ActivityNotFoundException) {
         false
     }
+
+/** Opens an address in the browser, or says in [snackbar] that there is none. */
+@Composable
+internal fun browser(snackbar: SnackbarHostState): (String) -> Unit {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val none = stringResource(R.string.no_browser)
+    return { url ->
+        if (!context.tryStart(Intent(Intent.ACTION_VIEW, Uri.parse(url)))) scope.launch { snackbar.showSnackbar(none) }
+    }
+}

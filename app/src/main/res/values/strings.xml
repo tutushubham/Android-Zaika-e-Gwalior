@@ -21,7 +21,7 @@
     <string name="currency_no_rate">Connect once to get today\'s rate.</string>
     <string name="currency_retry">Try again</string>
     <string name="currency_attribution">Rates by Exchange Rate API</string>
-    <string name="currency_no_browser">No browser found.</string>
+    <string name="no_browser">No browser found.</string>
     <string name="tool_phrases">Phrases</string>
     <string name="place">Place</string>
     <string name="city_broken">This city\'s guide could not be opened.</string>
