@@ -133,7 +133,7 @@
     <string name="watch_out">Watch out</string>
     <string name="see_all">See all</string>
     <string name="trip_done">Trip done</string>
-    <string name="stop_spoken">Stop %1$d of %2$d, %3$s, done</string>
+    <string name="stop_spoken">Stop %1$d of %2$d, %3$s</string>
     <string name="plan_title">Day plan</string>
     <string name="plan_about">A file with your days, kept only on this phone.</string>
     <string name="plan_load">Load a plan file</string>

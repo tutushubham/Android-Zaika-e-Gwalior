@@ -195,7 +195,7 @@ Wed 14 Apr · Da Nang
 | Plan unreadable | Home, with a snackbar "Your day plan could not be read." |
 | A stop names a missing place | The stop shows its id as text; the rest works |
 
-TalkBack: the strip announces "Day 2" or "Day 2, today" and whether it is selected; each card title is a heading; a stop's check reads "Stop 2 of 4, Cham Museum, done".
+TalkBack: the strip announces "Day 2" or "Day 2, today" and whether it is selected; each card title is a heading; a stop's check reads "Stop 2 of 4, Cham Museum" and its checked state.
 
 ### Eat
 Top bar "Eat in <city>". A search field, then `SegmentedListItem` rows: English name, Vietnamese name marked `vi-VN`, then the price (too long for the end of a row). A row expands in place: about, **In it** (`contains`), **Order** (`order`), source and date, and "Show to the waiter", which opens the show card with the Vietnamese name.
