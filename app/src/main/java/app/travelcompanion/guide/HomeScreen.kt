@@ -86,7 +86,6 @@ fun HomeScreen(
     val theme = CityTheme.of((state as? HomeState.Guide)?.city?.theme)
     AppTheme(theme) {
         Scaffold(
-            contentWindowInsets = screenInsets,
             bottomBar = {
                 Tools(
                     onKeyNumbers = onKeyNumbers.takeIf { state is HomeState.Guide },

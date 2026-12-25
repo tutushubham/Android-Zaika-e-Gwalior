@@ -2,15 +2,9 @@ package app.travelcompanion.guide
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
-import androidx.compose.foundation.layout.displayCutout
-import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.systemBars
-import androidx.compose.foundation.layout.union
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeFlexibleTopAppBar
@@ -37,10 +31,6 @@ import app.travelcompanion.design.LoadingPanel
 import app.travelcompanion.design.TileArt
 import app.travelcompanion.design.grows
 import coil3.compose.AsyncImage
-
-/** The system bars and the camera cutout, which is at the side in landscape. */
-val screenInsets: WindowInsets
-    @Composable get() = WindowInsets.systemBars.union(WindowInsets.displayCutout)
 
 /** Around a list on an [AppScreen]: its rows scroll under the navigation bar and can be scrolled clear of it. */
 @Composable
@@ -71,7 +61,6 @@ fun AppScreen(
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-        contentWindowInsets = screenInsets,
         topBar = {
             LargeFlexibleTopAppBar(
                 modifier = Modifier.grows(headerKey),
@@ -82,7 +71,6 @@ fun AppScreen(
                         Icon(painterResource(R.drawable.ic_back), contentDescription = stringResource(R.string.back))
                     }
                 },
-                windowInsets = screenInsets.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top),
                 scrollBehavior = scrollBehavior,
             )
         },
