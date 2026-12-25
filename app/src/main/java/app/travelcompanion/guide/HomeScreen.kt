@@ -29,6 +29,7 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FloatingToolbarDefaults
 import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.Icon
@@ -82,6 +83,7 @@ fun HomeScreen(
     onCurrency: () -> Unit,
     onPhrases: () -> Unit,
     onAbout: () -> Unit,
+    onSection: (Section) -> Unit = {},
 ) {
     val theme = CityTheme.of((state as? HomeState.Guide)?.city?.theme)
     AppTheme(theme) {
@@ -116,6 +118,10 @@ fun HomeScreen(
                     }
 
                     is HomeState.Guide -> {
+                        val sections = state.city.sections()
+                        if (sections.isNotEmpty()) {
+                            item(key = "sections", span = { GridItemSpan(maxLineSpan) }) { Sections(sections, onSection) }
+                        }
                         itemsIndexed(
                             state.categories,
                             key = { _, category -> "${state.city.id}/${category.id}" },
@@ -175,6 +181,33 @@ private fun Header(
                             },
                     ) { Text(choice.name) }
                 }
+            }
+        }
+    }
+}
+
+/** The city's content, one button each; they wrap when the text is large. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun Sections(
+    sections: List<Section>,
+    onSection: (Section) -> Unit,
+) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        sections.forEach { section ->
+            val label =
+                when (section) {
+                    Section.Eat -> R.string.eat
+                    Section.Shoot -> R.string.shoot
+                    Section.Trending -> R.string.trending
+                    Section.Know -> R.string.know
+                }
+            FilledTonalButton(
+                onClick = { onSection(section) },
+                contentPadding = PaddingValues(horizontal = 16.dp),
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) {
+                Text(stringResource(label), style = MaterialTheme.typography.labelLargeEmphasized)
             }
         }
     }
