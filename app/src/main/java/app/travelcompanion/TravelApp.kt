@@ -1,6 +1,5 @@
 package app.travelcompanion
 
-import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.Context
 import android.content.Intent
@@ -48,6 +47,7 @@ import app.travelcompanion.guide.Unavailable
 import app.travelcompanion.guide.city
 import app.travelcompanion.guide.homeState
 import app.travelcompanion.guide.mapsUri
+import app.travelcompanion.guide.sources
 import app.travelcompanion.phrases.PhrasesScreen
 import app.travelcompanion.phrases.ShowCard
 import kotlinx.coroutines.Dispatchers
@@ -172,18 +172,13 @@ fun TravelApp() {
                                     val scope = rememberCoroutineScope()
                                     val clipboard = LocalClipboard.current
                                     val noMaps = stringResource(R.string.no_maps)
-                                    val noBrowser = stringResource(R.string.currency_no_browser)
                                     PlaceScreen(
                                         cityId = city.id,
                                         place = place,
                                         snackbar = snackbar,
                                         onBack = back,
                                         onShowDriver = { backStack.add(Show(it, place.name, city.theme)) },
-                                        onOpenSource = { url ->
-                                            if (!context.tryStart(Intent(Intent.ACTION_VIEW, Uri.parse(url)))) {
-                                                scope.launch { snackbar.showSnackbar(noBrowser) }
-                                            }
-                                        },
+                                        onOpenSource = linkOpener(snackbar),
                                         onOpenMaps = {
                                             val geo = mapsUri(place, city.name, Uri::encode)
                                             if (!context.tryStart(Intent(Intent.ACTION_VIEW, Uri.parse(geo)))) {
@@ -235,15 +230,9 @@ fun TravelApp() {
                         }
                         entry<About> {
                             val snackbar = remember { SnackbarHostState() }
-                            val scope = rememberCoroutineScope()
-                            val noBrowser = stringResource(R.string.currency_no_browser)
                             AboutScreen(
                                 snackbar = snackbar,
-                                onOpenLink = { url ->
-                                    if (!context.tryStart(Intent(Intent.ACTION_VIEW, Uri.parse(url)))) {
-                                        scope.launch { snackbar.showSnackbar(noBrowser) }
-                                    }
-                                },
+                                onOpenLink = linkOpener(snackbar),
                                 version =
                                     remember {
                                         context.packageManager
@@ -251,7 +240,7 @@ fun TravelApp() {
                                             .versionName
                                             .orEmpty()
                                     },
-                                sources = sources(cities.orEmpty()),
+                                sources = cities.orEmpty().filterIsInstance<LoadedCity.Ready>().flatMap { it.city.sources() },
                                 onBack = back,
                             )
                         }
@@ -281,13 +270,6 @@ private fun Missing(onBack: () -> Unit) {
     AppScreen(stringResource(R.string.app_name), onBack) { Unavailable(Modifier.padding(it)) }
 }
 
-private fun sources(cities: List<LoadedCity>): List<String> =
-    cities
-        .filterIsInstance<LoadedCity.Ready>()
-        .flatMap { loaded ->
-            loaded.city.places.flatMap { listOfNotNull(it.source, it.imageCredit) } + loaded.city.keyNumbers.map { it.source }
-        }.distinct()
-
 private fun assetCities(context: Context) =
     CityStore(
         list = {
@@ -303,12 +285,3 @@ private fun assetCities(context: Context) =
                 .use { it.readText() }
         },
     )
-
-/** False when no app on the device takes the intent. */
-internal fun Context.tryStart(intent: Intent): Boolean =
-    try {
-        startActivity(intent)
-        true
-    } catch (e: ActivityNotFoundException) {
-        false
-    }

@@ -1,7 +1,7 @@
 # Architecture
 
 ## Shape today
-One Gradle module, `app`, in Kotlin and Compose, from the factory's Android template: one Activity and a Navigation 3 back stack (`TravelApp.kt`) over the `guide` and `phrases` packages. The 2018 Java app is in git history.
+One Gradle module, `app`, in Kotlin and Compose, from the factory's Android template: one Activity and a Navigation 3 back stack (`TravelApp.kt`) over the `guide`, `currency`, `phrases` and `design` packages. The 2018 Java app is in git history.
 
 Stack: AGP 9.5.3, Kotlin 2.4.21, Gradle 9.9.2, Compose BOM 2026.11.01, `compileSdk` 37.2, `targetSdk` 36, `minSdk` 26, JDK 21. `applicationId` stays `com.iiitm.android.gwalior_tourism`; the code namespace is `app.travelcompanion`. The app uses no key yet; one that is added comes from an untracked local file. Passwords and network settings stay out of the repository, and `checkTrackedFiles` fails the build if one is tracked.
 

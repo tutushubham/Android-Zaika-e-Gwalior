@@ -108,6 +108,18 @@
       "checked": "2026-12-22"
     },
     {
+      "id": "tan-dinh-church",
+      "category": "worship",
+      "name": "Tan Dinh Church (the pink church)",
+      "about": "Catholic church from 1876, painted pastel pink inside and out since 1957. The second largest in the city after Notre-Dame.",
+      "address": "289 Hai Ba Trung",
+      "lat": 10.788359,
+      "lon": 106.690641,
+      "source": "https://en.wikipedia.org/wiki/T%C3%A2n_%C4%90%E1%BB%8Bnh_Church",
+      "checked": "2026-12-25",
+      "localName": "Nhà thờ Tân Định"
+    },
+    {
       "id": "mariamman-temple",
       "category": "worship",
       "name": "Mariamman Temple",
@@ -215,7 +227,9 @@
       "name": "The Cafe Apartment, 42 Nguyen Hue",
       "about": "Old block of flats on the Nguyen Hue walking street, now full of small cafes.",
       "source": "https://www.vietnamairlines.com/en/useful-information/travel-guide/the-cafe-apartment",
-      "checked": "2026-12-25"
+      "checked": "2026-12-25",
+      "lat": 10.774055,
+      "lon": 106.704134
     },
     {
       "id": "bui-vien-street",
@@ -241,7 +255,9 @@
       "about": "War-time tunnel network outside the city, visited at Ben Dinh or Ben Duoc.",
       "source": "https://mekongsmile.com/cu-chi-tunnels/",
       "checked": "2026-12-25",
-      "localName": "Địa đạo Củ Chi"
+      "localName": "Địa đạo Củ Chi",
+      "lat": 11.063043,
+      "lon": 106.529124
     },
     {
       "id": "mekong-delta",
@@ -294,8 +310,8 @@
     {
       "id": "cafe-lift",
       "kind": "price",
-      "text": "The lift costs about 5,000 VND, often taken off your bill if you buy a drink. Walk down to skip the queue.",
-      "source": "https://www.vietnamairlines.com/en/useful-information/travel-guide/the-cafe-apartment",
+      "text": "Entry is free. The lift is about 3,000 to 5,000 VND a ride, and some cafes take it off your bill. Most cafes open about 8:00 to 22:00, and tenants change often.",
+      "source": "https://junglebosstours.com/explorer/tourism-blog/cafe-apartment-ho-chi-minh-city",
       "checked": "2026-12-25",
       "place": "cafe-apartment"
     },
@@ -358,6 +374,13 @@
       "kind": "pack",
       "text": "December and January are dry and hot, about 24 to 33°C: light clothes, sun protection, water, and something to cover shoulders for temples.",
       "source": "https://www.vietnamtourism.com/en/vietnam-in-december-weather-best-destinations-and-what-to-pack",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "tet-closures",
+      "kind": "hours",
+      "text": "Tet, the lunar new year, is on 6 February 2027 with a public holiday from 4 to 10 February. Small shops, markets and family restaurants shut for two to five days from 5 February; hotel kitchens and tourist streets mostly stay open.",
+      "source": "https://www.thevietnamguides.com/events/tet-festival-2027/",
       "checked": "2026-12-25"
     }
   ],
@@ -503,20 +526,20 @@
       "id": "cafe-apartment-1",
       "place": "cafe-apartment",
       "title": "Whole facade",
-      "light": "Dusk when the windows light up",
+      "light": "19:00 to 22:00, when every window is lit",
       "framing": "From the middle of Nguyen Hue walking street, vertical",
       "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
-      "source": "https://www.vietnamairlines.com/en/useful-information/travel-guide/the-cafe-apartment",
+      "source": "https://junglebosstours.com/explorer/tourism-blog/cafe-apartment-ho-chi-minh-city",
       "checked": "2026-12-25"
     },
     {
       "id": "cafe-apartment-2",
       "place": "cafe-apartment",
-      "title": "Stairwell vintage look",
-      "light": "Daylight on the stairs",
-      "framing": "Shoot down or up the stairs",
+      "title": "Balcony over the walking street",
+      "light": "Golden hour, about 16:30 to 18:30",
+      "framing": "From a 5th-floor cafe balcony, the street below as a leading line",
       "rules": "No filming rule was found. Ask before filming people or stalls, and follow signs and staff.",
-      "source": "https://www.vietnamairlines.com/en/useful-information/travel-guide/the-cafe-apartment",
+      "source": "https://junglebosstours.com/explorer/tourism-blog/cafe-apartment-ho-chi-minh-city",
       "checked": "2026-12-25"
     },
     {
@@ -778,6 +801,26 @@
       "rules": "Ask the seller before filming them or their stall.",
       "source": "https://en.wikipedia.org/wiki/B%C3%ACnh_T%C3%A2y_Market",
       "checked": "2026-12-22"
+    },
+    {
+      "id": "tan-dinh-church-1",
+      "place": "tan-dinh-church",
+      "title": "Pink front",
+      "light": "Morning, before the street fills",
+      "framing": "From across Hai Ba Trung, vertical, tower centred",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://en.wikipedia.org/wiki/T%C3%A2n_%C4%90%E1%BB%8Bnh_Church",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "tan-dinh-church-2",
+      "place": "tan-dinh-church",
+      "title": "Outfit against pink",
+      "light": "Open shade",
+      "framing": "White or pale clothes, one plain wall, small figure",
+      "rules": "Cover shoulders and knees, keep quiet, and do not film people praying. Follow any no-photo sign.",
+      "source": "https://en.wikipedia.org/wiki/T%C3%A2n_%C4%90%E1%BB%8Bnh_Church",
+      "checked": "2026-12-25"
     }
   ],
   "trending": [
@@ -790,12 +833,21 @@
       "checked": "2026-12-25"
     },
     {
-      "id": "christmas-cafes",
-      "name": "Christmas-decorated cafes",
-      "about": "Cafes dressed with trees and artificial snow as check-in spots, reported for the 2025 season.",
-      "seen": "Vietnamese news article, Christmas 2025",
-      "source": "https://baonghean.vn/en/tphcm-mua-giang-sinh-dao-quan-ca-phe-ruc-ro-anh-den-10316748.html",
+      "id": "binh-dong-flowers",
+      "name": "Binh Dong floating flower market",
+      "about": "The city's Tet flower market \"on the wharf, under the boat\": flower boats, calligraphy, sticky-rice cake making and food on the Tau Hu canal, from 22 January to 4 February 2027. Boat concerts run on the last four nights, and there is a photo contest.",
+      "seen": "Lao Dong newspaper, 21 December 2026",
+      "source": "https://news.laodong.vn/kinh-doanh/tphcm-to-chuc-cho-hoa-tet-tren-ben-duoi-thuyen-trong-14-ngay-1820465.ldo",
       "checked": "2026-12-25"
+    },
+    {
+      "id": "cafe-apartment-balconies",
+      "name": "Balconies of the Cafe Apartment",
+      "about": "Creators film from the 5th-floor balconies at golden hour and the lit facade after dark.",
+      "seen": "A 2026 guide to the building",
+      "source": "https://junglebosstours.com/explorer/tourism-blog/cafe-apartment-ho-chi-minh-city",
+      "checked": "2026-12-25",
+      "place": "cafe-apartment"
     }
   ]
 }

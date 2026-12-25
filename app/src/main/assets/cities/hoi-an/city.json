@@ -42,7 +42,9 @@
       "name": "Hoi An Ancient Town",
       "about": "Old trading port, busy with foreign traders from the 15th to the 19th century, with over a thousand preserved old buildings and sites.",
       "source": "https://en.wikipedia.org/wiki/H%E1%BB%99i_An_Ancient_Town",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "lat": 15.877129,
+      "lon": 108.328663
     },
     {
       "id": "japanese-bridge",
@@ -262,8 +264,8 @@
     {
       "id": "town-ticket",
       "kind": "price",
-      "text": "Ancient Town ticket sources differ (80,000, 120,000 or 150,000 VND). Ask at the booth; guides say the bridge is included.",
-      "source": "https://hoianheritage.danang.gov.vn/en/news/news-events/announcement-of-the-visiting-in-hoi-an-ancient-town-125.html",
+      "text": "The Old Town ticket is reported at 120,000 VND and also covers the Japanese Bridge; an official notice is said to make it valid for up to three days. Older sources give 80,000 or 150,000 VND, so ask at the booth.",
+      "source": "https://passportandstamps.com/hoi-an-instagram-spots/",
       "checked": "2026-12-25",
       "place": "ancient-town"
     },
@@ -298,6 +300,21 @@
       "source": "https://hoianheritage.danang.gov.vn/en/news/news-events/announcement-of-the-visiting-in-hoi-an-ancient-town-125.html",
       "checked": "2026-12-25",
       "place": "tan-ky-house"
+    },
+    {
+      "id": "quiet-lanterns",
+      "kind": "trick",
+      "text": "Shoot lanterns on Nguyen Phuc Chu or Nguyen Hoang Street after about 21:00, when it is quieter. Avoid the yellow walls at midday.",
+      "source": "https://passportandstamps.com/hoi-an-instagram-spots/",
+      "checked": "2026-12-25",
+      "place": "ancient-town"
+    },
+    {
+      "id": "tet-closures",
+      "kind": "hours",
+      "text": "Tet, the lunar new year, is on 6 February 2027 with a public holiday from 4 to 10 February. Small shops, markets and family restaurants shut for two to five days from 5 February; hotel kitchens and tourist streets mostly stay open.",
+      "source": "https://www.thevietnamguides.com/events/tet-festival-2027/",
+      "checked": "2026-12-25"
     }
   ],
   "food": [
@@ -316,22 +333,33 @@
       "id": "white-rose",
       "name": "White rose dumplings",
       "localName": "Bánh bao bánh vạc",
-      "about": "Thin steamed dumplings shaped like a flower.",
-      "contains": "Shrimp or pork; dipping sauce usually has fish sauce.",
-      "price": "Price not found; ask before ordering",
+      "about": "Thin steamed rice-flour dumplings shaped like a flower, with fried shallots. The family that makes them runs White Rose Restaurant, 533 Hai Ba Trung.",
+      "contains": "Shrimp, sometimes pork; the dipping sauce usually has fish sauce.",
+      "price": "About 35,000 to 55,000 VND",
       "order": "Say \"bánh bao bánh vạc\".",
-      "source": "https://vietnamspot.ru/en/blog/hoi-an-food",
+      "source": "https://hoianitinerary.com/hoian-food-guide",
       "checked": "2026-12-25"
     },
     {
       "id": "com-ga",
       "name": "Hoi An chicken rice",
       "localName": "Cơm gà Hội An",
-      "about": "Yellow rice with shredded chicken and herbs.",
+      "about": "Turmeric rice with shredded chicken, herbs and pickled papaya. A known shop is Com Ga Ba Buoi, 22 Phan Chu Trinh.",
       "contains": "Chicken, herbs, often fish sauce.",
-      "price": "Price not found; ask before ordering",
+      "price": "About 35,000 to 55,000 VND",
       "order": "Say \"một phần cơm gà\".",
-      "source": "https://vietnamspot.ru/en/blog/hoi-an-food",
+      "source": "https://hoianitinerary.com/hoian-food-guide",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "banh-mi-hoi-an",
+      "name": "Hoi An banh mi",
+      "localName": "Bánh mì",
+      "about": "Crisp baguette with pate, meats, pickles and herbs. Two known shops: Banh Mi Phuong, 2B Phan Chu Trinh, and Madam Khanh, 115 Tran Cao Van.",
+      "contains": "Pork, pate, chilli, sometimes egg; ask for no chilli with \"không ớt\".",
+      "price": "About 15,000 to 30,000 VND",
+      "order": "Say \"một bánh mì\" and point at the fillings.",
+      "source": "https://hoianitinerary.com/hoian-food-guide",
       "checked": "2026-12-25"
     }
   ],
@@ -370,10 +398,10 @@
       "id": "ancient-town-2",
       "place": "ancient-town",
       "title": "Morning empty street",
-      "light": "Sunrise",
+      "light": "6:00 to 7:30, before the tour buses",
       "framing": "Wide, leading lines",
       "rules": "Do not film residents or monks without permission.",
-      "source": "https://en.wikipedia.org/wiki/H%E1%BB%99i_An_Ancient_Town",
+      "source": "https://passportandstamps.com/hoi-an-instagram-spots/",
       "checked": "2026-12-25"
     },
     {
@@ -573,6 +601,24 @@
       "about": "New art street listed among 2026 products.",
       "seen": "Da Nang tourism site article",
       "source": "https://danangfantasticity.com/en/news/new-tourism-products-in-da-nang-2026",
+      "checked": "2026-12-25",
+      "place": "ancient-town"
+    },
+    {
+      "id": "from-hoi-an-with-love",
+      "name": "\"From Hoi An With Love\" sign",
+      "about": "The sign outside the cafe Moments Hoi An. The cafe opens at 8:00; come earlier, because a queue has formed by 11:00.",
+      "seen": "A Hoi An photo guide updated in October 2026",
+      "source": "https://passportandstamps.com/hoi-an-instagram-spots/",
+      "checked": "2026-12-25",
+      "place": "ancient-town"
+    },
+    {
+      "id": "faifo-rooftop",
+      "name": "Rooftop of Faifo Coffee",
+      "about": "The best-known view over the old town's tiled roofs, best around sunset. You are expected to buy a drink.",
+      "seen": "A Hoi An photo guide updated in October 2026",
+      "source": "https://passportandstamps.com/hoi-an-instagram-spots/",
       "checked": "2026-12-25",
       "place": "ancient-town"
     }

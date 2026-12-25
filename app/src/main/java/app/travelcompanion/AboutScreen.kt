@@ -25,8 +25,6 @@ import app.travelcompanion.guide.AppScreen
 import app.travelcompanion.guide.SourceLink
 import app.travelcompanion.guide.sourceSites
 
-private const val RATES_URL = "https://www.exchangerate-api.com"
-
 /** [sources] are the text sources and photo credits of the guides that opened. */
 @Composable
 fun AboutScreen(

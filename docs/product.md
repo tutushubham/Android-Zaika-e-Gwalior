@@ -47,7 +47,7 @@ The owner and their travel companions, on their first trip to Vietnam: standing 
 
 ## Smallest useful version
 What must work on the trip, in the order it is built:
-1. The city guide for the four cities (F1) with key numbers (F6), fully offline.
+1. The city guide for the five cities (F1) with key numbers (F6), fully offline.
 2. Currency conversion, VND against the home currency, with the last rate kept (F2).
 3. Short phrases to show a local, from a bundled phrasebook (F3). The phrase helper in the app is the start of this.
 

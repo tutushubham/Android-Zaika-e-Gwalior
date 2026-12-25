@@ -57,7 +57,9 @@
       "name": "Dien Hai Citadel",
       "about": "Fort first built in 1813 to guard Da Nang and rebuilt in 1823 in the European Vauban style.",
       "source": "https://vi.wikipedia.org/wiki/Th%C3%A0nh_%C4%90i%E1%BB%87n_H%E1%BA%A3i",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "lat": 16.076325,
+      "lon": 108.22176
     },
     {
       "id": "hai-van-pass",
@@ -76,7 +78,9 @@
       "about": "Catholic cathedral of the Da Nang diocese, often called the Rooster Church.",
       "address": "156 Tran Phu Street",
       "source": "https://vi.wikipedia.org/wiki/Nh%C3%A0_th%E1%BB%9D_ch%C3%ADnh_t%C3%B2a_%C4%90%C3%A0_N%E1%BA%B5ng",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "lat": 16.066682,
+      "lon": 108.223058
     },
     {
       "id": "linh-ung-pagoda",
@@ -199,7 +203,9 @@
       "name": "My Khe Beach",
       "about": "Beachfront lined with hotels: high-rises towards the north end, roomier resorts further south and farther from town.",
       "source": "https://en.wikivoyage.org/wiki/Da_Nang",
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "lat": 16.075625,
+      "lon": 108.246878
     },
     {
       "id": "han-riverside",
@@ -216,7 +222,9 @@
       "about": "Bridge over the Han River with a fire and water show on weekend evenings.",
       "source": "https://danangleisure.com/events/dragon-bridge-fire-water-show",
       "checked": "2026-12-23",
-      "localName": "Cầu Rồng"
+      "localName": "Cầu Rồng",
+      "lat": 16.061168,
+      "lon": 108.227896
     },
     {
       "id": "huyen-khong-cave",
@@ -234,7 +242,9 @@
       "about": "Cave at the Marble Mountains with its own ticket.",
       "source": "https://vietnamspot.ru/en/blog/da-nang-marble-mountains",
       "checked": "2026-12-23",
-      "localName": "Động Âm Phủ"
+      "localName": "Động Âm Phủ",
+      "lat": 16.003197,
+      "lon": 108.263911
     },
     {
       "id": "non-nuoc-village",
@@ -243,7 +253,9 @@
       "about": "Stone-carving village beside the Marble Mountains.",
       "source": "https://vietnamspot.ru/en/blog/da-nang-marble-mountains",
       "checked": "2026-12-23",
-      "localName": "Làng đá Non Nước"
+      "localName": "Làng đá Non Nước",
+      "lat": 16.000952,
+      "lon": 108.266643
     },
     {
       "id": "ba-na-cable-car",
@@ -252,7 +264,9 @@
       "about": "Cable car up to Ba Na Hills; it can stop in storms.",
       "source": "https://live-less-ordinary.com/ba-na-hills-in-bad-weather/",
       "checked": "2026-12-23",
-      "localName": "Cáp treo Bà Nà"
+      "localName": "Cáp treo Bà Nà",
+      "lat": 16.025519,
+      "lon": 108.030892
     },
     {
       "id": "golden-bridge",
@@ -261,7 +275,9 @@
       "about": "Walkway held by two giant stone hands, included in Ba Na Hills tickets.",
       "source": "https://www.vietnamtourism.com/en/ba-na-hills-and-the-golden-bridge-tickets-cable-car-and-what-is-actually-included",
       "checked": "2026-12-25",
-      "localName": "Cầu Vàng"
+      "localName": "Cầu Vàng",
+      "lat": 15.995091,
+      "lon": 107.996412
     },
     {
       "id": "french-village",
@@ -278,7 +294,9 @@
       "name": "Fantasy Park",
       "about": "Indoor amusement park at Ba Na; most rides are included.",
       "source": "https://www.vietnamtourism.com/en/ba-na-hills-and-the-golden-bridge-tickets-cable-car-and-what-is-actually-included",
-      "checked": "2026-12-25"
+      "checked": "2026-12-25",
+      "lat": 15.996833,
+      "lon": 107.988803
     },
     {
       "id": "linh-ung-ba-na",
@@ -287,7 +305,9 @@
       "about": "Pagoda with a large Buddha on Ba Na Hills, not the one on Son Tra.",
       "source": "https://vietnamnews.vn/brandinfo/1784610/one-ticket-many-experiences-at-da-nang-s-ba-na-hills.html",
       "checked": "2026-12-25",
-      "localName": "Chùa Linh Ứng Bà Nà"
+      "localName": "Chùa Linh Ứng Bà Nà",
+      "lat": 15.997355,
+      "lon": 107.993931
     }
   ],
   "keyNumbers": [
@@ -316,9 +336,9 @@
     {
       "id": "dragon-show",
       "kind": "hours",
-      "text": "Fire and water show Friday to Sunday at 9 PM and on some holidays. Stand back or you will get wet.",
-      "source": "https://danangleisure.com/events/dragon-bridge-fire-water-show",
-      "checked": "2026-12-23",
+      "text": "The fire and water show runs at 21:00 on Friday, Saturday, Sunday and major holidays only: about two minutes of fire, then three of water. Stand back or you will get wet.",
+      "source": "https://danangfantasticity.com/en/",
+      "checked": "2026-12-25",
       "place": "dragon-bridge"
     },
     {
@@ -380,7 +400,7 @@
     {
       "id": "bana-ticket",
       "kind": "price",
-      "text": "Cable car tickets are reported at about 750,000 to 1,300,000 VND depending on type and lunch, and from 2026 valid up to three days.",
+      "text": "The 2026 adult ticket with the cable car is listed at 1,000,000 VND, or 1,300,000 VND with the buffet. Go for opening time, usually 7:00 to 8:00.",
       "source": "https://www.vietnamtourism.com/en/ba-na-hills-and-the-golden-bridge-tickets-cable-car-and-what-is-actually-included",
       "checked": "2026-12-25",
       "place": "ba-na-cable-car"
@@ -388,8 +408,8 @@
     {
       "id": "bana-extras",
       "kind": "price",
-      "text": "Reported extra charges, about 100,000 VND each: Wax Museum, Debay wine cellar, alpine coaster, climbing wall.",
-      "source": "https://thaiest.com/vietnam/travel/ba-na-hills-ticket-prices",
+      "text": "Most indoor games are included. The alpine coaster and the wax museum cost about 100,000 VND each, and some 4D and VR rides 50,000 to 150,000 VND.",
+      "source": "https://www.vietnamtourism.com/en/ba-na-hills-and-the-golden-bridge-tickets-cable-car-and-what-is-actually-included",
       "checked": "2026-12-25",
       "place": "fantasy-park"
     },
@@ -415,6 +435,36 @@
       "text": "Central coast: rain can continue into December, about 18 to 25°C: rain shell or umbrella, quick-dry clothes, grippy sandals.",
       "source": "https://www.vietnamtourism.com/en/vietnam-in-december-weather-best-destinations-and-what-to-pack",
       "checked": "2026-12-25"
+    },
+    {
+      "id": "han-bridge-turn",
+      "kind": "hours",
+      "text": "The Han River Bridge is swung open for visitors at about 23:00 on Saturdays and Sundays.",
+      "source": "https://danangfantasticity.com/en/",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "tet-closures",
+      "kind": "hours",
+      "text": "Tet, the lunar new year, is on 6 February 2027 with a public holiday from 4 to 10 February. Small shops, markets and family restaurants shut for two to five days from 5 February; hotel kitchens and tourist streets mostly stay open.",
+      "source": "https://www.thevietnamguides.com/events/tet-festival-2027/",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "bana-village-included",
+      "kind": "price",
+      "text": "French Village, the gardens, the funicular and most live shows are included in the Ba Na ticket. Food, lockers (about 50,000 VND) and souvenir photos are not.",
+      "source": "https://www.vietnamtourism.com/en/ba-na-hills-and-the-golden-bridge-tickets-cable-car-and-what-is-actually-included",
+      "checked": "2026-12-25",
+      "place": "french-village"
+    },
+    {
+      "id": "bana-pagoda-dress",
+      "kind": "dress",
+      "text": "The pagoda is included in the Ba Na ticket. No dress rule was found for it, so cover shoulders and knees as at any pagoda.",
+      "source": "https://www.vietnamtourism.com/en/ba-na-hills-and-the-golden-bridge-tickets-cable-car-and-what-is-actually-included",
+      "checked": "2026-12-25",
+      "place": "linh-ung-ba-na"
     }
   ],
   "food": [
@@ -423,7 +473,7 @@
       "name": "Mi Quang noodles",
       "localName": "Mì Quảng",
       "about": "Turmeric noodles with little broth, a Da Nang and Quang Nam dish.",
-      "contains": "Usually pork, shrimp or chicken, peanuts; seasoned with fish sauce.",
+      "contains": "Usually pork, shrimp, quail egg and peanuts, sometimes chicken; seasoned with fish sauce.",
       "price": "About 30,000 to 50,000 VND",
       "order": "Say \"một tô mì Quảng\".",
       "source": "https://vietnamspot.ru/en/blog/vietnam-mi-quang",
@@ -435,9 +485,9 @@
       "localName": "Bánh xèo",
       "about": "Crisp rice pancake wrapped in greens.",
       "contains": "Usually pork and shrimp; dipping sauce often has fish sauce or liver.",
-      "price": "Price not found; ask before ordering",
+      "price": "About 20,000 to 40,000 VND at local places",
       "order": "Say \"bánh xèo\", then wrap a piece in greens.",
-      "source": "https://vietnamspot.ru/en/blog/hoi-an-food",
+      "source": "https://hoianitinerary.com/hoian-food-guide",
       "checked": "2026-12-25"
     }
   ],
@@ -838,6 +888,14 @@
       "about": "Named among Asia's top ten places to visit in 2027.",
       "seen": "VietNamNet article",
       "source": "https://vietnamnet.vn/en/da-nang-hoi-an-among-asia-s-top-10-destinations-to-visit-in-2027-2575773.html",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "da-nang-view-cafes",
+      "name": "View cafes on Son Tra",
+      "about": "Amy Paradise, with its Dutch windmill, and other cafes with sea and sunset views on the Son Tra side.",
+      "seen": "A September 2026 round-up of Da Nang cafes",
+      "source": "https://livingnomads.com/2026/09/best-cafes-in-da-nang/",
       "checked": "2026-12-25"
     }
   ]
