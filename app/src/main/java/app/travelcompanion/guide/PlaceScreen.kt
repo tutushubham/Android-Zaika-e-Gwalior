@@ -3,7 +3,6 @@ package app.travelcompanion.guide
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -24,14 +23,15 @@ import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -49,7 +49,12 @@ fun PlaceScreen(
     onOpenSource: (String) -> Unit,
     onBack: () -> Unit,
     snackbar: SnackbarHostState = remember { SnackbarHostState() },
+    tips: List<Tip> = emptyList(),
+    shots: List<Shot> = emptyList(),
+    done: Set<String> = emptySet(),
+    onToggleShot: (String) -> Unit = {},
 ) {
+    var openShot by rememberSaveable { mutableStateOf<String?>(null) }
     // The place's name is the heading below, so the bar says what kind of screen this is.
     AppScreen(
         stringResource(R.string.place),
@@ -79,9 +84,40 @@ fun PlaceScreen(
                     }
                 }
             }
-            Source(place, onOpenSource)
+            SourceLine(place.source, place.checked, onOpenSource)
+            if (tips.isNotEmpty()) {
+                Heading(R.string.good_to_know)
+                tips.forEach { tip ->
+                    Text(tip.text, style = MaterialTheme.typography.bodyLarge)
+                    SourceLine(tip.source, tip.checked, onOpenSource)
+                }
+            }
+            if (shots.isNotEmpty()) {
+                Heading(R.string.capture_here)
+                shots.forEach { shot ->
+                    ShotCard(shot, placeName = "", done = tickKey(cityId, shot.id) in done, onClick = { openShot = shot.id })
+                }
+            }
         }
     }
+    shots.find { it.id == openShot }?.let { shot ->
+        ShotSheet(
+            shot = shot,
+            done = tickKey(cityId, shot.id) in done,
+            onToggle = { onToggleShot(tickKey(cityId, shot.id)) },
+            onOpenSource = onOpenSource,
+            onDismiss = { openShot = null },
+        )
+    }
+}
+
+@Composable
+private fun Heading(text: Int) {
+    Text(
+        stringResource(text),
+        style = MaterialTheme.typography.headlineSmallEmphasized,
+        modifier = Modifier.padding(top = 8.dp).semantics { heading() },
+    )
 }
 
 @Composable
@@ -103,34 +139,6 @@ private fun Header(
     if (place.image != null) {
         Text(
             stringResource(R.string.photo_credit, place.imageCredit.orEmpty()),
-            style = MaterialTheme.typography.bodySmall,
-        )
-    }
-}
-
-@Composable
-private fun Source(
-    place: Place,
-    onOpenSource: (String) -> Unit,
-) {
-    val link = sourceLink(place.source)
-    val text = stringResource(R.string.source_named, link.site)
-    Column {
-        if (link.url == null) {
-            Text(text, style = MaterialTheme.typography.bodyMedium)
-        } else {
-            val spoken = stringResource(R.string.source_link_spoken, link.site)
-            TextButton(
-                onClick = { onOpenSource(link.url) },
-                // Lined up with the text above and below it.
-                contentPadding = PaddingValues(0.dp),
-                modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = spoken },
-            ) {
-                Text(text)
-            }
-        }
-        Text(
-            stringResource(R.string.checked_on, checkedDate(place.checked, LocalConfiguration.current.locales[0])),
             style = MaterialTheme.typography.bodySmall,
         )
     }

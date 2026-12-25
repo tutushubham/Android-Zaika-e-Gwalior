@@ -66,6 +66,11 @@ private class MorphShape(
     }
 }
 
+/** The stamp of something done. */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+fun sealShape(): Shape = MaterialShapes.Cookie9Sided.toShape()
+
 /** The indicator and [label], which a screen reader reads once. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable

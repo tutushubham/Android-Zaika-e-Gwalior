@@ -15,6 +15,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -38,24 +39,32 @@ import app.travelcompanion.design.categoryKey
 import app.travelcompanion.guide.AppScreen
 import app.travelcompanion.guide.City
 import app.travelcompanion.guide.CityStore
+import app.travelcompanion.guide.EatScreen
 import app.travelcompanion.guide.HomeScreen
 import app.travelcompanion.guide.HomeState
 import app.travelcompanion.guide.KeyNumbersScreen
+import app.travelcompanion.guide.KnowScreen
 import app.travelcompanion.guide.LoadedCity
 import app.travelcompanion.guide.Loading
 import app.travelcompanion.guide.PlaceListScreen
 import app.travelcompanion.guide.PlaceScreen
+import app.travelcompanion.guide.Section
+import app.travelcompanion.guide.ShootScreen
+import app.travelcompanion.guide.TrendingScreen
 import app.travelcompanion.guide.Unavailable
 import app.travelcompanion.guide.city
 import app.travelcompanion.guide.homeState
 import app.travelcompanion.guide.mapsUri
 import app.travelcompanion.guide.sources
+import app.travelcompanion.guide.tickStore
+import app.travelcompanion.guide.toggled
 import app.travelcompanion.phrases.PhrasesScreen
 import app.travelcompanion.phrases.ShowCard
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
+import java.io.IOException
 
 @Serializable
 private data object Home : NavKey
@@ -75,6 +84,12 @@ private data class PlaceDetail(
 @Serializable
 private data class KeyNumbers(
     val cityId: String,
+) : NavKey
+
+@Serializable
+private data class Content(
+    val cityId: String,
+    val section: Section,
 ) : NavKey
 
 @Serializable
@@ -126,6 +141,24 @@ fun TravelApp() {
     val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
 
+    val scope = rememberCoroutineScope()
+    val done by context.tickStore.data.collectAsState(emptySet())
+
+    /** Stamps or unstamps a shot; says so in [snackbar] when it cannot be kept. */
+    fun toggle(
+        key: String,
+        snackbar: SnackbarHostState,
+        failed: String,
+    ) {
+        scope.launch {
+            try {
+                context.tickStore.updateData { it.toggled(key) }
+            } catch (e: IOException) {
+                snackbar.showSnackbar(failed)
+            }
+        }
+    }
+
     SharedTransitionLayout {
         val sharedScope = this
         CompositionLocalProvider(LocalSharedTransition provides sharedScope) {
@@ -153,6 +186,7 @@ fun TravelApp() {
                                 },
                                 onPhrases = { open(Phrases) },
                                 onAbout = { open(About) },
+                                onSection = { section -> cityId?.let { open(Content(it, section)) } },
                             )
                         }
                         entry<Places> { key ->
@@ -182,7 +216,12 @@ fun TravelApp() {
                                     val scope = rememberCoroutineScope()
                                     val clipboard = LocalClipboard.current
                                     val noMaps = stringResource(R.string.no_maps)
+                                    val failed = stringResource(R.string.save_failed)
                                     PlaceScreen(
+                                        tips = city.tips.filter { it.place == place.id },
+                                        shots = city.shots.filter { it.place == place.id },
+                                        done = done,
+                                        onToggleShot = { toggle(it, snackbar, failed) },
                                         cityId = city.id,
                                         place = place,
                                         snackbar = snackbar,
@@ -206,6 +245,46 @@ fun TravelApp() {
                                             }
                                         },
                                     )
+                                }
+                            }
+                        }
+                        entry<Content> { key ->
+                            WithCity(cities, key.cityId, { close(key) }) { city ->
+                                val snackbar = remember { SnackbarHostState() }
+                                val openSource = browser(snackbar)
+                                val back = { close(key) }
+                                when (key.section) {
+                                    Section.Eat -> {
+                                        EatScreen(
+                                            cityName = city.name,
+                                            food = city.food,
+                                            onShow = { open(Show(it.localName, it.name, city.theme)) },
+                                            onOpenSource = openSource,
+                                            onBack = back,
+                                            snackbar = snackbar,
+                                        )
+                                    }
+
+                                    Section.Shoot -> {
+                                        val failed = stringResource(R.string.save_failed)
+                                        ShootScreen(
+                                            city = city,
+                                            done = done,
+                                            onToggle = { toggle(it, snackbar, failed) },
+                                            onOpenPlace = { open(PlaceDetail(city.id, it)) },
+                                            onOpenSource = openSource,
+                                            onBack = back,
+                                            snackbar = snackbar,
+                                        )
+                                    }
+
+                                    Section.Trending -> {
+                                        TrendingScreen(city.name, city.trending, openSource, back, snackbar)
+                                    }
+
+                                    Section.Know -> {
+                                        KnowScreen(city.name, city.tips, openSource, back, snackbar)
+                                    }
                                 }
                             }
                         }

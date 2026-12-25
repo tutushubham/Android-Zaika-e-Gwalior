@@ -150,7 +150,7 @@ Screens for F7 to F9. The idea is a travel journal that fills itself: each day i
 
 ### Navigation
 - With a plan, the start screen is **Today**. Without one it is Home, unchanged, and no Today entry is shown.
-- Today's top bar has "All places" (Home) and "Checklists". Home gains a row of four section buttons above the tiles, a `ButtonGroup`: **Eat**, **Shoot**, **Trending**, **Know**, each for the chosen city, hidden when the city has no entry of that kind.
+- Today's top bar has "All places" (Home) and "Checklists". Home gains up to four section buttons above the tiles, wrapping at large text: **Eat**, **Shoot**, **Trending**, **Know**, each for the chosen city, hidden when the city has no entry of that kind.
 - The floating toolbar is unchanged. Back from any section returns to where it was opened.
 
 ```mermaid
