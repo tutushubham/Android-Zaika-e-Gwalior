@@ -52,6 +52,12 @@ fun sourceSites(sources: List<String>): List<SourceLink> =
         }.distinct()
         .sortedBy { it.site.lowercase() }
 
+/** Everything a city's guide draws on, photo credits included. */
+fun City.sources(): List<String> =
+    places.flatMap { listOfNotNull(it.source, it.imageCredit) } +
+        keyNumbers.map { it.source } +
+        (tips + food + shots + trending).map { it.source }
+
 private val emergencies = setOf("police", "fire", "ambulance")
 
 /** Police, fire and ambulance are shown first, in the data's order. */

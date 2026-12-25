@@ -1,7 +1,7 @@
 # Product
 
 ## Vision
-A pocket travel companion for one city or country at a time: what to see, how to get around, currency conversion, quick translations and an itinerary. The first edition is Vietnam and replaces Gwalior. Success: it is usable on a phone for a real trip by early January 2027, and it can later take more cities as content, without new code.
+A pocket travel companion for one city or country at a time: what to see, how to get around, currency conversion, quick translations and an itinerary. The first edition is Vietnam and replaces Gwalior. Success: it is usable on a phone for a real trip, and it can later take more cities as content, without new code.
 
 ## Scope
 Decided by the owner on 2026-12-14.
@@ -43,11 +43,11 @@ Decided by the owner on 2026-12-24. The first edition is the only app a first-ti
 An itinerary is personal data: it is entered on the phone and never committed to this repository.
 
 ## Users
-The owner and their travel companions, on their first trip to Vietnam: standing in a street, one-handed, often on a weak or no connection, not reading Vietnamese. Later, any traveller from Google Play.
+First-time visitors to Vietnam: standing in a street, one-handed, often on a weak or no connection, not reading Vietnamese. Later, any traveller from Google Play.
 
 ## Smallest useful version
 What must work on the trip, in the order it is built:
-1. The city guide for the four cities (F1) with key numbers (F6), fully offline.
+1. The city guide for the five cities (F1) with key numbers (F6), fully offline.
 2. Currency conversion, VND against the home currency, with the last rate kept (F2).
 3. Short phrases to show a local, from a bundled phrasebook (F3). The phrase helper in the app is the start of this.
 
@@ -80,7 +80,7 @@ Checked on the test phone before departure and by the owner after the trip. The 
 ## Risks
 | Risk | Effect | Answer |
 |---|---|---|
-| About two weeks to the trip | Not everything in phase 2 is ready | Build in the order above; anything unfinished drops from the end |
+| Little time | Not everything in phase 2 is ready | Build in the order above; anything unfinished drops from the end |
 | Text and photos we may not ship | Play rejection or takedown (R2) | Only sources with a recorded licence; a place may ship without a photo |
 | Facts and Vietnamese phrases are wrong | A bad experience in the street | Record source and date; a native speaker checks the phrases |
 | Stale currency rate | Wrong price judgement | Always show the rate's date |

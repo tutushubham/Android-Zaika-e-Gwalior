@@ -23,7 +23,7 @@ City themes change the primary and primary-container roles. A city names one wit
 |---|---|---|---|
 | `jade` | Hanoi, `Flower` (lotus) | 00695C, FFFFFF, 9EF2DF, 00201B | 82D5C3, 003730, 005046, 9EF2DF |
 | `vermilion` | Ho Chi Minh City, `VerySunny` | A8371F, FFFFFF, FFDAD3, 3E0500 | FFB4A4, 640F00, 872008, FFDAD3 |
-| `sea` | Da Nang, `ClamShell` | 00639A, FFFFFF, CEE5FF, 001D32 | 96CCFF, 003353, 004A76, CEE5FF |
+| `sea` | Ha Long, Da Nang, `ClamShell` | 00639A, FFFFFF, CEE5FF, 001D32 | 96CCFF, 003353, 004A76, CEE5FF |
 | `lantern` | Hoi An, `Oval` | 7C5800, FFFFFF, FFDEA6, 271900 | F7BD48, 412D00, 5E4200, FFDEA6 |
 
 Shared neutrals, light / dark: surface FFF8F4 / 17130F, onSurface 1F1B17 / ECE0D9, onSurfaceVariant 4F4539 / D3C4B4, surfaceContainer F7ECE2 / 241F1A, outline 817567 / 9C8F80. Secondary and tertiary follow primary-container and onSurfaceVariant; error roles keep Material's defaults. Every role that a component reads is set, so no baseline purple remains. Text pairs above are at least 6:1.
