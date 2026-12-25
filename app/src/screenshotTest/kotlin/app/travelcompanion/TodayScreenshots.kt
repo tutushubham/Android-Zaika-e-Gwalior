@@ -47,7 +47,7 @@ private val actions = TodayActions({ _, _ -> }, { _, _ -> }, { _, _ -> }, {}, {}
 
 @Composable
 private fun Shown(today: String) =
-    AppTheme { TodayScreen(plan, listOf(city), LocalDate.parse(today), setOf("stop/0/0"), actions) }
+    AppTheme { TodayScreen(plan, listOf(city), LocalDate.parse(today), setOf("stop/0/Train to Sample City"), actions) }
 
 @PreviewTest
 @PhonePreviews
