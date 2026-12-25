@@ -13,6 +13,18 @@ import androidx.navigation3.ui.LocalNavAnimatedContentScope
 /** Set around the navigation; null in previews and tests of one screen, where nothing grows. */
 val LocalSharedTransition = compositionLocalOf<SharedTransitionScope?> { null }
 
+/** The [grows] key of a category: its tile and its list's top bar. */
+fun categoryKey(
+    cityId: String,
+    categoryId: String,
+) = "category/$cityId/$categoryId"
+
+/** The [grows] key of a place: its row's picture and its header. */
+fun placeKey(
+    cityId: String,
+    placeId: String,
+) = "place/$cityId/$placeId"
+
 /**
  * What carries the same [key] on two screens grows from one into the other, and back again.
  * With the phone's animations off the screens simply change.

@@ -1,6 +1,7 @@
 package app.travelcompanion.phrases
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -77,8 +78,7 @@ fun PhrasesScreen(
                 }
             }
             item(key = "helper") {
-                androidx.compose.foundation.layout
-                    .Box(Modifier.padding(top = 24.dp)) { helper() }
+                Box(Modifier.padding(top = 24.dp)) { helper() }
             }
         }
     }

@@ -2,7 +2,6 @@ package app.travelcompanion.guide
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -44,8 +43,7 @@ fun KeyNumbersScreen(
     AppScreen(stringResource(R.string.key_numbers), onBack, snackbar) { insets ->
         LazyColumn(
             Modifier.fillMaxSize().padding(top = insets.calculateTopPadding()),
-            contentPadding =
-                PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = insets.calculateBottomPadding() + 16.dp),
+            contentPadding = listPadding(insets),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             items(numbers.sortedByDescending { it.isEmergency() }) { entry -> NumberCard(entry, onDial) }
@@ -74,10 +72,7 @@ private fun NumberCard(
         modifier =
             Modifier.fillMaxWidth().semantics {
                 role = Role.Button
-                onClick(label) {
-                    onDial(entry.number)
-                    true
-                }
+                onClick(label, action = null)
             },
     ) {
         Row(

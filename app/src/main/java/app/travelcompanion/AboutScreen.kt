@@ -21,11 +21,11 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import app.travelcompanion.currency.RATES_SITE
 import app.travelcompanion.guide.AppScreen
 import app.travelcompanion.guide.SourceLink
+import app.travelcompanion.guide.listPadding
 import app.travelcompanion.guide.sourceSites
-
-private const val RATES_URL = "https://www.exchangerate-api.com"
 
 /** [sources] are the text sources and photo credits of the guides that opened. */
 @Composable
@@ -42,14 +42,14 @@ fun AboutScreen(
                 .fillMaxSize()
                 .padding(top = insets.calculateTopPadding())
                 .verticalScroll(rememberScrollState())
-                .padding(start = 16.dp, end = 16.dp, bottom = insets.calculateBottomPadding() + 16.dp),
+                .padding(listPadding(insets, top = 0.dp)),
             verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
         ) {
             Group { Text(stringResource(R.string.about_version, version)) }
             Section(stringResource(R.string.about_privacy_title))
             Group { Text(stringResource(R.string.about_privacy)) }
             Section(stringResource(R.string.about_rates_title))
-            LinkRow(SourceLink(stringResource(R.string.about_rates), RATES_URL), 0, 1, null, onOpenLink)
+            LinkRow(SourceLink(stringResource(R.string.about_rates), RATES_SITE), 0, 1, null, onOpenLink)
             Section(stringResource(R.string.about_sources_title))
             // Credits that are not web addresses follow the linked sites in one block.
             val (sites, credits) = sourceSites(sources).partition { it.url != null }
@@ -85,13 +85,7 @@ private fun LinkRow(
         onClick = { onOpenLink(url) },
         shapes = ListItemDefaults.segmentedShapes(index, count),
         colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-        modifier =
-            Modifier.semantics {
-                onClick(label) {
-                    onOpenLink(url)
-                    true
-                }
-            },
+        modifier = Modifier.semantics { onClick(label, action = null) },
         supportingContent = notice?.let { { Text(it) } },
         content = { Text(link.site, style = MaterialTheme.typography.titleMediumEmphasized) },
     )
