@@ -1,6 +1,7 @@
 package app.travelcompanion.currency
 
-import androidx.compose.foundation.layout.padding
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -15,11 +16,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import app.travelcompanion.R
-import app.travelcompanion.RATES_URL
 import app.travelcompanion.guide.AppScreen
 import app.travelcompanion.guide.Loading
-import app.travelcompanion.linkOpener
+import app.travelcompanion.tryStart
 import kotlinx.coroutines.launch
+
+private const val ATTRIBUTION_URL = "https://www.exchangerate-api.com"
 
 private fun nowEpochSeconds() = System.currentTimeMillis() / 1000
 
@@ -38,7 +40,7 @@ fun CurrencyRoute(
     var failed by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
-    val openLink = linkOpener(snackbar)
+    val noBrowser = stringResource(R.string.currency_no_browser)
 
     LaunchedEffect(base) {
         failed = !repository.refreshIfDue(base, nowEpochSeconds())
@@ -47,7 +49,7 @@ fun CurrencyRoute(
 
     val stored = data
     if (stored == null) {
-        AppScreen(stringResource(R.string.tool_currency), onBack) { Loading(Modifier.padding(it)) }
+        AppScreen(stringResource(R.string.tool_currency), onBack) { Loading() }
         return
     }
     CurrencyScreen(
@@ -64,6 +66,10 @@ fun CurrencyRoute(
                 refreshing = false
             }
         },
-        onAttribution = { openLink(RATES_URL) },
+        onAttribution = {
+            if (!context.tryStart(Intent(Intent.ACTION_VIEW, Uri.parse(ATTRIBUTION_URL)))) {
+                scope.launch { snackbar.showSnackbar(noBrowser) }
+            }
+        },
     )
 }

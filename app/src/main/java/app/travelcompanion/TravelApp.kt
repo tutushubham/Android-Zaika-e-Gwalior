@@ -1,5 +1,6 @@
 package app.travelcompanion
 
+import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.Context
 import android.content.Intent
@@ -172,13 +173,18 @@ fun TravelApp() {
                                     val scope = rememberCoroutineScope()
                                     val clipboard = LocalClipboard.current
                                     val noMaps = stringResource(R.string.no_maps)
+                                    val noBrowser = stringResource(R.string.currency_no_browser)
                                     PlaceScreen(
                                         cityId = city.id,
                                         place = place,
                                         snackbar = snackbar,
                                         onBack = back,
                                         onShowDriver = { backStack.add(Show(it, place.name, city.theme)) },
-                                        onOpenSource = linkOpener(snackbar),
+                                        onOpenSource = { url ->
+                                            if (!context.tryStart(Intent(Intent.ACTION_VIEW, Uri.parse(url)))) {
+                                                scope.launch { snackbar.showSnackbar(noBrowser) }
+                                            }
+                                        },
                                         onOpenMaps = {
                                             val geo = mapsUri(place, city.name, Uri::encode)
                                             if (!context.tryStart(Intent(Intent.ACTION_VIEW, Uri.parse(geo)))) {
@@ -230,9 +236,15 @@ fun TravelApp() {
                         }
                         entry<About> {
                             val snackbar = remember { SnackbarHostState() }
+                            val scope = rememberCoroutineScope()
+                            val noBrowser = stringResource(R.string.currency_no_browser)
                             AboutScreen(
                                 snackbar = snackbar,
-                                onOpenLink = linkOpener(snackbar),
+                                onOpenLink = { url ->
+                                    if (!context.tryStart(Intent(Intent.ACTION_VIEW, Uri.parse(url)))) {
+                                        scope.launch { snackbar.showSnackbar(noBrowser) }
+                                    }
+                                },
                                 version =
                                     remember {
                                         context.packageManager
@@ -285,3 +297,12 @@ private fun assetCities(context: Context) =
                 .use { it.readText() }
         },
     )
+
+/** False when no app on the device takes the intent. */
+internal fun Context.tryStart(intent: Intent): Boolean =
+    try {
+        startActivity(intent)
+        true
+    } catch (e: ActivityNotFoundException) {
+        false
+    }
