@@ -55,14 +55,19 @@ fun photoModel(
     image: String?,
 ): String? = image?.let { "file:///android_asset/cities/$cityId/$it" }
 
-/** The `geo:` address of a place: its pin when the coordinates are known, else a search for it. */
+/**
+ * The `geo:` address of a place: its pin when the coordinates are known, else a search for it by
+ * its local name, which maps know best. Round brackets mark a label in `geo:`, so a name drops its own.
+ */
 fun mapsUri(
     place: Place,
     cityName: String,
     encode: (String) -> String,
-): String =
+): String {
+    val name = place.name.substringBefore(" (")
     if (place.lat != null && place.lon != null) {
-        "geo:${place.lat},${place.lon}?q=${place.lat},${place.lon}(${encode(place.name)})"
-    } else {
-        "geo:0,0?q=${encode(listOf(place.name, place.address, cityName).filter { it.isNotBlank() }.joinToString())}"
+        return "geo:${place.lat},${place.lon}?q=${place.lat},${place.lon}(${encode(name)})"
     }
+    val search = listOf(place.localName.ifBlank { name }, place.address, cityName).filter { it.isNotBlank() }
+    return "geo:0,0?q=${encode(search.joinToString())}"
+}

@@ -48,6 +48,7 @@ import app.travelcompanion.guide.Unavailable
 import app.travelcompanion.guide.city
 import app.travelcompanion.guide.homeState
 import app.travelcompanion.guide.mapsUri
+import app.travelcompanion.guide.sources
 import app.travelcompanion.phrases.PhrasesScreen
 import app.travelcompanion.phrases.ShowCard
 import kotlinx.coroutines.Dispatchers
@@ -251,7 +252,7 @@ fun TravelApp() {
                                             .versionName
                                             .orEmpty()
                                     },
-                                sources = sources(cities.orEmpty()),
+                                sources = cities.orEmpty().filterIsInstance<LoadedCity.Ready>().flatMap { it.city.sources() },
                                 onBack = back,
                             )
                         }
@@ -280,13 +281,6 @@ private fun WithCity(
 private fun Missing(onBack: () -> Unit) {
     AppScreen(stringResource(R.string.app_name), onBack) { Unavailable(Modifier.padding(it)) }
 }
-
-private fun sources(cities: List<LoadedCity>): List<String> =
-    cities
-        .filterIsInstance<LoadedCity.Ready>()
-        .flatMap { loaded ->
-            loaded.city.places.flatMap { listOfNotNull(it.source, it.imageCredit) } + loaded.city.keyNumbers.map { it.source }
-        }.distinct()
 
 private fun assetCities(context: Context) =
     CityStore(

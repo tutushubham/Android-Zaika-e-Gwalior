@@ -67,4 +67,22 @@ class PlaceInfoTest {
         assertEquals("58 Street", place.copy(address = "58 Street").forDriver())
         assertEquals("Chùa\n58 Street", place.copy(localName = "Chùa", address = "58 Street").forDriver())
     }
+
+    @Test
+    fun aCitysSourcesIncludeItsTripContentAndPhotoCredits() {
+        val city =
+            City(
+                id = "x",
+                name = "X",
+                currency = "VND",
+                categories = emptyList(),
+                places = listOf(place.copy(source = "place", imageCredit = "photo")),
+                keyNumbers = listOf(KeyNumber("Police", "1", "number")),
+                tips = listOf(Tip("t", "pack", "Text", source = "tip")),
+                food = listOf(Food("f", "Pho", "A", "C", "P", "O", source = "food")),
+                shots = listOf(Shot("s", "T", "L", "F", "R", source = "shot")),
+                trending = listOf(Trend("n", "N", "A", "S", source = "trend")),
+            )
+        assertEquals(listOf("place", "photo", "number", "tip", "food", "shot", "trend"), city.sources())
+    }
 }

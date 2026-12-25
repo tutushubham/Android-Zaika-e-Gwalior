@@ -51,4 +51,12 @@ class GuideStateTest {
         assertEquals("geo:21.0,105.8?q=21.0,105.8(Old Fort)", mapsUri(place.copy(lat = 21.0, lon = 105.8), "Hanoi") { it })
         assertEquals("geo:0,0?q=Old Fort, 1 Road, Hanoi", mapsUri(place, "Hanoi") { it })
     }
+
+    @Test
+    fun mapsSearchesByLocalNameAndLeavesBracketsOut() {
+        val trip = place.copy(name = "Tunnels (day trip)", address = "")
+        assertEquals("geo:0,0?q=Tunnels, Hanoi", mapsUri(trip, "Hanoi") { it })
+        assertEquals("geo:0,0?q=Địa đạo, Hanoi", mapsUri(trip.copy(localName = "Địa đạo"), "Hanoi") { it })
+        assertEquals("geo:1.0,2.0?q=1.0,2.0(Tunnels)", mapsUri(trip.copy(lat = 1.0, lon = 2.0), "Hanoi") { it })
+    }
 }
