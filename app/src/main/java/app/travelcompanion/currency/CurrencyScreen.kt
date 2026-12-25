@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -262,15 +263,7 @@ private fun CurrencyCode(
             OutlinedButton(
                 onClick = onChooser,
                 enabled = enabled,
-                modifier =
-                    Modifier.heightIn(min = 48.dp).semantics {
-                        if (enabled) {
-                            onClick(label) {
-                                onChooser()
-                                true
-                            }
-                        }
-                    },
+                modifier = Modifier.heightIn(min = 48.dp).semantics { if (enabled) onClick(label, action = null) },
             ) { Text(code, style = MaterialTheme.typography.titleLargeEmphasized) }
         }
     }
@@ -404,7 +397,7 @@ private fun Keypad(
 }
 
 @Composable
-private fun KeyRow(content: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit) {
+private fun KeyRow(content: @Composable RowScope.() -> Unit) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), content = content)
 }
 

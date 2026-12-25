@@ -39,10 +39,7 @@ fun PhraseRow(
         modifier =
             modifier.semantics {
                 text = spoken
-                onClick(label) {
-                    onShow(phrase)
-                    true
-                }
+                onClick(label, action = null)
             },
         content = {
             Column(Modifier.clearAndSetSemantics {}) {

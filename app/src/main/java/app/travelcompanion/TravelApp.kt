@@ -34,6 +34,7 @@ import androidx.navigation3.ui.NavDisplay
 import app.travelcompanion.currency.CurrencyRoute
 import app.travelcompanion.design.CityTheme
 import app.travelcompanion.design.LocalSharedTransition
+import app.travelcompanion.design.categoryKey
 import app.travelcompanion.guide.AppScreen
 import app.travelcompanion.guide.City
 import app.travelcompanion.guide.CityStore
@@ -101,18 +102,25 @@ private const val CHOSEN_CITY = "city"
 /** What the converter starts from while no city is open: the currency of Vietnam, the first edition. */
 private const val DEFAULT_BASE = "VND"
 
+/**
+ * The cities once read. They are part of the app and do not change, and having them at once
+ * after a rotation keeps the scroll position.
+ */
+private var readCities: List<LoadedCity>? = null
+
 /** The screens and the way between them: categories, list, place. */
 @Composable
 fun TravelApp() {
     val context = LocalContext.current
-    val cities by produceState<List<LoadedCity>?>(null) {
-        value = withContext(Dispatchers.IO) { assetCities(context).load() }
+    val cities by produceState(readCities) {
+        value = value ?: withContext(Dispatchers.IO) { assetCities(context).load() }.also { readCities = it }
     }
     val choices = remember { context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE) }
     var selectedCity by rememberSaveable { mutableStateOf(choices.getString(CHOSEN_CITY, null)) }
     val backStack = rememberNavBackStack(Home)
-    // A second tap while a screen is animating out must not empty the stack.
-    val back: () -> Unit = { if (backStack.size > 1) backStack.removeAt(backStack.lastIndex) }
+    // A second tap while a screen is animating must neither open a screen twice nor close the one below.
+    val open: (NavKey) -> Unit = { if (backStack.last() != it) backStack.add(it) }
+    val close: (NavKey) -> Unit = { if (backStack.last() == it) backStack.removeAt(backStack.lastIndex) }
 
     // The show card springs in; read here because the metadata is built outside composition.
     val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
@@ -124,7 +132,8 @@ fun TravelApp() {
             NavDisplay(
                 backStack = backStack,
                 sharedTransitionScope = sharedScope,
-                onBack = back,
+                // Two Backs before the next frame must not empty the stack.
+                onBack = { if (backStack.size > 1) backStack.removeAt(backStack.lastIndex) },
                 entryProvider =
                     entryProvider {
                         entry<Home> {
@@ -136,18 +145,18 @@ fun TravelApp() {
                                     selectedCity = it
                                     choices.edit().putString(CHOSEN_CITY, it).apply()
                                 },
-                                onCategory = { category -> cityId?.let { backStack.add(Places(it, category)) } },
-                                onKeyNumbers = { cityId?.let { backStack.add(KeyNumbers(it)) } },
+                                onCategory = { category -> cityId?.let { open(Places(it, category)) } },
+                                onKeyNumbers = { cityId?.let { open(KeyNumbers(it)) } },
                                 onCurrency = {
                                     val base = (state as? HomeState.Guide)?.city?.currency ?: DEFAULT_BASE
-                                    backStack.add(Currency(base))
+                                    open(Currency(base))
                                 },
-                                onPhrases = { backStack.add(Phrases) },
-                                onAbout = { backStack.add(About) },
+                                onPhrases = { open(Phrases) },
+                                onAbout = { open(About) },
                             )
                         }
                         entry<Places> { key ->
-                            WithCity(cities, key.cityId, back) { city ->
+                            WithCity(cities, key.cityId, { close(key) }) { city ->
                                 PlaceListScreen(
                                     title =
                                         city.categories
@@ -156,35 +165,30 @@ fun TravelApp() {
                                             .orEmpty(),
                                     cityId = city.id,
                                     cityName = city.name,
-                                    headerKey = "category/${city.id}/${key.categoryId}",
+                                    headerKey = categoryKey(city.id, key.categoryId),
                                     places = city.places.filter { it.category == key.categoryId },
-                                    onPlace = { backStack.add(PlaceDetail(city.id, it)) },
-                                    onBack = back,
+                                    onPlace = { open(PlaceDetail(city.id, it)) },
+                                    onBack = { close(key) },
                                 )
                             }
                         }
                         entry<PlaceDetail> { key ->
-                            WithCity(cities, key.cityId, back) { city ->
+                            WithCity(cities, key.cityId, { close(key) }) { city ->
                                 val place = city.places.find { it.id == key.placeId }
                                 if (place == null) {
-                                    Missing(back)
+                                    Missing { close(key) }
                                 } else {
                                     val snackbar = remember { SnackbarHostState() }
                                     val scope = rememberCoroutineScope()
                                     val clipboard = LocalClipboard.current
                                     val noMaps = stringResource(R.string.no_maps)
-                                    val noBrowser = stringResource(R.string.currency_no_browser)
                                     PlaceScreen(
                                         cityId = city.id,
                                         place = place,
                                         snackbar = snackbar,
-                                        onBack = back,
-                                        onShowDriver = { backStack.add(Show(it, place.name, city.theme)) },
-                                        onOpenSource = { url ->
-                                            if (!context.tryStart(Intent(Intent.ACTION_VIEW, Uri.parse(url)))) {
-                                                scope.launch { snackbar.showSnackbar(noBrowser) }
-                                            }
-                                        },
+                                        onBack = { close(key) },
+                                        onShowDriver = { open(Show(it, place.name, city.theme)) },
+                                        onOpenSource = browser(snackbar),
                                         onOpenMaps = {
                                             val geo = mapsUri(place, city.name, Uri::encode)
                                             if (!context.tryStart(Intent(Intent.ACTION_VIEW, Uri.parse(geo)))) {
@@ -206,14 +210,14 @@ fun TravelApp() {
                             }
                         }
                         entry<KeyNumbers> { key ->
-                            WithCity(cities, key.cityId, back) { city ->
+                            WithCity(cities, key.cityId, { close(key) }) { city ->
                                 val snackbar = remember { SnackbarHostState() }
                                 val scope = rememberCoroutineScope()
                                 val noDialler = stringResource(R.string.no_dialler)
                                 KeyNumbersScreen(
                                     numbers = city.keyNumbers,
                                     snackbar = snackbar,
-                                    onBack = back,
+                                    onBack = { close(key) },
                                     onDial = { number ->
                                         val dial = Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", number, null))
                                         if (!context.tryStart(dial)) scope.launch { snackbar.showSnackbar(noDialler) }
@@ -221,9 +225,9 @@ fun TravelApp() {
                                 )
                             }
                         }
-                        entry<Currency> { key -> CurrencyRoute(base = key.base, onBack = back) }
-                        entry<Phrases> {
-                            PhrasesScreen(onBack = back, onShow = { backStack.add(Show(it.vietnamese, it.english)) })
+                        entry<Currency> { key -> CurrencyRoute(base = key.base, onBack = { close(key) }) }
+                        entry<Phrases> { key ->
+                            PhrasesScreen(onBack = { close(key) }, onShow = { open(Show(it.vietnamese, it.english)) })
                         }
                         entry<Show>(
                             metadata =
@@ -232,19 +236,13 @@ fun TravelApp() {
                                         ExitTransition.KeepUntilTransitionsFinished
                                 },
                         ) { key ->
-                            AppTheme(CityTheme.of(key.theme)) { ShowCard(key.vietnamese, key.english, onClose = back) }
+                            AppTheme(CityTheme.of(key.theme)) { ShowCard(key.vietnamese, key.english, onClose = { close(key) }) }
                         }
-                        entry<About> {
+                        entry<About> { key ->
                             val snackbar = remember { SnackbarHostState() }
-                            val scope = rememberCoroutineScope()
-                            val noBrowser = stringResource(R.string.currency_no_browser)
                             AboutScreen(
                                 snackbar = snackbar,
-                                onOpenLink = { url ->
-                                    if (!context.tryStart(Intent(Intent.ACTION_VIEW, Uri.parse(url)))) {
-                                        scope.launch { snackbar.showSnackbar(noBrowser) }
-                                    }
-                                },
+                                onOpenLink = browser(snackbar),
                                 version =
                                     remember {
                                         context.packageManager
@@ -253,7 +251,7 @@ fun TravelApp() {
                                             .orEmpty()
                                     },
                                 sources = cities.orEmpty().filterIsInstance<LoadedCity.Ready>().flatMap { it.city.sources() },
-                                onBack = back,
+                                onBack = { close(key) },
                             )
                         }
                     },
@@ -306,3 +304,14 @@ internal fun Context.tryStart(intent: Intent): Boolean =
     } catch (e: ActivityNotFoundException) {
         false
     }
+
+/** Opens an address in the browser, or says in [snackbar] that there is none. */
+@Composable
+internal fun browser(snackbar: SnackbarHostState): (String) -> Unit {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val none = stringResource(R.string.no_browser)
+    return { url ->
+        if (!context.tryStart(Intent(Intent.ACTION_VIEW, Uri.parse(url)))) scope.launch { snackbar.showSnackbar(none) }
+    }
+}
