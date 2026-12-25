@@ -167,7 +167,7 @@ flowchart LR
 ### Today
 The sample below uses a made-up plan.
 ```
-Day 2                         (All places) (Checklists)
+<- Day 2
 Wed 14 Apr · Da Nang
 ( 1 )(*2*)( 3 )( 4 )                  day strip
 | 1  Train to Da Nang                  stops, a timeline
@@ -177,24 +177,25 @@ Wed 14 Apr · Da Nang
 [ Capture ]        2 of 7  ~~~~~~----      See all >
 [ Watch out ]      sea is rough in winter
 ```
-- The header takes the day's city theme and shape; changing day cross-fades it, as the city switcher does.
-- **Day strip:** `ToggleButton`s, today marked with a dot and the word "Today" for TalkBack; any day can be opened. The strip scrolls to the selected day.
-- **Stops:** the plan's order. A stop with a place opens it; plain text (a flight) does not. A round check marks it done, with a haptic tick; done stops dim and keep their text.
+- The screen takes the day's city theme.
+- **Day strip:** `ToggleButton`s, today marked with a dot and the word "Today" for TalkBack; any day can be opened. The strip wraps, so no day is off screen.
+- **Stops:** the plan's order. A stop with a place opens it; plain text (a flight) does not. A check marks it done, with a haptic tick; done stops are struck through.
 - **Wear and pack:** the day's own line from the plan, then the city's `pack` tips. Items are not ticked here.
 - **Eat today:** the plan's note of meals already covered ("Breakfast and lunch are covered"), then up to three dishes of the day's cities.
 - **Capture:** shots of the day's places, with a wavy progress bar of those ticked; up to three shown.
-- **Watch out:** `scam`, `dress`, `safety` and `hours` tips of the day's places and cities, place ones first, at most four, then "All tips".
+- **Watch out:** `scam`, `dress`, `safety` and `hours` tips of the day's places and cities, place ones first, at most four, then "See all".
 - A card with nothing to show is absent, never empty.
 
 | State | What shows |
 |---|---|
-| Before the first day | "<n> days to go", the checklist progress ring, "Open checklists", and the day strip to preview any day |
+| Before the first day | "<n> days to go" and the day strip to preview any day |
 | During | As above; the app opens on the phone's current date |
 | After the last day | "Trip done", the count of shots captured, "All places" |
+| No plan | The app opens on Home; About loads a plan file (at most 64 KB) or removes it. A file that is not a plan keeps the plan already there |
 | Plan unreadable | Home, with a snackbar "Your day plan could not be read." |
 | A stop names a missing place | The stop shows its id as text; the rest works |
 
-TalkBack: the day and date are one heading; the strip announces "Day 2, Wednesday 14 April, selected"; each card title is a heading; a stop reads "Stop 2 of 4, Cham Museum, not done", with the check as a custom action.
+TalkBack: the strip announces "Day 2" or "Day 2, today" and whether it is selected; each card title is a heading; a stop's check reads "Stop 2 of 4, Cham Museum, done".
 
 ### Eat
 Top bar "Eat in <city>". A search field, then `SegmentedListItem` rows: English name, Vietnamese name marked `vi-VN`, then the price (too long for the end of a row). A row expands in place: about, **In it** (`contains`), **Order** (`order`), source and date, and "Show to the waiter", which opens the show card with the Vietnamese name.

@@ -5,6 +5,8 @@ import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.fadeIn
@@ -15,6 +17,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -48,8 +51,12 @@ import app.travelcompanion.guide.LoadedCity
 import app.travelcompanion.guide.Loading
 import app.travelcompanion.guide.PlaceListScreen
 import app.travelcompanion.guide.PlaceScreen
+import app.travelcompanion.guide.PlanState
+import app.travelcompanion.guide.PlanStore
 import app.travelcompanion.guide.Section
 import app.travelcompanion.guide.ShootScreen
+import app.travelcompanion.guide.TodayActions
+import app.travelcompanion.guide.TodayScreen
 import app.travelcompanion.guide.TrendingScreen
 import app.travelcompanion.guide.Unavailable
 import app.travelcompanion.guide.city
@@ -66,10 +73,16 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
+import java.io.File
 import java.io.IOException
+import java.io.InputStream
+import java.time.LocalDate
 
 @Serializable
 private data object Home : NavKey
+
+@Serializable
+private data object Today : NavKey
 
 @Serializable
 private data class Places(
@@ -114,6 +127,7 @@ private data class Show(
 ) : NavKey
 
 private const val PREFERENCES = "choices"
+private const val MAX_PLAN_BYTES = 64 * 1024
 private const val CHOSEN_CITY = "city"
 
 /** What the converter starts from while no city is open: the currency of Vietnam, the first edition. */
@@ -172,6 +186,22 @@ fun TravelApp() {
         }
     }
 
+    val planStore = remember { PlanStore(File(context.filesDir, "plan.json")) }
+    var planState by remember { mutableStateOf<PlanState?>(null) }
+    LaunchedEffect(Unit) { planState = withContext(Dispatchers.IO) { planStore.read() } }
+    val plan = (planState as? PlanState.Ready)?.plan
+    // With a plan the app starts on Today, once: Back from there stays on Home.
+    var startedOnToday by rememberSaveable { mutableStateOf(false) }
+    // Decided once, when both are first read: a plan loaded later must not pull the screen away.
+    LaunchedEffect(planState == null, cities == null) {
+        if (!startedOnToday && planState != null && cities != null) {
+            startedOnToday = true
+            if (plan != null) open(Today)
+        }
+    }
+    val planBad = stringResource(R.string.plan_bad)
+    val planLoaded = stringResource(R.string.plan_loaded)
+
     SharedTransitionLayout {
         val sharedScope = this
         CompositionLocalProvider(LocalSharedTransition provides sharedScope) {
@@ -185,7 +215,13 @@ fun TravelApp() {
                         entry<Home> {
                             val state = homeState(cities, selectedCity)
                             val cityId = (state as? HomeState.Guide)?.city?.id
+                            val snackbar = remember { SnackbarHostState() }
+                            LaunchedEffect(planState) {
+                                if (planState == PlanState.Broken) snackbar.showSnackbar(planBad)
+                            }
                             HomeScreen(
+                                snackbar = snackbar,
+                                onToday = plan?.let { { open(Today) } },
                                 state = state,
                                 onCity = {
                                     selectedCity = it
@@ -201,6 +237,30 @@ fun TravelApp() {
                                 onAbout = { open(About) },
                                 onSection = { section -> cityId?.let { open(Content(it, section)) } },
                             )
+                        }
+                        entry<Today> { key ->
+                            val ready = cities?.filterIsInstance<LoadedCity.Ready>()?.map { it.city }
+                            if (plan == null || ready == null) {
+                                Missing { close(key) }
+                            } else {
+                                val snackbar = remember { SnackbarHostState() }
+                                val failed = stringResource(R.string.save_failed)
+                                TodayScreen(
+                                    plan = plan,
+                                    cities = ready,
+                                    today = LocalDate.now(),
+                                    done = done,
+                                    actions =
+                                        TodayActions(
+                                            onStamp = { tick, ticked -> stamp(tick, ticked, snackbar, failed) },
+                                            onPlace = { city, place -> open(PlaceDetail(city, place)) },
+                                            onSection = { city, section -> open(Content(city, section)) },
+                                            onOpenSource = browser(snackbar),
+                                            onAllPlaces = { close(key) },
+                                        ),
+                                    snackbar = snackbar,
+                                )
+                            }
                         }
                         entry<Places> { key ->
                             WithCity(cities, key.cityId, { close(key) }) { city ->
@@ -332,7 +392,22 @@ fun TravelApp() {
                         }
                         entry<About> { key ->
                             val snackbar = remember { SnackbarHostState() }
+                            val picker =
+                                rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+                                    if (uri == null) return@rememberLauncherForActivityResult
+                                    scope.launch {
+                                        val saved = withContext(Dispatchers.IO) { context.readText(uri)?.let(planStore::save) == true }
+                                        if (saved) planState = withContext(Dispatchers.IO) { planStore.read() }
+                                        snackbar.showSnackbar(if (saved) planLoaded else planBad)
+                                    }
+                                }
                             AboutScreen(
+                                hasPlan = plan != null,
+                                onLoadPlan = { picker.launch(arrayOf("*/*")) },
+                                onRemovePlan = {
+                                    planStore.remove()
+                                    planState = PlanState.None
+                                },
                                 snackbar = snackbar,
                                 onOpenLink = browser(snackbar),
                                 version =
@@ -387,6 +462,30 @@ private fun assetCities(context: Context) =
                 .use { it.readText() }
         },
     )
+
+/** The text of a picked file, or null when it cannot be read or is far too large to be a plan. */
+private fun Context.readText(uri: Uri): String? =
+    try {
+        contentResolver.openInputStream(uri)?.use { stream ->
+            val bytes = stream.readNBytesUpTo(MAX_PLAN_BYTES + 1)
+            bytes.takeIf { it.size <= MAX_PLAN_BYTES }?.decodeToString()
+        }
+    } catch (e: IOException) {
+        null
+    } catch (e: SecurityException) {
+        null
+    }
+
+private fun InputStream.readNBytesUpTo(limit: Int): ByteArray {
+    val buffer = ByteArray(limit)
+    var total = 0
+    while (total < limit) {
+        val read = read(buffer, total, limit - total)
+        if (read < 0) break
+        total += read
+    }
+    return buffer.copyOf(total)
+}
 
 /** False when no app on the device takes the intent. */
 internal fun Context.tryStart(intent: Intent): Boolean =
