@@ -1,6 +1,7 @@
 package app.travelcompanion
 
 import android.content.pm.ActivityInfo
+import android.content.res.Configuration
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -47,6 +48,7 @@ class GuideTest {
     fun homeKeepsItsPlaceWhenTheActivityIsRecreated() {
         // Landscape, so the tiles are taller than the screen whatever its size.
         composeRule.activityRule.scenario.onActivity { it.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE }
+        composeRule.waitUntil(10_000) { composeRule.activity.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE }
         composeRule.waitUntilExactlyOneExists(hasText("Key numbers"), 10_000)
         composeRule.onNode(hasScrollToIndexAction()).performScrollToIndex(2)
         val before = scrolledBy()

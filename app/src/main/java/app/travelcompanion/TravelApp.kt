@@ -131,7 +131,8 @@ fun TravelApp() {
             NavDisplay(
                 backStack = backStack,
                 sharedTransitionScope = sharedScope,
-                onBack = { backStack.removeAt(backStack.lastIndex) },
+                // Two Backs before the next frame must not empty the stack.
+                onBack = { if (backStack.size > 1) backStack.removeAt(backStack.lastIndex) },
                 entryProvider =
                     entryProvider {
                         entry<Home> {
