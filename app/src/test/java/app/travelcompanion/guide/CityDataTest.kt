@@ -133,7 +133,7 @@ class CityDataTest {
     }
 
     @Test
-    fun everySightHasTwoShotsAndNoEntryCitesThisProject() {
+    fun everySightHasTwoShotsAndNoSourceIsThisProject() {
         val cities = storeAt(File("src/main/assets")).load().filterIsInstance<LoadedCity.Ready>().map { it.city }
         val withoutShots =
             cities.flatMap { city ->
@@ -142,8 +142,8 @@ class CityDataTest {
                     .map { "${city.id}/${it.id}" }
             }
         assertEquals(emptyList<String>(), withoutShots)
-        val entries = cities.flatMap { city -> (city.tips + city.food + city.shots + city.trending).map { "${city.id}/${it.id}" to it.source } }
-        assertEquals(emptyList<String>(), entries.filter { "tutushubham" in it.second }.map { it.first })
+        val ownSources = cities.flatMap { it.sources() }.filter { "tutushubham" in it }
+        assertEquals(emptyList<String>(), ownSources)
     }
 
     @Test
