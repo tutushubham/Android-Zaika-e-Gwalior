@@ -13,6 +13,7 @@ import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -35,6 +36,9 @@ fun AboutScreen(
     onOpenLink: (String) -> Unit,
     onBack: () -> Unit,
     snackbar: SnackbarHostState = remember { SnackbarHostState() },
+    hasPlan: Boolean = false,
+    onLoadPlan: () -> Unit = {},
+    onRemovePlan: () -> Unit = {},
 ) {
     AppScreen(stringResource(R.string.about), onBack, snackbar) { insets ->
         Column(
@@ -46,6 +50,12 @@ fun AboutScreen(
             verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
         ) {
             Group { Text(stringResource(R.string.about_version, version)) }
+            Section(stringResource(R.string.plan_title))
+            Group {
+                Text(stringResource(R.string.plan_about))
+                TextButton(onClick = onLoadPlan) { Text(stringResource(R.string.plan_load)) }
+                if (hasPlan) TextButton(onClick = onRemovePlan) { Text(stringResource(R.string.plan_remove)) }
+            }
             Section(stringResource(R.string.about_privacy_title))
             Group { Text(stringResource(R.string.about_privacy)) }
             Section(stringResource(R.string.about_rates_title))

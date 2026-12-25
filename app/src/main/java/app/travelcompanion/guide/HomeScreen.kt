@@ -35,11 +35,14 @@ import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.ToggleButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -84,10 +87,13 @@ fun HomeScreen(
     onPhrases: () -> Unit,
     onAbout: () -> Unit,
     onSection: (Section) -> Unit = {},
+    onToday: (() -> Unit)? = null,
+    snackbar: SnackbarHostState = remember { SnackbarHostState() },
 ) {
     val theme = CityTheme.of((state as? HomeState.Guide)?.city?.theme)
     AppTheme(theme) {
         Scaffold(
+            snackbarHost = { SnackbarHost(snackbar) },
             bottomBar = {
                 Tools(
                     onKeyNumbers = onKeyNumbers.takeIf { state is HomeState.Guide },
@@ -119,8 +125,8 @@ fun HomeScreen(
 
                     is HomeState.Guide -> {
                         val sections = state.city.sections()
-                        if (sections.isNotEmpty()) {
-                            item(key = "sections", span = { GridItemSpan(maxLineSpan) }) { Sections(sections, onSection) }
+                        if (sections.isNotEmpty() || onToday != null) {
+                            item(key = "sections", span = { GridItemSpan(maxLineSpan) }) { Sections(sections, onSection, onToday) }
                         }
                         itemsIndexed(
                             state.categories,
@@ -192,8 +198,12 @@ private fun Header(
 private fun Sections(
     sections: List<Section>,
     onSection: (Section) -> Unit,
+    onToday: (() -> Unit)?,
 ) {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        onToday?.let {
+            Button(onClick = it, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.today)) }
+        }
         sections.forEach { section ->
             val label =
                 when (section) {

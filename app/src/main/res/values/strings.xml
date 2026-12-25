@@ -123,4 +123,29 @@
     <string name="good_to_know">Good to know</string>
     <string name="capture_here">Capture here</string>
     <string name="save_failed">Could not save. Try again.</string>
+    <string name="day_number">Day %1$d</string>
+    <string name="day_today">Day %1$d, today</string>
+    <string name="all_places">All places</string>
+    <string name="today">Today</string>
+    <string name="wear_and_pack">Wear and pack</string>
+    <string name="eat_today">Eat today</string>
+    <string name="capture_today">Capture</string>
+    <string name="watch_out">Watch out</string>
+    <string name="see_all">See all</string>
+    <string name="trip_done">Trip done</string>
+    <string name="stop_spoken">Stop %1$d of %2$d, %3$s</string>
+    <string name="plan_title">Day plan</string>
+    <string name="plan_about">A file with your days, kept only on this phone.</string>
+    <string name="plan_load">Load a plan file</string>
+    <string name="plan_remove">Remove the plan</string>
+    <string name="plan_loaded">Plan loaded.</string>
+    <string name="plan_bad">Your day plan could not be read.</string>
+    <plurals name="days_to_go">
+        <item quantity="one">%1$d day to go</item>
+        <item quantity="other">%1$d days to go</item>
+    </plurals>
+    <plurals name="shots_captured">
+        <item quantity="one">%1$d shot captured</item>
+        <item quantity="other">%1$d shots captured</item>
+    </plurals>
 </resources>
