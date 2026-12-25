@@ -41,10 +41,10 @@ enum class Light { Night, Sunset, Morning, Midday, Any }
 fun lightOf(advice: String): Light {
     val text = advice.lowercase()
 
-    fun has(vararg words: String) = words.any { it in text }
+    fun has(vararg words: String) = words.any { Regex("\\b$it\\b").containsMatchIn(text) }
     return when {
         has("night", "after dark", "evening", "blue hour") -> Light.Night
-        has("sunset", "golden", "late afternoon") -> Light.Sunset
+        has("sunset", "golden", "afternoon") -> Light.Sunset
         has("morning", "sunrise", "early") -> Light.Morning
         has("midday", "noon") -> Light.Midday
         else -> Light.Any

@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -47,7 +48,7 @@ fun EatScreen(
     val found = searchFood(food, query)
     AppScreen(stringResource(R.string.eat_in, cityName), onBack, snackbar) { insets ->
         LazyColumn(
-            Modifier.fillMaxSize().padding(top = insets.calculateTopPadding()),
+            Modifier.fillMaxSize().padding(top = insets.calculateTopPadding()).imePadding(),
             contentPadding = listPadding(insets, top = 8.dp),
             verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
         ) {

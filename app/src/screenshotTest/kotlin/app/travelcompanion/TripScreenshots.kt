@@ -79,7 +79,7 @@ fun EatShot() = AppTheme { EatScreen("Hanoi", dishes, {}, {}, {}, expandedAtStar
 @PreviewTest
 @PhonePreviews
 @Composable
-fun CaptureShot() = AppTheme { ShootScreen(city, setOf("sample/a"), {}, {}, {}, {}) }
+fun CaptureShot() = AppTheme { ShootScreen(city, setOf("sample/a"), { _, _ -> }, {}, {}, {}) }
 
 @PreviewTest
 @PhonePreviews

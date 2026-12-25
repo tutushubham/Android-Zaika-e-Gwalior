@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.ListItemDefaults
@@ -77,7 +77,7 @@ fun KnowScreen(
                     }
                 }
             }
-            itemsIndexed(groups, key = { _, group -> group.first }) { _, (kind, group) ->
+            items(groups, key = { it.first }) { (kind, group) ->
                 Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
                     Text(
                         stringResource(kindLabel(kind)),

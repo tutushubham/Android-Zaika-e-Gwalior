@@ -52,7 +52,7 @@ fun PlaceScreen(
     tips: List<Tip> = emptyList(),
     shots: List<Shot> = emptyList(),
     done: Set<String> = emptySet(),
-    onToggleShot: (String) -> Unit = {},
+    onStampShot: (String, Boolean) -> Unit = { _, _ -> },
 ) {
     var openShot by rememberSaveable { mutableStateOf<String?>(null) }
     // The place's name is the heading below, so the bar says what kind of screen this is.
@@ -104,7 +104,7 @@ fun PlaceScreen(
         ShotSheet(
             shot = shot,
             done = tickKey(cityId, shot.id) in done,
-            onToggle = { onToggleShot(tickKey(cityId, shot.id)) },
+            onStamp = { onStampShot(tickKey(cityId, shot.id), it) },
             onOpenSource = onOpenSource,
             onDismiss = { openShot = null },
         )

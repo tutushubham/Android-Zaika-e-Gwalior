@@ -38,7 +38,7 @@ private enum class ShotFilter(
 fun ShootScreen(
     city: City,
     done: Set<String>,
-    onToggle: (String) -> Unit,
+    onStamp: (String, Boolean) -> Unit,
     onOpenPlace: (String) -> Unit,
     onOpenSource: (String) -> Unit,
     onBack: () -> Unit,
@@ -98,7 +98,7 @@ fun ShootScreen(
         ShotSheet(
             shot = shot,
             done = isDone(shot),
-            onToggle = { onToggle(tickKey(city.id, shot.id)) },
+            onStamp = { onStamp(tickKey(city.id, shot.id), it) },
             onOpenSource = onOpenSource,
             onDismiss = { open = null },
             onOpenPlace =

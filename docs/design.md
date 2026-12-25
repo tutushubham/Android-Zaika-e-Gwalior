@@ -197,7 +197,7 @@ Wed 14 Apr · Da Nang
 TalkBack: the day and date are one heading; the strip announces "Day 2, Wednesday 14 April, selected"; each card title is a heading; a stop reads "Stop 2 of 4, Cham Museum, not done", with the check as a custom action.
 
 ### Eat
-Top bar "Eat in <city>". A search field, then `SegmentedListItem` rows: English name, Vietnamese name marked `vi-VN`, price at the end. A row expands in place: about, **In it** (`contains`), **Order** (`order`), source and date, and "Show to the waiter", which opens the show card with the Vietnamese name.
+Top bar "Eat in <city>". A search field, then `SegmentedListItem` rows: English name, Vietnamese name marked `vi-VN`, then the price (too long for the end of a row). A row expands in place: about, **In it** (`contains`), **Order** (`order`), source and date, and "Show to the waiter", which opens the show card with the Vietnamese name.
 - Above the list, filter chips "No meat" and "No fish sauce" appear only once every dish in the city says so in data; until then **In it** is the answer and nothing is filtered, so no dish is wrongly called safe.
 - Empty search: "No dish for that."
 

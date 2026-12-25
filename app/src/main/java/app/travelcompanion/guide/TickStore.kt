@@ -35,5 +35,8 @@ val Context.tickStore: DataStore<Set<String>> by dataStore(
     corruptionHandler = ReplaceFileCorruptionHandler { emptySet() },
 )
 
-/** [key] added when absent, taken out when present. */
-internal fun Set<String>.toggled(key: String): Set<String> = if (key in this) this - key else this + key
+/** [key] added or taken out. Saying which, not "the other", keeps a double tap harmless. */
+internal fun Set<String>.with(
+    key: String,
+    ticked: Boolean,
+): Set<String> = if (ticked) this + key else this - key

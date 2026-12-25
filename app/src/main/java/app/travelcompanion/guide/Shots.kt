@@ -55,7 +55,8 @@ fun ShotCard(
         Box {
             TileArt(shot.id)
             Column(
-                Modifier.fillMaxWidth().heightIn(min = 148.dp).padding(16.dp),
+                // The top stays clear for the stamp.
+                Modifier.fillMaxWidth().heightIn(min = 148.dp).padding(start = 16.dp, top = 64.dp, end = 16.dp, bottom = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.Bottom),
             ) {
                 Text(stringResource(lightOf(shot.light).label()), style = MaterialTheme.typography.labelLargeEmphasized)
@@ -105,7 +106,7 @@ private fun SealMark() {
 fun ShotSheet(
     shot: Shot,
     done: Boolean,
-    onToggle: () -> Unit,
+    onStamp: (Boolean) -> Unit,
     onOpenSource: (String) -> Unit,
     onDismiss: () -> Unit,
     onOpenPlace: (() -> Unit)? = null,
@@ -125,10 +126,15 @@ fun ShotSheet(
             Labelled(R.string.shot_rules, shot.rules)
             SourceLine(shot.source, shot.checked, onOpenSource)
             val button = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+            // Closing shows the stamp on the card, and leaves no Undo under a second tap.
+            val stamp = { ticked: Boolean ->
+                onStamp(ticked)
+                onDismiss()
+            }
             if (done) {
-                OutlinedButton(onToggle, button) { Text(stringResource(R.string.shot_undo)) }
+                OutlinedButton({ stamp(false) }, button) { Text(stringResource(R.string.shot_undo)) }
             } else {
-                Button(onToggle, button) { Text(stringResource(R.string.shot_got_it)) }
+                Button({ stamp(true) }, button) { Text(stringResource(R.string.shot_got_it)) }
             }
             onOpenPlace?.let { OutlinedButton(it, button) { Text(stringResource(R.string.open_place)) } }
             TextButton(onDismiss, button) { Text(stringResource(R.string.close)) }

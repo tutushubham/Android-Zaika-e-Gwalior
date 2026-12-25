@@ -57,10 +57,12 @@ import app.travelcompanion.guide.homeState
 import app.travelcompanion.guide.mapsUri
 import app.travelcompanion.guide.sources
 import app.travelcompanion.guide.tickStore
-import app.travelcompanion.guide.toggled
+import app.travelcompanion.guide.with
 import app.travelcompanion.phrases.PhrasesScreen
 import app.travelcompanion.phrases.ShowCard
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
@@ -123,6 +125,9 @@ private const val DEFAULT_BASE = "VND"
  */
 private var readCities: List<LoadedCity>? = null
 
+/** The captured shots as last read, so a rotation does not show them unstamped for a moment. */
+private var readTicks: Set<String> = emptySet()
+
 /** The screens and the way between them: categories, list, place. */
 @Composable
 fun TravelApp() {
@@ -142,17 +147,21 @@ fun TravelApp() {
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
 
     val scope = rememberCoroutineScope()
-    val done by context.tickStore.data.collectAsState(emptySet())
+    val done by
+        remember { context.tickStore.data.catch { if (it is IOException) emit(emptySet()) else throw it } }
+            .onEach { readTicks = it }
+            .collectAsState(readTicks)
 
     /** Stamps or unstamps a shot; says so in [snackbar] when it cannot be kept. */
-    fun toggle(
+    fun stamp(
         key: String,
+        ticked: Boolean,
         snackbar: SnackbarHostState,
         failed: String,
     ) {
         scope.launch {
             try {
-                context.tickStore.updateData { it.toggled(key) }
+                context.tickStore.updateData { it.with(key, ticked) }
             } catch (e: IOException) {
                 snackbar.showSnackbar(failed)
             }
@@ -221,7 +230,7 @@ fun TravelApp() {
                                         tips = city.tips.filter { it.place == place.id },
                                         shots = city.shots.filter { it.place == place.id },
                                         done = done,
-                                        onToggleShot = { toggle(it, snackbar, failed) },
+                                        onStampShot = { key, ticked -> stamp(key, ticked, snackbar, failed) },
                                         cityId = city.id,
                                         place = place,
                                         snackbar = snackbar,
@@ -270,7 +279,7 @@ fun TravelApp() {
                                         ShootScreen(
                                             city = city,
                                             done = done,
-                                            onToggle = { toggle(it, snackbar, failed) },
+                                            onStamp = { shot, ticked -> stamp(shot, ticked, snackbar, failed) },
                                             onOpenPlace = { open(PlaceDetail(city.id, it)) },
                                             onOpenSource = openSource,
                                             onBack = back,
