@@ -31,8 +31,10 @@ class PlanStore(
     fun save(text: String): Boolean {
         if (parsePlan(text) == null) return false
         return try {
-            file.writeText(text)
-            true
+            // Written beside the plan first: a write that fails must not cost the good one.
+            val next = File(file.path + ".new")
+            next.writeText(text)
+            next.renameTo(file) || (file.delete() && next.renameTo(file))
         } catch (e: IOException) {
             false
         }

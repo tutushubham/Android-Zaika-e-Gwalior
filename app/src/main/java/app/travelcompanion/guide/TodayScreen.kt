@@ -63,8 +63,9 @@ fun TodayScreen(
     snackbar: SnackbarHostState = remember { SnackbarHostState() },
 ) {
     val time = plan.timeOn(today)
-    var chosen by rememberSaveable { mutableStateOf((time as? TripTime.During)?.day ?: 0) }
-    val index = chosen.coerceIn(plan.days.indices)
+    // Only a tap is saved: until then the screen follows the calendar, also after being restored.
+    var picked by rememberSaveable { mutableStateOf<Int?>(null) }
+    val index = (picked ?: (time as? TripTime.During)?.day ?: 0).coerceIn(plan.days.indices)
     val day = remember(plan, index, cities) { plan.today(index, cities) }
     var openShot by rememberSaveable { mutableStateOf<String?>(null) }
     val locale = LocalConfiguration.current.locales[0]
@@ -86,7 +87,7 @@ fun TodayScreen(
             ) {
                 item(key = "when") { When(time, plan, done, actions.onAllPlaces) }
                 if (time != TripTime.After) {
-                    item(key = "strip") { DayStrip(plan.days.size, index, (time as? TripTime.During)?.day) { chosen = it } }
+                    item(key = "strip") { DayStrip(plan.days.size, index, (time as? TripTime.During)?.day) { picked = it } }
                     if (day.stops.isNotEmpty()) item(key = "stops") { Stops(day.stops, done, actions) }
                     val first = day.cities.firstOrNull()?.id
                     if (day.pack.isNotEmpty()) item(key = "pack") { Block(R.string.wear_and_pack) { Lines(day.pack) } }

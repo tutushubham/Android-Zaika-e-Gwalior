@@ -31,8 +31,14 @@ class PlanTest {
 
     @Test
     fun aFileThatIsNotAPlanIsRefused() {
-        listOf("", "hello", "{}", """{"start":"soon","days":[{"cities":[]}]}""", """{"start":"2030-04-14","days":[]}""")
-            .forEach { assertNull(it, parsePlan(it)) }
+        listOf(
+            "",
+            "hello",
+            "{}",
+            """{"start":"+999999999-12-31","days":[{"cities":[]}]}""",
+            """{"start":"soon","days":[{"cities":[]}]}""",
+            """{"start":"2030-04-14","days":[]}""",
+        ).forEach { assertNull(it, parsePlan(it)) }
     }
 
     @Test

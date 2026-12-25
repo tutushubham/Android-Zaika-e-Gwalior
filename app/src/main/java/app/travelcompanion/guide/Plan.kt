@@ -34,12 +34,16 @@ data class Stop(
     val text: String = "",
 )
 
+private const val MOST_DAYS = 60
+private val YEARS = 2000..2100
 private val planFormat = Json { ignoreUnknownKeys = true }
 
 /** Null when [text] is not a plan: not JSON, no date, or no days. */
 fun parsePlan(text: String): Plan? =
     try {
-        planFormat.decodeFromString<Plan>(text).takeIf { it.days.isNotEmpty() }?.also { it.firstDay }
+        planFormat
+            .decodeFromString<Plan>(text)
+            .takeIf { it.days.size in 1..MOST_DAYS && it.firstDay.year in YEARS }
     } catch (e: IllegalArgumentException) {
         null
     } catch (e: DateTimeParseException) {
@@ -107,14 +111,15 @@ fun Plan.today(
     val day = days[index]
     val cities = day.cities.mapNotNull { id -> all.find { it.id == id } }
     val stops =
-        day.stops.mapIndexed { number, stop ->
+        day.stops.map { stop ->
             val found =
                 cities.firstNotNullOfOrNull { city -> city.places.find { it.id == stop.place }?.let { city to it } }
             StopItem(
                 title = found?.second?.name ?: stop.text.ifBlank { stop.place.orEmpty() },
                 cityId = found?.first?.id,
                 placeId = found?.second?.id,
-                key = "stop/$index/$number",
+                // By what it is, so an edited plan does not move ticks to other stops.
+                key = "stop/$index/${stop.place ?: stop.text}",
             )
         }
     val here = stops.mapNotNull { it.placeId }.toSet()

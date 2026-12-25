@@ -18,6 +18,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,6 +32,7 @@ import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
@@ -139,6 +141,9 @@ private const val DEFAULT_BASE = "VND"
  */
 private var readCities: List<LoadedCity>? = null
 
+/** The plan as last read, so a rotation does not lose Today for a moment. */
+private var readPlan: PlanState? = null
+
 /** The captured shots as last read, so a rotation does not show them unstamped for a moment. */
 private var readTicks: Set<String> = emptySet()
 
@@ -187,8 +192,9 @@ fun TravelApp() {
     }
 
     val planStore = remember { PlanStore(File(context.filesDir, "plan.json")) }
-    var planState by remember { mutableStateOf<PlanState?>(null) }
-    LaunchedEffect(Unit) { planState = withContext(Dispatchers.IO) { planStore.read() } }
+    var planState by remember { mutableStateOf(readPlan) }
+    LaunchedEffect(Unit) { planState = planState ?: withContext(Dispatchers.IO) { planStore.read() } }
+    SideEffect { readPlan = planState }
     val plan = (planState as? PlanState.Ready)?.plan
     // With a plan the app starts on Today, once: Back from there stays on Home.
     var startedOnToday by rememberSaveable { mutableStateOf(false) }
@@ -240,15 +246,23 @@ fun TravelApp() {
                         }
                         entry<Today> { key ->
                             val ready = cities?.filterIsInstance<LoadedCity.Ready>()?.map { it.city }
-                            if (plan == null || ready == null) {
+                            if (planState == null || ready == null) {
+                                AppScreen(stringResource(R.string.today), { close(key) }) { Loading(Modifier.padding(it)) }
+                            } else if (plan == null) {
                                 Missing { close(key) }
                             } else {
                                 val snackbar = remember { SnackbarHostState() }
                                 val failed = stringResource(R.string.save_failed)
+                                // Read again on each return, so an app left open overnight shows the new day.
+                                var date by remember { mutableStateOf(LocalDate.now()) }
+                                LifecycleResumeEffect(Unit) {
+                                    date = LocalDate.now()
+                                    onPauseOrDispose {}
+                                }
                                 TodayScreen(
                                     plan = plan,
                                     cities = ready,
-                                    today = LocalDate.now(),
+                                    today = date,
                                     done = done,
                                     actions =
                                         TodayActions(
