@@ -32,7 +32,9 @@
       "about": "Cave in the bay with more than 100 steps.",
       "source": "https://hanoiexploretravel.com/halong-bay/what-to-pack-for-ha-long-bay",
       "checked": "2026-12-23",
-      "localName": "Hang Sửng Sốt"
+      "localName": "Hang Sửng Sốt",
+      "lat": 20.843997,
+      "lon": 107.091255
     },
     {
       "id": "tuan-chau-marina",
@@ -147,6 +149,13 @@
       "source": "https://ae.trip.com/things-to-do/detail/109084576/",
       "checked": "2026-12-25",
       "place": "luon-cave-lagoon"
+    },
+    {
+      "id": "tet-closures",
+      "kind": "hours",
+      "text": "Tet, the lunar new year, is on 6 February 2027 with a public holiday from 4 to 10 February. Small shops, markets and family restaurants shut for two to five days from 5 February; hotel kitchens and tourist streets mostly stay open.",
+      "source": "https://www.thevietnamguides.com/events/tet-festival-2027/",
+      "checked": "2026-12-25"
     }
   ],
   "food": [
@@ -164,7 +173,6 @@
     {
       "id": "sundeck-snacks",
       "name": "Sundeck snacks",
-      "localName": "",
       "about": "Snacks, cakes and fruit served at some cruises' sunset party.",
       "contains": "Varies; ask about meat, seafood and fish sauce.",
       "price": "Listed as part of some tours; drinks may cost extra.",

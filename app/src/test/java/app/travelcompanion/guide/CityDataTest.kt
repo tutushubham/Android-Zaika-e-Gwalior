@@ -133,6 +133,20 @@ class CityDataTest {
     }
 
     @Test
+    fun everySightHasTwoShotsAndNoSourceIsThisProject() {
+        val cities = storeAt(File("src/main/assets")).load().filterIsInstance<LoadedCity.Ready>().map { it.city }
+        val withoutShots =
+            cities.flatMap { city ->
+                city.places
+                    .filter { place -> place.category !in listOf("medical", "stays") && city.shots.count { it.place == place.id } < 2 }
+                    .map { "${city.id}/${it.id}" }
+            }
+        assertEquals(emptyList<String>(), withoutShots)
+        val ownSources = cities.flatMap { it.sources() }.filter { "tutushubham" in it }
+        assertEquals(emptyList<String>(), ownSources)
+    }
+
+    @Test
     fun anotherCityFolderIsAllItTakesToAddACity() {
         val assets = createTempDirectory()
         try {
