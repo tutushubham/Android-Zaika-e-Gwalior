@@ -101,19 +101,25 @@ private const val CHOSEN_CITY = "city"
 /** What the converter starts from while no city is open: the currency of Vietnam, the first edition. */
 private const val DEFAULT_BASE = "VND"
 
+/**
+ * The cities once read. They are part of the app and do not change, and having them at once
+ * after a rotation keeps the scroll position.
+ */
+private var readCities: List<LoadedCity>? = null
+
 /** The screens and the way between them: categories, list, place. */
 @Composable
 fun TravelApp() {
     val context = LocalContext.current
-    val cities by produceState<List<LoadedCity>?>(null) {
-        value = withContext(Dispatchers.IO) { assetCities(context).load() }
+    val cities by produceState(readCities) {
+        value = value ?: withContext(Dispatchers.IO) { assetCities(context).load() }.also { readCities = it }
     }
     val choices = remember { context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE) }
     var selectedCity by rememberSaveable { mutableStateOf(choices.getString(CHOSEN_CITY, null)) }
     val backStack = rememberNavBackStack(Home)
-    // A second tap while a screen is animating must neither open it twice nor empty the stack.
+    // A second tap while a screen is animating must neither open a screen twice nor close the one below.
     val open: (NavKey) -> Unit = { if (backStack.last() != it) backStack.add(it) }
-    val back: () -> Unit = { if (backStack.size > 1) backStack.removeAt(backStack.lastIndex) }
+    val close: (NavKey) -> Unit = { if (backStack.last() == it) backStack.removeAt(backStack.lastIndex) }
 
     // The show card springs in; read here because the metadata is built outside composition.
     val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
@@ -125,7 +131,7 @@ fun TravelApp() {
             NavDisplay(
                 backStack = backStack,
                 sharedTransitionScope = sharedScope,
-                onBack = back,
+                onBack = { backStack.removeAt(backStack.lastIndex) },
                 entryProvider =
                     entryProvider {
                         entry<Home> {
@@ -148,7 +154,7 @@ fun TravelApp() {
                             )
                         }
                         entry<Places> { key ->
-                            WithCity(cities, key.cityId, back) { city ->
+                            WithCity(cities, key.cityId, { close(key) }) { city ->
                                 PlaceListScreen(
                                     title =
                                         city.categories
@@ -160,15 +166,15 @@ fun TravelApp() {
                                     headerKey = categoryKey(city.id, key.categoryId),
                                     places = city.places.filter { it.category == key.categoryId },
                                     onPlace = { open(PlaceDetail(city.id, it)) },
-                                    onBack = back,
+                                    onBack = { close(key) },
                                 )
                             }
                         }
                         entry<PlaceDetail> { key ->
-                            WithCity(cities, key.cityId, back) { city ->
+                            WithCity(cities, key.cityId, { close(key) }) { city ->
                                 val place = city.places.find { it.id == key.placeId }
                                 if (place == null) {
-                                    Missing(back)
+                                    Missing { close(key) }
                                 } else {
                                     val snackbar = remember { SnackbarHostState() }
                                     val scope = rememberCoroutineScope()
@@ -178,7 +184,7 @@ fun TravelApp() {
                                         cityId = city.id,
                                         place = place,
                                         snackbar = snackbar,
-                                        onBack = back,
+                                        onBack = { close(key) },
                                         onShowDriver = { open(Show(it, place.name, city.theme)) },
                                         onOpenSource = browser(snackbar),
                                         onOpenMaps = {
@@ -202,14 +208,14 @@ fun TravelApp() {
                             }
                         }
                         entry<KeyNumbers> { key ->
-                            WithCity(cities, key.cityId, back) { city ->
+                            WithCity(cities, key.cityId, { close(key) }) { city ->
                                 val snackbar = remember { SnackbarHostState() }
                                 val scope = rememberCoroutineScope()
                                 val noDialler = stringResource(R.string.no_dialler)
                                 KeyNumbersScreen(
                                     numbers = city.keyNumbers,
                                     snackbar = snackbar,
-                                    onBack = back,
+                                    onBack = { close(key) },
                                     onDial = { number ->
                                         val dial = Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", number, null))
                                         if (!context.tryStart(dial)) scope.launch { snackbar.showSnackbar(noDialler) }
@@ -217,9 +223,9 @@ fun TravelApp() {
                                 )
                             }
                         }
-                        entry<Currency> { key -> CurrencyRoute(base = key.base, onBack = back) }
-                        entry<Phrases> {
-                            PhrasesScreen(onBack = back, onShow = { open(Show(it.vietnamese, it.english)) })
+                        entry<Currency> { key -> CurrencyRoute(base = key.base, onBack = { close(key) }) }
+                        entry<Phrases> { key ->
+                            PhrasesScreen(onBack = { close(key) }, onShow = { open(Show(it.vietnamese, it.english)) })
                         }
                         entry<Show>(
                             metadata =
@@ -228,9 +234,9 @@ fun TravelApp() {
                                         ExitTransition.KeepUntilTransitionsFinished
                                 },
                         ) { key ->
-                            AppTheme(CityTheme.of(key.theme)) { ShowCard(key.vietnamese, key.english, onClose = back) }
+                            AppTheme(CityTheme.of(key.theme)) { ShowCard(key.vietnamese, key.english, onClose = { close(key) }) }
                         }
-                        entry<About> {
+                        entry<About> { key ->
                             val snackbar = remember { SnackbarHostState() }
                             AboutScreen(
                                 snackbar = snackbar,
@@ -243,7 +249,7 @@ fun TravelApp() {
                                             .orEmpty()
                                     },
                                 sources = sources(cities.orEmpty()),
-                                onBack = back,
+                                onBack = { close(key) },
                             )
                         }
                     },
