@@ -466,6 +466,14 @@
       "source": "https://www.vietnamtourism.com/en/ba-na-hills-and-the-golden-bridge-tickets-cable-car-and-what-is-actually-included",
       "checked": "2026-12-25",
       "place": "linh-ung-ba-na"
+    },
+    {
+      "id": "son-tra-market-time",
+      "kind": "trick",
+      "text": "Son Tra Night Market runs about 17:00 to 23:00. Come by 18:00, because queues grow and favourites sell out by 20:00, and bring cash. The Dragon Bridge show can be watched from here.",
+      "source": "https://vietnamspot.ru/en/blog/da-nang-food",
+      "checked": "2026-12-25",
+      "place": "son-tra-night-market"
     }
   ],
   "food": [
@@ -490,6 +498,52 @@
       "order": "Say \"bánh xèo\", then wrap a piece in greens.",
       "source": "https://vietnamspot.ru/en/blog/da-nang-food",
       "checked": "2026-12-25"
+    },
+    {
+      "id": "bun-cha-ca",
+      "name": "Fish-cake noodle soup",
+      "localName": "Bún chả cá",
+      "about": "Sour, fragrant fish broth with dill and tomato over thin noodles, eaten for breakfast. Several stalls at Con Market sell it side by side.",
+      "contains": "Fish broth and fish cakes, fried and boiled.",
+      "price": "About 30,000 to 50,000 VND",
+      "order": "Say \"một tô bún chả cá\"; add herbs and lime yourself.",
+      "source": "https://vietnamspot.ru/en/blog/da-nang-food",
+      "checked": "2026-12-25",
+      "place": "con-market"
+    },
+    {
+      "id": "banh-trang-thit-heo",
+      "name": "Pork rolled in rice paper",
+      "localName": "Bánh tráng thịt heo",
+      "about": "A Da Nang signature: roll sliced pork belly with herbs in rice paper, then dip.",
+      "contains": "Pork; the dip is fermented fish sauce.",
+      "price": "About 80,000 to 120,000 VND for two",
+      "order": "Say \"bánh tráng thịt heo\" and how many people.",
+      "source": "https://vietnamspot.ru/en/blog/da-nang-food",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "banh-mi-da-nang",
+      "name": "Banh mi",
+      "localName": "Bánh mì",
+      "about": "Filled baguette. Banh Mi Yen has sold it for over 30 years.",
+      "contains": "Usually pork, pate, pickled carrot and chilli; ask for no chilli with \"không ớt\".",
+      "price": "About 15,000 to 30,000 VND",
+      "order": "Say \"một bánh mì\" and point at the fillings.",
+      "source": "https://vietnamspot.ru/en/blog/da-nang-food",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "grilled-seafood",
+      "name": "Grilled seafood at the night market",
+      "localName": "Hải sản nướng",
+      "about": "Scallops, crab and skewers grilled at the stalls of Son Tra Night Market, the biggest in the city.",
+      "contains": "Shellfish and fish.",
+      "price": "About 30,000 VND for scallops to 150,000 VND for crab",
+      "order": "Point, and ask the price first with \"Bao nhiêu tiền?\".",
+      "source": "https://vietnamspot.ru/en/blog/da-nang-food",
+      "checked": "2026-12-25",
+      "place": "son-tra-night-market"
     }
   ],
   "shots": [
