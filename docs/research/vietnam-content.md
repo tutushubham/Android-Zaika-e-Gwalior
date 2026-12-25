@@ -6,7 +6,7 @@ Research for [#12](https://github.com/tutushubham/Android-Zaika-e-Gwalior/issues
 
 | Source | Used for | Licence | Duty when we ship |
 |---|---|---|---|
-| [OpenStreetMap](https://www.openstreetmap.org/copyright), found through Nominatim | Entries whose `source` is an `openstreetmap.org` element: name, address, coordinates | ODbL 1.0 | Show "© OpenStreetMap contributors" with a link to the licence; a changed database that we distribute stays under ODbL |
+| [OpenStreetMap](https://www.openstreetmap.org/copyright), found through Nominatim | Entries whose `source` is an `openstreetmap.org` element: name, address, coordinates; also the pins of trip places whose text has another source | ODbL 1.0 | Show "© OpenStreetMap contributors" with a link to the licence; a changed database that we distribute stays under ODbL |
 | English and Vietnamese [Wikipedia](https://en.wikipedia.org/wiki/Wikipedia:Copyrights) | Entries whose `source` is a `wikipedia.org` page: facts, coordinates, some addresses | CC BY-SA 4.0 (text) | `about` is written in our own words; credit the article and licence in About anyway |
 | [Wikivoyage](https://en.wikivoyage.org/wiki/Wikivoyage:Copyleft) | Places to stay (areas only) | CC BY-SA 4.0 | Credit and link; same as above |
 | [GOV.UK travel advice](https://www.gov.uk/foreign-travel-advice/vietnam/getting-help) | Key numbers | [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) | "Contains public sector information licensed under the Open Government Licence v3.0" |
@@ -19,7 +19,7 @@ The About screen (R2) needs these four notices. Because OpenStreetMap data is mi
 - Entries sourced to OpenStreetMap rest on one community-edited element; pharmacies and clinics change often. Their `about` says only what the element shows. Street names are written without diacritics in places.
 - Hospitals: emergency department, English-speaking staff and opening hours are not confirmed for any of them.
 - Coordinates from Wikipedia can be coarse (Saigon Central Post Office, Hai Van Pass).
-- No coordinates, on purpose: Marble Mountains, Hoi An Ancient Town, Da Nang Cathedral, Dien Hai Citadel, and the places to stay, which are areas.
+- No coordinates, because no clear match was found: Marble Mountains, Huyen Khong Cave, French Village, Landmark 81, Bui Vien, the coconut forest, the lantern boats, the Mekong Delta, the Ha Long places, and the places to stay, which are areas. Maps searches for them by their Vietnamese name where the data has one, else by the English name.
 - Places to stay come from Wikivoyage listings that may be several years old.
 - Emergency numbers are answered in Vietnamese only (GOV.UK).
 - Ward and district names are left out: they changed in the 2025 reorganisation.
