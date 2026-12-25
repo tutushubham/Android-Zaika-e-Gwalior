@@ -80,7 +80,7 @@ Checked on the test phone before departure and by the owner after the trip. The 
 ## Risks
 | Risk | Effect | Answer |
 |---|---|---|
-| About two weeks to the trip | Not everything in phase 2 is ready | Build in the order above; anything unfinished drops from the end |
+| Little time | Not everything in phase 2 is ready | Build in the order above; anything unfinished drops from the end |
 | Text and photos we may not ship | Play rejection or takedown (R2) | Only sources with a recorded licence; a place may ship without a photo |
 | Facts and Vietnamese phrases are wrong | A bad experience in the street | Record source and date; a native speaker checks the phrases |
 | Stale currency rate | Wrong price judgement | Always show the rate's date |

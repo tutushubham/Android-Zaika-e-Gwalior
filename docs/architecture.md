@@ -6,7 +6,7 @@ One Gradle module, `app`, in Kotlin and Compose, from the factory's Android temp
 Stack: AGP 9.5.3, Kotlin 2.4.21, Gradle 9.9.2, Compose BOM 2026.11.01, `compileSdk` 37.2, `targetSdk` 36, `minSdk` 26, JDK 21. `applicationId` stays `com.iiitm.android.gwalior_tourism`; the code namespace is `app.travelcompanion`. The app uses no key yet; one that is added comes from an untracked local file. Passwords and network settings stay out of the repository, and `checkTrackedFiles` fails the build if one is tracked.
 
 ## Target
-One `app` module: one app, one developer, about two weeks to the trip. A second module or library waits for a second user of the code.
+One `app` module: one app, one developer, little time. A second module or library waits for a second user of the code.
 
 | Package | Holds |
 |---|---|
