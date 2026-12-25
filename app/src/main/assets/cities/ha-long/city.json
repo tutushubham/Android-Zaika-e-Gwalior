@@ -8,6 +8,11 @@
       "id": "nature",
       "name": "Bay and caves",
       "localName": "Vịnh · Hang động"
+    },
+    {
+      "id": "cruise",
+      "name": "Cruise and activities",
+      "localName": "Du thuyền"
     }
   ],
   "places": [
@@ -15,7 +20,7 @@
       "id": "ha-long-bay",
       "category": "nature",
       "name": "Ha Long Bay",
-      "about": "Bay in Quang Ninh with many limestone islands, seen by boat.",
+      "about": "Bay of limestone islands in Quang Ninh, seen by boat.",
       "source": "https://en.wikipedia.org/wiki/H%E1%BA%A1_Long_Bay",
       "checked": "2026-12-24",
       "localName": "Vịnh Hạ Long"
@@ -24,10 +29,54 @@
       "id": "sung-sot-cave",
       "category": "nature",
       "name": "Sung Sot Cave",
-      "about": "Large cave on an island in the bay, a common cruise stop. There are more than 100 steps.",
+      "about": "Cave in the bay with more than 100 steps.",
       "source": "https://hanoiexploretravel.com/halong-bay/what-to-pack-for-ha-long-bay",
       "checked": "2026-12-23",
       "localName": "Hang Sửng Sốt"
+    },
+    {
+      "id": "tuan-chau-marina",
+      "category": "cruise",
+      "name": "Tuan Chau International Marina",
+      "localName": "Cảng quốc tế Tuần Châu",
+      "about": "Usual departure point for day cruises. One operator lists boarding between 11:30 and 11:45 and a return at about 18:00; the road from Hanoi takes about 2.5 to 3 hours each way.",
+      "source": "https://lokalee.app/tours/halong-bay-cruise-day-tour-small-group-depart-from-tuan-chau",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "day-cruise-lunch",
+      "category": "cruise",
+      "name": "Day cruise with lunch on board",
+      "localName": "Du thuyền trong ngày",
+      "about": "Typical day cruise stops are Sung Sot Cave, Titop Island and Luon Cave, with a seafood and Vietnamese lunch on board; vegetarian options are usually offered but ask in advance about fish allergy.",
+      "source": "https://www.expedia.co.uk/things-to-do/hanoi-ha-long-bay-day-cruise-with-lunch.a51738773.activity-details",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "luon-cave-lagoon",
+      "category": "cruise",
+      "name": "Luon Cave lagoon and kayaking",
+      "localName": "Hang Luồn",
+      "about": "Lagoon reached through Luon Cave by kayak or small rowed boat; kayaking takes about 30 minutes and kayaks are for two. Most packages include it; confirm with the operator.",
+      "source": "https://www.excursionmania.com/ha-long-day-tour-cruising-kayaking-caves-small-group-e2624",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "titop-island",
+      "category": "cruise",
+      "name": "Titop Island",
+      "localName": "Đảo Ti Tốp",
+      "about": "Island with a small beach and a climb to a viewpoint over the bay. The beach can be crowded or untidy according to reviews.",
+      "source": "https://www.booking.com/attractions/vn/prnpsnxjt8xk-ha-long-bay-cruise-day-tour-best-selling-kayaking-swimming-hiking-l.html",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "sunset-party",
+      "category": "cruise",
+      "name": "Sunset party on the boat",
+      "about": "Snacks and drinks on the top deck as the sun gets low, on cruises that list it. Check that yours does.",
+      "source": "https://ae.trip.com/things-to-do/detail/109084576/",
+      "checked": "2026-12-25"
     }
   ],
   "keyNumbers": [
@@ -59,6 +108,212 @@
       "text": "Winter on the bay is grey and cool, roughly 14 to 19°C: take a fleece, a windproof layer, long trousers and shoes with grip.",
       "source": "https://hanoiexploretravel.com/halong-bay/what-to-pack-for-ha-long-bay",
       "checked": "2026-12-23"
+    },
+    {
+      "id": "seasick-dry-bag",
+      "kind": "pack",
+      "text": "Take seasickness tablets, a dry bag and small dong for drinks and tips; swimming is for the hardy in winter.",
+      "source": "https://hanoiexploretravel.com/halong-bay/what-to-pack-for-ha-long-bay",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "long-day",
+      "kind": "transport",
+      "text": "Plan a long day: about 2.5 to 3 hours each way by road from Hanoi, and boats return to Tuan Chau at about 18:00.",
+      "source": "https://lokalee.app/tours/halong-bay-cruise-day-tour-small-group-depart-from-tuan-chau",
+      "checked": "2026-12-25",
+      "place": "tuan-chau-marina"
+    },
+    {
+      "id": "ask-inclusions",
+      "kind": "price",
+      "text": "Ask the operator before you book whether the kayak, entry fees and drinks are included and how they handle a fish allergy.",
+      "source": "https://www.expedia.co.uk/things-to-do/hanoi-ha-long-bay-day-cruise-with-lunch.a51738773.activity-details",
+      "checked": "2026-12-25",
+      "place": "day-cruise-lunch"
+    },
+    {
+      "id": "sunset-party-check",
+      "kind": "trick",
+      "text": "Not every day cruise has a sunset party. Ask what is included and whether drinks cost extra.",
+      "source": "https://ae.trip.com/things-to-do/detail/109084576/",
+      "checked": "2026-12-25",
+      "place": "sunset-party"
+    },
+    {
+      "id": "kayak-safety",
+      "kind": "safety",
+      "text": "Wear a life jacket on the kayak or sampan and keep the phone in a dry pouch. No source says jackets are provided, so ask.",
+      "source": "https://ae.trip.com/things-to-do/detail/109084576/",
+      "checked": "2026-12-25",
+      "place": "luon-cave-lagoon"
+    }
+  ],
+  "food": [
+    {
+      "id": "cruise-lunch",
+      "name": "Lunch on board",
+      "about": "Set or buffet lunch of Vietnamese dishes and seafood served on the boat.",
+      "contains": "Seafood and fish sauce are likely; vegetarian dishes are offered on some boats.",
+      "price": "Usually included in the tour price.",
+      "order": "Tell the crew your dietary needs when you board; ask what is in each dish.",
+      "source": "https://www.expedia.co.uk/things-to-do/hanoi-ha-long-bay-day-cruise-with-lunch.a51738773.activity-details",
+      "checked": "2026-12-25",
+      "place": "day-cruise-lunch"
+    },
+    {
+      "id": "sundeck-snacks",
+      "name": "Sundeck snacks",
+      "localName": "",
+      "about": "Snacks, cakes and fruit served at some cruises' sunset party.",
+      "contains": "Varies; ask about meat, seafood and fish sauce.",
+      "price": "Listed as part of some tours; drinks may cost extra.",
+      "order": "Help yourself or ask the crew.",
+      "source": "https://ae.trip.com/things-to-do/detail/109084576/",
+      "checked": "2026-12-25",
+      "place": "sunset-party"
+    }
+  ],
+  "shots": [
+    {
+      "id": "bay-deck-karst",
+      "place": "ha-long-bay",
+      "title": "Limestone islands from the deck",
+      "light": "Soft grey winter light; wait for a gap in the haze.",
+      "framing": "Layered islands receding into the mist, with the bow or railing at the edge of the frame.",
+      "rules": "Hold the phone with a wrist strap; the deck is wet and moving.",
+      "source": "https://hanoiexploretravel.com/halong-bay/what-to-pack-for-ha-long-bay",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "bay-sunset",
+      "place": "ha-long-bay",
+      "title": "Sunset from the boat",
+      "light": "Late afternoon before the return at about 18:00; sunset time depends on the date so check it the day before.",
+      "framing": "Silhouette of the islands against the sky, boat rail as a foreground line.",
+      "rules": "Stay behind the rail while the boat is moving.",
+      "source": "https://lokalee.app/tours/halong-bay-cruise-day-tour-small-group-depart-from-tuan-chau",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "luon-kayak",
+      "place": "luon-cave-lagoon",
+      "title": "Kayak through the cave mouth",
+      "light": "Daylight, dim inside the cave so use exposure lock.",
+      "framing": "From the kayak, the cave opening ahead with the paddle blade at the edge.",
+      "rules": "Kayaks are for two; keep the phone in a dry bag when not shooting.",
+      "source": "https://www.excursionmania.com/ha-long-day-tour-cruising-kayaking-caves-small-group-e2624",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "luon-lagoon",
+      "place": "luon-cave-lagoon",
+      "title": "Inside the lagoon",
+      "light": "Daylight, from the water.",
+      "framing": "Wide shot of the enclosed lagoon with cliff walls on both sides.",
+      "rules": "Follow the guide on where boats may go.",
+      "source": "https://www.excursionmania.com/ha-long-day-tour-cruising-kayaking-caves-small-group-e2624",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "sung-sot-steps",
+      "place": "sung-sot-cave",
+      "title": "Cave chamber and steps",
+      "light": "Cave lighting, mixed colours.",
+      "framing": "Tall frame up the steps with a person for scale.",
+      "rules": "More than 100 steps; shoes with grip.",
+      "source": "https://hanoiexploretravel.com/halong-bay/what-to-pack-for-ha-long-bay",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "sung-sot-formations",
+      "place": "sung-sot-cave",
+      "title": "Rock formations",
+      "light": "Cave lights; steady the phone on the rail.",
+      "framing": "Close detail of the formations with coloured light.",
+      "rules": "Do not touch the rock.",
+      "source": "https://hanoiexploretravel.com/halong-bay/what-to-pack-for-ha-long-bay",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "titop-view",
+      "place": "titop-island",
+      "title": "View from the Titop peak",
+      "light": "Clear daylight, midday haze permitting.",
+      "framing": "Wide from the viewpoint with the beach crescent below.",
+      "rules": "Stay on the steps; they can be crowded.",
+      "source": "https://www.booking.com/attractions/vn/prnpsnxjt8xk-ha-long-bay-cruise-day-tour-best-selling-kayaking-swimming-hiking-l.html",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "titop-beach",
+      "place": "titop-island",
+      "title": "Beach and boats",
+      "light": "Daylight.",
+      "framing": "From the stairs down to the beach with boats at anchor.",
+      "rules": "Beach can be untidy; frame around it.",
+      "source": "https://www.booking.com/attractions/vn/prnpsnxjt8xk-ha-long-bay-cruise-day-tour-best-selling-kayaking-swimming-hiking-l.html",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "marina-boats",
+      "place": "tuan-chau-marina",
+      "title": "Boats at the marina",
+      "light": "Morning boarding light.",
+      "framing": "Row of boats along the pontoon.",
+      "rules": "Keep to the pontoon walkways.",
+      "source": "https://lokalee.app/tours/halong-bay-cruise-day-tour-small-group-depart-from-tuan-chau",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "marina-wake",
+      "place": "tuan-chau-marina",
+      "title": "Leaving the marina",
+      "light": "Daylight.",
+      "framing": "From the stern, the wake and the shore receding.",
+      "rules": "Stay behind the rail.",
+      "source": "https://lokalee.app/tours/halong-bay-cruise-day-tour-small-group-depart-from-tuan-chau",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "sunset-toast",
+      "place": "sunset-party",
+      "title": "Drinks against the islands",
+      "light": "Late afternoon, low sun",
+      "framing": "Glasses in front, karst behind",
+      "rules": "Ask before filming other guests.",
+      "source": "https://ae.trip.com/things-to-do/detail/109084576/",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "sunset-deck-reel",
+      "place": "sunset-party",
+      "title": "Deck reel",
+      "light": "Late afternoon",
+      "framing": "Slow pan from companions to the sun",
+      "rules": "Ask before filming other guests or crew.",
+      "source": "https://ae.trip.com/things-to-do/detail/109084576/",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "lunch-spread",
+      "place": "day-cruise-lunch",
+      "title": "Lunch spread",
+      "light": "Window light",
+      "framing": "From above before anyone starts",
+      "rules": "Keep other guests out of frame.",
+      "source": "https://www.expedia.co.uk/things-to-do/hanoi-ha-long-bay-day-cruise-with-lunch.a51738773.activity-details",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "lunch-window",
+      "place": "day-cruise-lunch",
+      "title": "Table with the bay outside",
+      "light": "Midday",
+      "framing": "Expose for the window, companion in profile",
+      "rules": "Ask before filming crew.",
+      "source": "https://www.expedia.co.uk/things-to-do/hanoi-ha-long-bay-day-cruise-with-lunch.a51738773.activity-details",
+      "checked": "2026-12-25"
     }
   ]
 }
