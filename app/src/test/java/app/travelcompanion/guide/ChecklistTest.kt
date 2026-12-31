@@ -7,6 +7,8 @@ import org.junit.Assert.assertThrows
 import org.junit.Test
 import java.io.ByteArrayOutputStream
 import java.io.File
+import java.io.ObjectInputStream
+import java.io.ObjectOutputStream
 
 class ChecklistTest {
     private val bundled = parseChecklist(File("src/main/assets/checklist.json").readText())
@@ -58,6 +60,22 @@ class ChecklistTest {
             val bytes = ByteArrayOutputStream()
             ChecklistSerializer.writeTo(data, bytes)
             assertEquals(data, ChecklistSerializer.readFrom(bytes.toByteArray().inputStream()))
+        }
+
+    @Test
+    fun theUndoOfferCanBeWrittenIntoSavedState() {
+        // Saved state is parcelled when the app is left, which writes it with Java serialization.
+        val removed = Removed(hat, 0, ticked = true)
+        val bytes = ByteArrayOutputStream()
+        ObjectOutputStream(bytes).use { it.writeObject(removed) }
+        assertEquals(removed, ObjectInputStream(bytes.toByteArray().inputStream()).use { it.readObject() })
+    }
+
+    @Test
+    fun aKeyThisVersionDoesNotKnowKeepsTheRest() =
+        runBlocking {
+            val later = """{"done":["g/a"],"own":[{"id":"own-1","text":"Hat","colour":"red"}],"order":1}"""
+            assertEquals(ChecklistData(setOf("g/a"), listOf(hat)), ChecklistSerializer.readFrom(later.byteInputStream()))
         }
 
     @Test

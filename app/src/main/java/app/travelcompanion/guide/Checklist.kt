@@ -31,7 +31,7 @@ data class ChecklistItem(
 data class OwnItem(
     val id: String,
     val text: String,
-)
+) : java.io.Serializable
 
 /** What is kept on the phone: the ids of ticked rows and the traveller's own items, in one document. */
 @Serializable
