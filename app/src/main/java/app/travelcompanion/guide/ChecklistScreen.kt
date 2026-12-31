@@ -47,8 +47,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -96,14 +96,14 @@ fun ChecklistScreen(
     val scope = rememberCoroutineScope()
 
     // Kept as state rather than in the tap, so the offer to undo is made again after a rotation.
-    val context = LocalContext.current
+    val resources = LocalResources.current
     val restore by rememberUpdatedState(onRestore)
     LaunchedEffect(removed) {
         val gone = removed ?: return@LaunchedEffect
         val result =
             snackbar.showSnackbar(
-                context.getString(R.string.removed_item, gone.item.text),
-                context.getString(R.string.undo),
+                resources.getString(R.string.removed_item, gone.item.text),
+                resources.getString(R.string.undo),
                 duration = SnackbarDuration.Long,
             )
         if (result == SnackbarResult.ActionPerformed) restore(gone)
