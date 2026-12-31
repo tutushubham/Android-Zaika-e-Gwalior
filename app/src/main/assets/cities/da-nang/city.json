@@ -474,6 +474,21 @@
       "source": "https://vietnamspot.ru/en/blog/da-nang-food",
       "checked": "2026-12-25",
       "place": "son-tra-night-market"
+    },
+    {
+      "id": "other-beaches",
+      "kind": "safety",
+      "text": "Other beaches are quieter than My Khe: Phuoc My and Man Thai to the north, and Bai Bac, Tien Sa and Con on Son Tra. No flag or lifeguard information was found for them, so check the signs and ask locally before swimming. Rip currents are the main danger on Da Nang beaches, mostly at the south end of My Khe and in rough months.",
+      "source": "https://www.inyourpocket.com/vietnam/da-nangs-beaches_81923f",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "con-market-hours",
+      "kind": "hours",
+      "text": "Sources disagree on hours: about 6:00 to 18:00 or 19:30. Indoor eateries run roughly 7:00 to 15:00 and outdoor street food starts around 15:00, so go early for breakfast and bring cash. Bargaining is normal for goods; one guide suggests starting 30 to 50 percent below the asking price.",
+      "source": "https://vinwonders.com/en/news/con-market-danang-the-latest-guide-for-shopping-and-culinary-experiences/",
+      "checked": "2026-12-30",
+      "place": "con-market"
     }
   ],
   "food": [

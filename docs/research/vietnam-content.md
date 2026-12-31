@@ -70,5 +70,5 @@ Checked 2026-12-25 with web search summaries (facts carried over from `vietnam-p
 
 - Mostly travel blogs, tour sellers and tourism sites; pages were read as search summaries, not opened. Prices and hours often disagree between sources.
 - Where a source gives only the place or the fact, shot light, framing and filming rules are our own suggestions.
-- No filming rule was found for most places, and no price for banh xeo, white rose dumplings or Hoi An chicken rice.
+- No filming rule was found for most places. Other Da Nang beaches (Phuoc My, Man Thai, Son Tra) have no flag or lifeguard information; the tip says so. Checked again 2026-12-30 for Con market, Phung Hung house and the other beaches.
 - Food is listed by city, not tied to a stop.
