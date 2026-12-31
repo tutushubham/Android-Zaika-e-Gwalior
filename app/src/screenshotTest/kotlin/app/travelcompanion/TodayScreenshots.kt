@@ -43,7 +43,7 @@ private val plan =
             PlanDay(listOf("sample")),
         ),
     )
-private val actions = TodayActions({ _, _ -> }, { _, _ -> }, { _, _ -> }, {}, {})
+private val actions = TodayActions({ _, _ -> }, { _, _ -> }, { _, _ -> }, {}, {}, {})
 
 @Composable
 private fun Shown(today: String) =

@@ -46,6 +46,9 @@ Every entry needs a `source` and the date it was `checked`. `place` is a place i
 
 A test reads every city folder and fails on a missing source, an unknown category or a missing image, and on trip content without a source or date or naming a missing place. In the app, a city that fails these checks says it could not be opened and the others still work.
 
+## Checklists
+`assets/checklist.json` holds the groups and their items (`id`, `text`, and optionally `note` with its `source` and `checked` date, which a note needs; a test checks this). Ticks and the traveller's own items are one DataStore document, `checklist.json`, apart from the shot and stop ticks, because Today counts those as captured shots. A data item is remembered by `<group id>/<item id>`, so those ids are persistence keys: renaming one drops its tick. Keys a version does not know are ignored when the document is read.
+
 ## Stack and services
 | Need | Choice | Licence and cost | Size | Offline |
 |---|---|---|---|---|

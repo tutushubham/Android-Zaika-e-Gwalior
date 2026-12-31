@@ -2,6 +2,7 @@ package app.travelcompanion.guide
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.padding
@@ -37,13 +38,14 @@ import coil3.compose.AsyncImage
 fun listPadding(
     insets: PaddingValues,
     top: Dp = 16.dp,
+    extraBottom: Dp = 0.dp,
 ): PaddingValues {
     val direction = LocalLayoutDirection.current
     return PaddingValues(
         start = insets.calculateStartPadding(direction) + 16.dp,
         top = top,
         end = insets.calculateEndPadding(direction) + 16.dp,
-        bottom = insets.calculateBottomPadding() + 16.dp,
+        bottom = insets.calculateBottomPadding() + 16.dp + extraBottom,
     )
 }
 
@@ -56,6 +58,8 @@ fun AppScreen(
     subtitle: String? = null,
     bottomBar: @Composable () -> Unit = {},
     headerKey: String? = null,
+    actions: @Composable RowScope.() -> Unit = {},
+    floatingButton: @Composable () -> Unit = {},
     content: @Composable (PaddingValues) -> Unit,
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
@@ -71,10 +75,12 @@ fun AppScreen(
                         Icon(painterResource(R.drawable.ic_back), contentDescription = stringResource(R.string.back))
                     }
                 },
+                actions = actions,
                 scrollBehavior = scrollBehavior,
             )
         },
         bottomBar = bottomBar,
+        floatingActionButton = floatingButton,
         snackbarHost = { SnackbarHost(snackbar) },
         content = content,
     )

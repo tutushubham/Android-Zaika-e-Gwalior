@@ -42,6 +42,7 @@ import app.travelcompanion.design.CityTheme
 import app.travelcompanion.design.LocalSharedTransition
 import app.travelcompanion.design.categoryKey
 import app.travelcompanion.guide.AppScreen
+import app.travelcompanion.guide.ChecklistRoute
 import app.travelcompanion.guide.City
 import app.travelcompanion.guide.CityStore
 import app.travelcompanion.guide.EatScreen
@@ -113,6 +114,9 @@ private data class Content(
 private data class Currency(
     val base: String,
 ) : NavKey
+
+@Serializable
+private data object Checklists : NavKey
 
 @Serializable
 private data object Phrases : NavKey
@@ -242,6 +246,7 @@ fun TravelApp() {
                                 onPhrases = { open(Phrases) },
                                 onAbout = { open(About) },
                                 onSection = { section -> cityId?.let { open(Content(it, section)) } },
+                                onChecklists = { open(Checklists) },
                             )
                         }
                         entry<Today> { key ->
@@ -271,6 +276,7 @@ fun TravelApp() {
                                             onSection = { city, section -> open(Content(city, section)) },
                                             onOpenSource = browser(snackbar),
                                             onAllPlaces = { close(key) },
+                                            onChecklists = { open(Checklists) },
                                         ),
                                     snackbar = snackbar,
                                 )
@@ -391,6 +397,7 @@ fun TravelApp() {
                                 )
                             }
                         }
+                        entry<Checklists> { key -> ChecklistRoute(onBack = { close(key) }) }
                         entry<Currency> { key -> CurrencyRoute(base = key.base, onBack = { close(key) }) }
                         entry<Phrases> { key ->
                             PhrasesScreen(onBack = { close(key) }, onShow = { open(Show(it.vietnamese, it.english)) })

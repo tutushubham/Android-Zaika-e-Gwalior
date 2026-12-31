@@ -1,0 +1,177 @@
+{
+  "groups": [
+    {
+      "id": "documents",
+      "name": "Documents",
+      "items": [
+        {
+          "id": "passport",
+          "text": "Passport",
+          "note": "Valid for 6 months past entry, with 2 blank pages.",
+          "source": "https://www.vietnamtourism.com/en/vietnam-visa-for-indian-citizens-complete-2026-guide",
+          "checked": "2026-12-23"
+        },
+        {
+          "id": "evisa",
+          "text": "Vietnam e-visa, saved on the phone",
+          "note": "Indian passports need one. Apply at evisa.gov.vn and allow two weeks.",
+          "source": "https://www.vietnamtourism.com/en/vietnam-visa-for-indian-citizens-complete-2026-guide",
+          "checked": "2026-12-23"
+        },
+        {
+          "id": "insurance",
+          "text": "Travel insurance"
+        },
+        {
+          "id": "bookings",
+          "text": "Flight and hotel bookings, saved for offline"
+        },
+        {
+          "id": "copy",
+          "text": "A photo of the passport page"
+        },
+        {
+          "id": "vapes",
+          "text": "No e-cigarettes or vapes in any bag",
+          "note": "Banned in Vietnam, even to carry. Fines of 3 to 5 million VND are reported.",
+          "source": "https://entryvn.com/airport-law/",
+          "checked": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "name": "Money",
+      "items": [
+        {
+          "id": "cash",
+          "text": "Cash to change into dong"
+        },
+        {
+          "id": "card",
+          "text": "Bank card for cash machines",
+          "note": "A withdrawal is reported to cost about 22,000 to 55,000 VND, so take out cash less often.",
+          "source": "https://matrixforex.in/blogs/matrix-forex/atms-in-vietnam-fees-scams-complete-guide-for-indian-travelers-2026",
+          "checked": "2026-12-23"
+        },
+        {
+          "id": "wallet",
+          "text": "A pouch or inner pocket for cash and cards"
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "name": "Phone",
+      "items": [
+        {
+          "id": "esim",
+          "text": "eSIM or SIM plan sorted"
+        },
+        {
+          "id": "grab",
+          "text": "Ride app installed and signed in",
+          "note": "Ride through the app only, and refuse a driver who asks you to cancel and pay cash.",
+          "source": "https://localvietnam.com/ho-chi-minh-city/is-ho-chi-minh-city-safe-common-scams/",
+          "checked": "2026-12-25"
+        },
+        {
+          "id": "maps",
+          "text": "Offline maps downloaded"
+        },
+        {
+          "id": "rate",
+          "text": "Currency opened once while online, to save a rate"
+        },
+        {
+          "id": "charger",
+          "text": "Charger, cable and plug adapter"
+        },
+        {
+          "id": "powerbank",
+          "text": "Power bank in the cabin bag",
+          "note": "Not allowed in checked bags, and not to be used in flight.",
+          "source": "https://entryvn.com/airport-law/",
+          "checked": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "clothes",
+      "name": "Clothes",
+      "items": [
+        {
+          "id": "rain",
+          "text": "Rain shell or umbrella",
+          "note": "The central coast can still be rainy in December, at about 18 to 25°C.",
+          "source": "https://www.vietnamtourism.com/en/vietnam-in-december-weather-best-destinations-and-what-to-pack",
+          "checked": "2026-12-25"
+        },
+        {
+          "id": "warm",
+          "text": "Warm layer",
+          "note": "Winter on Ha Long Bay is grey and cool, roughly 14 to 19°C.",
+          "source": "https://hanoiexploretravel.com/halong-bay/what-to-pack-for-ha-long-bay",
+          "checked": "2026-12-23"
+        },
+        {
+          "id": "shoes",
+          "text": "Shoes with grip",
+          "note": "Marble Mountains has over 150 steps without the lift, slippery when wet.",
+          "source": "https://vietnamspot.ru/en/blog/da-nang-marble-mountains",
+          "checked": "2026-12-23"
+        },
+        {
+          "id": "cover",
+          "text": "Something to cover shoulders and knees",
+          "note": "Tran Quoc Pagoda may turn away shorts, short skirts and sleeveless tops.",
+          "source": "https://vietnamtourexpert.com/tran-quoc-pagoda/",
+          "checked": "2026-12-25"
+        },
+        {
+          "id": "light",
+          "text": "Light clothes and sun protection",
+          "note": "Ho Chi Minh City is dry and hot in December and January, about 24 to 33°C.",
+          "source": "https://www.vietnamtourism.com/en/vietnam-in-december-weather-best-destinations-and-what-to-pack",
+          "checked": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "id": "creator",
+      "name": "Creator kit",
+      "items": [
+        {
+          "id": "storage",
+          "text": "Free space on the phone or spare memory cards"
+        },
+        {
+          "id": "batteries",
+          "text": "Spare camera batteries and their charger"
+        },
+        {
+          "id": "tripod",
+          "text": "Small tripod or grip"
+        },
+        {
+          "id": "cloth",
+          "text": "Lens cloth"
+        },
+        {
+          "id": "pouch",
+          "text": "Dry pouch for the phone",
+          "note": "Keep the phone in it on a kayak or sampan in Ha Long Bay.",
+          "source": "https://ae.trip.com/things-to-do/detail/109084576/",
+          "checked": "2026-12-25"
+        },
+        {
+          "id": "drone",
+          "text": "No drone without a permit",
+          "note": "Flying a drone needs a permit from the Ministry of Defence.",
+          "source": "https://entryvn.com/airport-law/",
+          "checked": "2026-12-23"
+        }
+      ]
+    }
+  ]
+}

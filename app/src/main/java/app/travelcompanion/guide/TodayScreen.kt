@@ -12,6 +12,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -30,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -50,6 +53,7 @@ class TodayActions(
     val onSection: (cityId: String, section: Section) -> Unit,
     val onOpenSource: (String) -> Unit,
     val onAllPlaces: () -> Unit,
+    val onChecklists: () -> Unit,
 )
 
 /** One day of the plan. It opens on [today]; any other day can be looked at. */
@@ -79,6 +83,11 @@ fun TodayScreen(
             actions.onAllPlaces,
             snackbar,
             subtitle = if (time == TripTime.After) null else "$date · $where",
+            actions = {
+                IconButton(onClick = actions.onChecklists) {
+                    Icon(painterResource(R.drawable.ic_checklist), contentDescription = stringResource(R.string.checklists))
+                }
+            },
         ) { insets ->
             LazyColumn(
                 Modifier.fillMaxSize().padding(top = insets.calculateTopPadding()),
