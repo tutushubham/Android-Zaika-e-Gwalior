@@ -150,7 +150,7 @@ Screens for F7 to F9. The idea is a travel journal that fills itself: each day i
 
 ### Navigation
 - With a plan, the start screen is **Today**. Without one it is Home, unchanged, and no Today entry is shown.
-- Today's top bar has "All places" (Home) and "Checklists". Home gains up to four section buttons above the tiles, wrapping at large text: **Eat**, **Shoot**, **Trending**, **Know**, each for the chosen city, hidden when the city has no entry of that kind.
+- Today's top bar has "All places" (Home) and "Checklists". Home has a "Checklists" button after the section buttons. Home gains up to four section buttons above the tiles, wrapping at large text: **Eat**, **Shoot**, **Trending**, **Know**, each for the chosen city, hidden when the city has no entry of that kind.
 - The floating toolbar is unchanged. Back from any section returns to where it was opened.
 
 ```mermaid
@@ -217,8 +217,29 @@ Tips of the city grouped by kind under headings, in this order: safety, scams, m
 Under the address card, only when the data has them: **Good to know** (the place's tips) and **Capture here** (its shots, with the same stamp). "Open in maps" stays at the bottom.
 
 ### Checklists
-`LargeFlexibleTopAppBar` "Checklists" with overall progress. Groups (Documents, Money, Phone, Clothes, Creator kit, then "Mine") as segmented rows with a checkbox; a note line under an item when it has one. "Add item" is the floating button and adds to "Mine"; own items can be deleted, with "Undo" in a snackbar. All ticked: the ring fills and morphs once into the seal. Saving fails: "Could not save. Try again." and the tick returns to what it was.
-- TalkBack: a row is one checkbox, "Passport, not checked"; the progress reads "12 of 30 done".
+Opened from Today's top bar (checklist icon, spoken "Checklists") and from Home's section buttons; it is about the trip, so it does not change with the city and uses `jade`. Back returns to where it was opened.
+```
+<- Checklists
+(ring)  12 of 30 done
+Documents
+| [ ] Passport                         |
+|     Valid 6 months past entry, ...   |
+| [x] Travel insurance                 |
+Money / Phone / Clothes / Creator kit
+Mine
+| [ ] Lucky hat                    (x) |
+Where the notes come from
+Source: <site> · Checked <date>
+                          [ + Add item ]
+```
+- **Progress** counts every row, own items included: a `CircularWavyProgressIndicator` (flat with animations removed) beside "<done> of <total> done". All ticked: the ring is replaced by the seal with a check, which springs in once; with animations removed it simply appears.
+- **Rows** are segmented, checkbox first, the text, and a note line under it when the data has one. The whole row ticks, with a haptic tick. Own rows end with a delete button.
+- **Add item** is the floating button. It opens a dialog with one labelled field, "Add" (off while the field is blank) and "Cancel"; the keyboard's Done also adds. The item goes to "Mine", which is absent until it has one. At most 100 characters.
+- **Delete** removes the item and its tick at once; the snackbar "Removed <text>" has "Undo", which puts it back where it was, ticked if it was. The offer survives rotation; leaving the screen or deleting another item ends it.
+- **Sources:** a note that states a fact has a source and date in the data; each source is listed once under the groups as a link.
+- **States:** loading; the lists; nothing needs a network. Saving fails: "Could not save. Try again.", the tick stays as it was and the dialog keeps the typed text.
+- **Large text and short windows:** one scrolling column; the last source can be scrolled clear of the floating button.
+- TalkBack: the title and group names are headings; a row is one checkbox, "Passport, not checked", followed by its note; the delete button reads "Delete <text>"; the progress is one node, "12 of 30 done"; the ring and seal are silent.
 
 ### What the screens need
 For the architect; names are a proposal.
@@ -226,7 +247,7 @@ For the architect; names are a proposal.
 | Data | Fields | Where |
 |---|---|---|
 | Day plan (private, never committed) | start date; per day: city ids, stops (place id or text), a pack line, a meals line | the phone |
-| Checklists | group, item id, text, optional note | `assets`, public |
+| Checklists | group, item id, text, optional note with its source and date | `assets`, public |
 | Ticks | ids of stops done, shots captured, items checked; own items | DataStore on the phone |
 
 The date comes from the phone's clock in its own time zone; tests pass it in.

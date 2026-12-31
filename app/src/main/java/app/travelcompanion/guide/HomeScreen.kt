@@ -34,6 +34,7 @@ import androidx.compose.material3.FloatingToolbarDefaults
 import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -88,6 +89,7 @@ fun HomeScreen(
     onAbout: () -> Unit,
     onSection: (Section) -> Unit = {},
     onToday: (() -> Unit)? = null,
+    onChecklists: () -> Unit = {},
     snackbar: SnackbarHostState = remember { SnackbarHostState() },
 ) {
     val theme = CityTheme.of((state as? HomeState.Guide)?.city?.theme)
@@ -124,9 +126,8 @@ fun HomeScreen(
                     }
 
                     is HomeState.Guide -> {
-                        val sections = state.city.sections()
-                        if (sections.isNotEmpty() || onToday != null) {
-                            item(key = "sections", span = { GridItemSpan(maxLineSpan) }) { Sections(sections, onSection, onToday) }
+                        item(key = "sections", span = { GridItemSpan(maxLineSpan) }) {
+                            Sections(state.city.sections(), onSection, onToday, onChecklists)
                         }
                         itemsIndexed(
                             state.categories,
@@ -144,6 +145,8 @@ fun HomeScreen(
 
                     is HomeState.Broken -> {
                         item(span = { GridItemSpan(maxLineSpan) }) { BrokenPanel(state.others, onCity) }
+                        // The checklists are about the trip, so a broken city does not take them away.
+                        item(span = { GridItemSpan(maxLineSpan) }) { Sections(emptyList(), onSection, onToday, onChecklists) }
                     }
                 }
             }
@@ -199,6 +202,7 @@ private fun Sections(
     sections: List<Section>,
     onSection: (Section) -> Unit,
     onToday: (() -> Unit)?,
+    onChecklists: () -> Unit,
 ) {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         onToday?.let {
@@ -219,6 +223,13 @@ private fun Sections(
             ) {
                 Text(stringResource(label), style = MaterialTheme.typography.labelLargeEmphasized)
             }
+        }
+        OutlinedButton(
+            onClick = onChecklists,
+            contentPadding = PaddingValues(horizontal = 16.dp),
+            modifier = Modifier.heightIn(min = 48.dp),
+        ) {
+            Text(stringResource(R.string.checklists), style = MaterialTheme.typography.labelLargeEmphasized)
         }
     }
 }

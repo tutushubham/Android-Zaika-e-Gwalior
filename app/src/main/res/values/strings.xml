@@ -140,6 +140,17 @@
     <string name="plan_remove">Remove the plan</string>
     <string name="plan_loaded">Plan loaded.</string>
     <string name="plan_bad">Your day plan could not be read.</string>
+    <string name="checklists">Checklists</string>
+    <string name="checklist_mine">Mine</string>
+    <string name="done_of">%1$d of %2$d done</string>
+    <string name="add_item">Add item</string>
+    <string name="item_field">Item</string>
+    <string name="add">Add</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete_item">Delete %1$s</string>
+    <string name="removed_item">Removed %1$s</string>
+    <string name="undo">Undo</string>
+    <string name="note_sources">Where the notes come from</string>
     <plurals name="days_to_go">
         <item quantity="one">%1$d day to go</item>
         <item quantity="other">%1$d days to go</item>
